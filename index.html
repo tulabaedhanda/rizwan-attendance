@@ -16,9 +16,48 @@
             font-style: normal;
         }
 
+        @font-face {
+            font-family: 'Al Qalam Quran Majeed 2';
+            src: url('Al Qalam Quran Majeed 2.ttf') format('truetype');
+            font-display: swap;
+            font-weight: normal;
+            font-style: normal;
+        }
+
         * { 
             font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif !important; 
             line-height: 1.8 !important; 
+        }
+
+        .arabic-lesson-font {
+            font-family: 'Al Qalam Quran Majeed 2', 'Amiri', 'Traditional Arabic', serif !important;
+            line-height: 2.1 !important;
+            font-size: 24px !important;
+        }
+
+        /* ===== فونٹ لوڈنگ سپنر اوورلے ===== */
+        #fontLoadingOverlay {
+            position: fixed;
+            inset: 0;
+            z-index: 999999;
+            background: rgba(255, 250, 230, 0.45);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .font-spinner {
+            width: 54px;
+            height: 54px;
+            border: 5px solid rgba(75, 0, 130, 0.2);
+            border-top: 5px solid #4B0082;
+            border-radius: 50%;
+            animation: spinLoader 0.85s linear infinite;
+        }
+        @keyframes spinLoader {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
 
         :root { 
@@ -120,6 +159,35 @@
         /* گنتی والے نمبرز کو چھیڑا نہیں گیا (ان کا فونٹ ایریل ہی رہے گا) */
         .report-count { font-weight: 900; font-family: Arial, sans-serif !important; font-size: 24px; }
 
+        /* ===== روزانہ حاضری کا خلاصہ (حاضر، غیر حاضر، رخصت) ===== */
+        .daily-att-summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .att-sum-card {
+            border: 2px solid #fcf6ba;
+            border-radius: 12px;
+            padding: 10px 6px;
+            text-align: center;
+            color: #ffffff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+        }
+        .att-sum-label {
+            font-size: 20px;
+            font-weight: bold;
+            line-height: 1.4 !important;
+            color: #ffffff !important;
+        }
+        .att-sum-num {
+            font-family: Arial, sans-serif !important;
+            font-size: 26px;
+            font-weight: 900;
+            line-height: 1.3 !important;
+            color: #ffffff !important;
+        }
+
         .student-lesson-card {
             background: rgba(255, 255, 255, 0.85); border: 2px solid #b38728; border-radius: 12px; padding: 12px; margin-bottom: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);
         }
@@ -133,10 +201,90 @@
 
         .lesson-row-container { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 8px; font-size: 22px; font-weight: bold; }
         .lesson-inputs-holder { display: flex; flex-direction: column; gap: 5px; width: 100%; margin-top: 5px; border-top: 1px dashed #ccc; padding-top: 5px; }
+        .lesson-label-row { display: flex; justify-content: space-between; align-items: center; margin-top: 2px; flex-wrap: wrap; gap: 6px; }
+        .lesson-box-label { font-size: 18px; color: var(--primary); font-weight: bold; text-align: right; }
+
+        /* ===== فونٹ سوئچر بٹنز (صرف استاد موڈ میں) ===== */
+        .teacher-font-control {
+            display: none !important;
+        }
+        .teacher-mode-active .teacher-font-control {
+            display: flex !important;
+        }
+        .font-toggle-group {
+            display: none;
+            gap: 4px;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 2px;
+            border-radius: 8px;
+            border: 1px solid rgba(75, 0, 130, 0.35);
+        }
+        .teacher-mode-active .font-toggle-group {
+            display: inline-flex;
+        }
+        .font-toggle-btn {
+            border: none;
+            background: transparent;
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: bold;
+            padding: 2px 9px;
+            border-radius: 6px;
+            cursor: pointer;
+            line-height: 1.4 !important;
+        }
+        .font-toggle-btn.active {
+            background: var(--primary);
+            color: #ffffff !important;
+        }
+
+        /* ===== وائس ان پٹ بٹن ===== */
+        .input-with-mic {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            width: 100%;
+        }
+        .voice-mic-btn {
+            flex-shrink: 0;
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            border: 2px solid var(--primary);
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--primary);
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.12);
+            transition: all 0.2s ease;
+        }
+        .lesson-voice-mic-btn {
+            display: none !important;
+        }
+        .teacher-mode-active .lesson-voice-mic-btn {
+            display: flex !important;
+        }
+        .voice-mic-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+        .voice-mic-btn.listening {
+            background: #b71c1c !important;
+            color: #ffffff !important;
+            border-color: #ffd700 !important;
+            animation: micPulse 1s infinite alternate;
+        }
+        @keyframes micPulse {
+            from { transform: scale(1); box-shadow: 0 0 5px #b71c1c; }
+            to { transform: scale(1.08); box-shadow: 0 0 16px #ff1744; }
+        }
         
         /* ڈائری/سبق لکھنے والے خانے کا سائز 22px اور بولڈ کر دیا گیا ہے */
         .diary-input { 
-            width: 95%; padding: 6px; border: 1px solid #ccc; border-radius: 5px; font-size: 22px; background: #fff; color: #000000 !important; font-weight: bold;
+            width: 100%; padding: 6px; border: 1px solid #ccc; border-radius: 5px; font-size: 22px; background: #fff; color: #000000 !important; font-weight: bold; box-sizing: border-box;
         }
         .diary-input:disabled { background: rgba(240, 240, 240, 0.5); color: #000000 !important; border: 1px solid #ddd; cursor: not-allowed; }
 
@@ -403,14 +551,18 @@
         }
 
         @media print {
-            .tabs, .footer-tools, .date-picker-container, .login-portal, .teacher-badge, .management-panel, .fb-uploader-card, .fb-del-btn, .parent-notice-bar, .three-dots-btn { display: none !important; }
+            .tabs, .footer-tools, .date-picker-container, .login-portal, .teacher-badge, .management-panel, .fb-uploader-card, .fb-del-btn, .parent-notice-bar, .three-dots-btn, .voice-mic-btn, .font-toggle-group, .teacher-font-control { display: none !important; }
             * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
         }
     </style>
 </head>
 <body>
 
-<div class="container">
+<div id="fontLoadingOverlay">
+    <div class="font-spinner"></div>
+</div>
+
+<div class="container" id="mainContainer">
     <div class="header-section">
         <img src="https://lh3.googleusercontent.com/d/192M7_vyAAituM0uYIwsGlTUUgubfo_SY" alt="Header" class="banner-img">
         <div id="displayUrduDate" class="urdu-date"></div>
@@ -457,17 +609,55 @@
 
         <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
             <div></div>
-            <div style="color:var(--primary); font-weight:bold; font-size:20px;" id="totalStudentsCount">تعداد: لوڈ ہو رہا ہے...</div>
+            <div style="color:var(--primary); font-weight:bold; font-size:20px;" id="totalStudentsCount"></div>
         </div>
         <table>
             <thead><tr><th>نمبر</th><th>نام طالب علم</th><th>حاضری</th></tr></thead>
             <tbody id="attTableBody"></tbody>
         </table>
+
+        <div class="daily-att-summary">
+            <div class="att-sum-card" style="background: var(--present-clr); border-color: #fcf6ba; color: #ffffff;">
+                <div class="att-sum-label">حاضر</div>
+                <div class="att-sum-num" id="dailyPresentCount">0</div>
+            </div>
+            <div class="att-sum-card" style="background: var(--absent-clr); border-color: #fcf6ba; color: #ffffff;">
+                <div class="att-sum-label">غیر حاضر</div>
+                <div class="att-sum-num" id="dailyAbsentCount">0</div>
+            </div>
+            <div class="att-sum-card" style="background: var(--leave-clr); border-color: #fcf6ba; color: #ffffff;">
+                <div class="att-sum-label">رخصت</div>
+                <div class="att-sum-num" id="dailyLeaveCount">0</div>
+            </div>
+        </div>
     </div>
 
     <div id="dailyLesson" class="tab-content">
-        <div style="position:sticky;top:0;z-index:20; background:rgba(255,248,240,.9); padding:10px; backdrop-filter:blur(8px);">
-            <input id="lessonSearch" type="text" placeholder="🔍 طالب علم کا نام یا نمبر لکھیں..." onkeyup="searchLessonStudent(event)" style="width:100%; padding:12px; font-size:20px; border:2px solid #ad1457; border-radius:12px; box-sizing:border-box; font-weight:bold;">
+        <div style="position:sticky;top:0;z-index:20; background:rgba(255,250,230,.92); padding:10px; backdrop-filter:blur(8px); border-radius:12px; margin-bottom:10px;">
+            <div class="input-with-mic">
+                <input id="lessonSearch" type="text" placeholder="طالب علم کا نام یا نمبر لکھیں..." onkeyup="searchLessonStudent(event)" style="width:100%; padding:12px; font-size:20px; border:2px solid #4B0082; border-radius:12px; box-sizing:border-box; font-weight:bold;">
+                <button type="button" class="voice-mic-btn" id="searchVoiceBtn" title="آواز سے طالب علم تلاش کریں" onclick="startSearchVoice(this)">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" style="display:block;">
+                        <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="teacher-font-control" style="justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:8px;">
+                <div style="display:flex; align-items:center; gap:6px;">
+                    <span style="font-size:16px; font-weight:bold; color:var(--primary);">قرآن فونٹ:</span>
+                    <div class="font-toggle-group">
+                        <button type="button" class="font-toggle-btn" id="globalQuranUrduBtn" onclick="setGlobalLessonFont('w', 'urdu')">اردو</button>
+                        <button type="button" class="font-toggle-btn" id="globalQuranArabicBtn" onclick="setGlobalLessonFont('w', 'arabic')">عربی</button>
+                    </div>
+                </div>
+                <div style="display:flex; align-items:center; gap:6px;">
+                    <span style="font-size:16px; font-weight:bold; color:var(--primary);">نماز فونٹ:</span>
+                    <div class="font-toggle-group">
+                        <button type="button" class="font-toggle-btn" id="globalPrayerUrduBtn" onclick="setGlobalLessonFont('wD', 'urdu')">اردو</button>
+                        <button type="button" class="font-toggle-btn" id="globalPrayerArabicBtn" onclick="setGlobalLessonFont('wD', 'arabic')">عربی</button>
+                    </div>
+                </div>
+            </div>
         </div>
         <div id="lessCardsContainer"></div>
     </div>
@@ -542,6 +732,26 @@
 </div>
 
 <script>
+    const GOOGLE_MIC_SVG = `<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" style="display:block;"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z"/></svg>`;
+
+    // جمیل نوری فونٹ لوڈ ہونے تک سپنر دکھائیں
+    (function handleFontLoader() {
+        const loader = document.getElementById('fontLoadingOverlay');
+        if (!loader) return;
+        const hideLoader = () => { loader.style.display = 'none'; };
+        if (document.fonts && document.fonts.load) {
+            Promise.race([
+                Promise.all([
+                    document.fonts.load('16px "Jameel Noori Nastaleeq"'),
+                    document.fonts.ready
+                ]),
+                new Promise(resolve => setTimeout(resolve, 3000))
+            ]).then(hideLoader).catch(hideLoader);
+        } else {
+            setTimeout(hideLoader, 1200);
+        }
+    })();
+
     const SUPABASE_URL = "https://pbczufuovargnvbcbnvs.supabase.co";
     const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBiY3p1ZnVvdmFyZ252YmNibnZzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE2MzIyOTIsImV4cCI6MjA5NzIwODI5Mn0.1MIN7MZXc4rCvXyhoZ0j5B-nkbqly1UgtGnOfknmNUo";
     const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -565,6 +775,164 @@
     let ytPlayers = {};
     let ytTimers = {};
     let activeYtBoxId = null;
+
+    // فونٹ ترجیحات (اردو یا عربی)
+    let lessonFontPrefs = {};
+    try {
+        lessonFontPrefs = JSON.parse(localStorage.getItem('rizwan_masjid_lesson_fonts') || '{}');
+    } catch (e) { lessonFontPrefs = {}; }
+
+    function saveLessonFontPrefs() {
+        try {
+            localStorage.setItem('rizwan_masjid_lesson_fonts', JSON.stringify(lessonFontPrefs));
+        } catch (e) {}
+    }
+
+    function getLessonFont(studentName, fieldType) {
+        const key = `${studentName}_${fieldType}`;
+        if (lessonFontPrefs[key]) return lessonFontPrefs[key];
+        const globalKey = `global_${fieldType}`;
+        if (lessonFontPrefs[globalKey]) return lessonFontPrefs[globalKey];
+        return 'urdu';
+    }
+
+    function setStudentLessonFont(studentName, fieldType, fontChoice) {
+        if (!isTeacherMode) return;
+        lessonFontPrefs[`${studentName}_${fieldType}`] = fontChoice;
+        saveLessonFontPrefs();
+        updateAll();
+        if (isSettingsLoaded) {
+            syncSettingsToSupabase().catch(() => {});
+        }
+    }
+
+    function setGlobalLessonFont(fieldType, fontChoice) {
+        if (!isTeacherMode) return;
+        lessonFontPrefs[`global_${fieldType}`] = fontChoice;
+        names.forEach(n => {
+            lessonFontPrefs[`${n}_${fieldType}`] = fontChoice;
+        });
+        saveLessonFontPrefs();
+        updateAll();
+        if (isSettingsLoaded) {
+            syncSettingsToSupabase().catch(() => {});
+        }
+    }
+
+    function updateGlobalFontButtonsUI() {
+        const qFont = lessonFontPrefs['global_w'] || 'urdu';
+        const pFont = lessonFontPrefs['global_wD'] || 'urdu';
+        const qU = document.getElementById('globalQuranUrduBtn');
+        const qA = document.getElementById('globalQuranArabicBtn');
+        const pU = document.getElementById('globalPrayerUrduBtn');
+        const pA = document.getElementById('globalPrayerArabicBtn');
+        if (qU && qA) {
+            qU.classList.toggle('active', qFont === 'urdu');
+            qA.classList.toggle('active', qFont === 'arabic');
+        }
+        if (pU && pA) {
+            pU.classList.toggle('active', pFont === 'urdu');
+            pA.classList.toggle('active', pFont === 'arabic');
+        }
+    }
+
+    // ===== وائس ٹائپنگ (Speech-to-Text) =====
+    let activeSpeechRecognition = null;
+    let activeMicButton = null;
+
+    function stopActiveSpeech() {
+        if (activeSpeechRecognition) {
+            try { activeSpeechRecognition.stop(); } catch (e) {}
+            activeSpeechRecognition = null;
+        }
+        if (activeMicButton) {
+            activeMicButton.classList.remove('listening');
+            activeMicButton = null;
+        }
+    }
+
+    function startVoiceRecognition({ lang, onResult, btnEl }) {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRecognition) {
+            alert("معذرت! آپ کے براؤزر میں آواز سے لکھنے (Voice Typing) کی سہولت موجود نہیں ہے۔ براہ کرم Google Chrome استعمال کریں۔");
+            return;
+        }
+
+        if (activeMicButton === btnEl) {
+            stopActiveSpeech();
+            return;
+        }
+
+        stopActiveSpeech();
+
+        const recognition = new SpeechRecognition();
+        recognition.lang = lang || 'ur-PK';
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 1;
+
+        activeSpeechRecognition = recognition;
+        activeMicButton = btnEl;
+        if (btnEl) btnEl.classList.add('listening');
+
+        recognition.onresult = function(event) {
+            if (event.results && event.results[0] && event.results[0][0]) {
+                const spokenText = event.results[0][0].transcript.trim();
+                if (spokenText && onResult) onResult(spokenText);
+            }
+        };
+
+        recognition.onerror = function(event) {
+            console.error("Voice Error:", event.error);
+            if (event.error === 'not-allowed') {
+                alert("براہ کرم مائیکروفون (Microphone) کی اجازت دیں!");
+            }
+            stopActiveSpeech();
+        };
+
+        recognition.onend = function() {
+            stopActiveSpeech();
+        };
+
+        try {
+            recognition.start();
+        } catch (e) {
+            stopActiveSpeech();
+        }
+    }
+
+    function startSearchVoice(btnEl) {
+        startVoiceRecognition({
+            lang: 'ur-PK',
+            btnEl: btnEl,
+            onResult: (text) => {
+                const cleanText = text.replace(/[۔،؟!,.?]+$/g, '').trim();
+                const searchInput = document.getElementById('lessonSearch');
+                if (searchInput) {
+                    searchInput.value = cleanText;
+                    searchLessonStudent({ key: 'Enter' });
+                }
+            }
+        });
+    }
+
+    function startLessonVoice(btnEl, studentName, fieldType, inputId) {
+        if (!isTeacherMode) return;
+        const currentFont = getLessonFont(studentName, fieldType);
+        const lang = currentFont === 'arabic' ? 'ar-SA' : 'ur-PK';
+        startVoiceRecognition({
+            lang: lang,
+            btnEl: btnEl,
+            onResult: (text) => {
+                const inputEl = document.getElementById(inputId);
+                if (!inputEl) return;
+                const existing = inputEl.value.trim();
+                const updatedVal = existing ? `${existing} ${text}` : text;
+                inputEl.value = updatedVal;
+                if (fieldType === 'w') saveW(studentName, updatedVal);
+                else if (fieldType === 'wD') saveWD(studentName, updatedVal);
+            }
+        });
+    }
 
     const urduMonths = ["جنوری", "فروری", "مارچ", "اپریل", "مئی", "جون", "جولائی", "اگست", "ستمبر", "اکتوبر", "نومبر", "دسمبر"];
     const urduDays = ["اتوار", "پیر", "منگل", "بدھ", "جمعرات", "جمعہ", "ہفتہ"];
@@ -626,7 +994,12 @@
                 if (c.videos) videoLists = c.videos;
                 if (c.timeline) timelinePosts = c.timeline;
                 if (c.former_students) formerStudents = c.former_students;
-                if (c.student_join_dates) window.studentJoinDates = c.student_join_dates;
+                if (c.student_join_dates) {
+                    window.studentJoinDates = c.student_join_dates;
+                    if (window.studentJoinDates.__fontPrefs__) {
+                        lessonFontPrefs = window.studentJoinDates.__fontPrefs__;
+                    }
+                }
                 if (c.class_time !== undefined) {
                     classTime = c.class_time;
                     document.getElementById('classTimeBox').innerText = classTime;
@@ -651,7 +1024,13 @@
             if(settingsData.videos) videoLists = JSON.parse(settingsData.videos);
             if(settingsData.timeline) timelinePosts = JSON.parse(settingsData.timeline);
             if(settingsData.former_students) formerStudents = JSON.parse(settingsData.former_students);
-            if(settingsData.student_join_dates) window.studentJoinDates = JSON.parse(settingsData.student_join_dates);
+            if(settingsData.student_join_dates) {
+                window.studentJoinDates = JSON.parse(settingsData.student_join_dates);
+                if (window.studentJoinDates && window.studentJoinDates.__fontPrefs__) {
+                    lessonFontPrefs = window.studentJoinDates.__fontPrefs__;
+                    saveLessonFontPrefs();
+                }
+            }
             classTime = settingsData.class_time || "";
             document.getElementById('classTimeBox').innerText = classTime;
             const inp = document.getElementById('classTimeInput');
@@ -708,13 +1087,16 @@
             throw new Error("Settings not loaded from cloud");
         }
 
+        const joinDatesWithFonts = Object.assign({}, window.studentJoinDates || {}, { __fontPrefs__: lessonFontPrefs });
+        window.studentJoinDates = joinDatesWithFonts;
+
         const payload = {
             id: 1,
             names: JSON.stringify(names),
             videos: JSON.stringify(videoLists),
             timeline: JSON.stringify(timelinePosts),
             former_students: JSON.stringify(formerStudents),
-            student_join_dates: JSON.stringify(window.studentJoinDates || {}),
+            student_join_dates: JSON.stringify(joinDatesWithFonts),
             class_time: classTime
         };
         const { error } = await _supabase.from('masjid_settings').upsert(payload);
@@ -722,7 +1104,7 @@
 
         localStorage.setItem('rizwan_masjid_settings_cache', JSON.stringify({
             names, videos: videoLists, timeline: timelinePosts,
-            former_students: formerStudents, student_join_dates: window.studentJoinDates,
+            former_students: formerStudents, student_join_dates: joinDatesWithFonts,
             class_time: classTime
         }));
     }
@@ -771,6 +1153,7 @@
 
     function activateTeacherMode() {
         isTeacherMode = true;
+        document.getElementById('mainContainer').classList.add('teacher-mode-active');
         document.getElementById('teacherBadge').style.display = "block"; document.getElementById('managementPanel').style.display = "block";
         document.getElementById('classTimeEditor').style.display = 'block'; document.getElementById('fbUploaderPanel').style.display = "block";
         document.getElementById('loginFormInputs').style.display = "none"; document.getElementById('logoutBtn').style.display = "inline-block";
@@ -782,6 +1165,7 @@
 
     function teacherLogout() {
         isTeacherMode = false; sessionStorage.removeItem('isTeacherLoggedIn');
+        document.getElementById('mainContainer').classList.remove('teacher-mode-active');
         document.getElementById('teacherBadge').style.display = "none"; document.getElementById('managementPanel').style.display = "none";
         document.getElementById('classTimeEditor').style.display = 'none'; document.getElementById('fbUploaderPanel').style.display = "none";
         document.getElementById('loginFormInputs').style.display = "block"; document.getElementById('logoutBtn').style.display = "none";
@@ -1250,6 +1634,28 @@
         return '';
     }
 
+    function updateDailyAttSummary() {
+        const date = document.getElementById('mainDate').value;
+        const dayData = (date && globalData[date]) ? globalData[date] : {};
+        let presentCount = 0, absentCount = 0, leaveCount = 0;
+
+        names.forEach(n => {
+            const rec = dayData[n];
+            if (rec) {
+                if (rec.aS === 'حاضر') presentCount++;
+                else if (rec.aS === 'غیر حاضر') absentCount++;
+                else if (rec.aS === 'رخصت') leaveCount++;
+            }
+        });
+
+        const pEl = document.getElementById('dailyPresentCount');
+        const aEl = document.getElementById('dailyAbsentCount');
+        const lEl = document.getElementById('dailyLeaveCount');
+        if (pEl) pEl.innerText = presentCount;
+        if (aEl) aEl.innerText = absentCount;
+        if (lEl) lEl.innerText = leaveCount;
+    }
+
     function updateAll() {
         const date = document.getElementById('mainDate').value; if(!date) return;
         const dObj = new Date(date); document.getElementById('displayUrduDate').innerText = `${urduDays[dObj.getDay()]}، ${dObj.getDate()} ${urduMonths[dObj.getMonth()]} ${dObj.getFullYear()}`;
@@ -1257,29 +1663,60 @@
 
         const dayData = globalData[date] || {};
         const b1 = document.getElementById('attTableBody'), b4 = document.getElementById('videoTableBody'), lessCardsContainer = document.getElementById('lessCardsContainer');
+        const disabledInput = isTeacherMode ? '' : 'disabled';
         b1.innerHTML = ''; b4.innerHTML = ''; lessCardsContainer.innerHTML = '';
 
+        updateGlobalFontButtonsUI();
+
         names.forEach((n, i) => {
+            const safeN = n.replace(/'/g, "\\'");
             let s = dayData[n]; let currentW = '', currentWD = '';
             if (s) { currentW = s.w || ''; currentWD = s.wD || ''; } else { s = { aS: '---', aC: 'status-btn', lS: '---', lC: 'status-btn', w: '', wD: '' }; }
             if (!currentW) currentW = getLatestLesson(date, n, 'w'); if (!currentWD) currentWD = getLatestLesson(date, n, 'wD');
 
-            b1.innerHTML += `<tr><td>${i+1}</td><td class="student-name">${n} <span class="three-dots-btn" style="display:${isTeacherMode?'inline-block':'none'}" onclick="openStudentMenu(${i})">⁝</span></td><td><div class="${s.aC}" onclick="tglA(this,'${n}')">${s.aS}</div></td></tr>`;
+            const quranFont = getLessonFont(n, 'w');
+            const prayerFont = getLessonFont(n, 'wD');
+            const quranFontClass = quranFont === 'arabic' ? 'arabic-lesson-font' : '';
+            const prayerFontClass = prayerFont === 'arabic' ? 'arabic-lesson-font' : '';
+
+            b1.innerHTML += `<tr><td>${i+1}</td><td class="student-name">${n} <span class="three-dots-btn" style="display:${isTeacherMode?'inline-block':'none'}" onclick="openStudentMenu(${i})">⁝</span></td><td><div class="${s.aC}" onclick="tglA(this,'${safeN}')">${s.aS}</div></td></tr>`;
             lessCardsContainer.innerHTML += `
 <div class="student-lesson-card">
     <div class="lesson-row-container">
         <span>${i+1}. ${n}</span>
-        <div class="${s.lC}" onclick="tglL(this,'${n}')">${s.lS}</div>
+        <div class="${s.lC}" onclick="tglL(this,'${safeN}')">${s.lS}</div>
     </div>
     <div class="lesson-inputs-holder">
-        <input type="text" class="diary-input" value="${currentW}" ${isTeacherMode?'':'disabled'} onchange="saveW('${n}',this.value)" placeholder="قرآن کا سبق...">
-        <input type="text" class="diary-input" value="${currentWD}" ${isTeacherMode?'':'disabled'} onchange="saveWD('${n}',this.value)" placeholder="دعا / نماز...">
-        <button class="history-btn" onclick="showLessonHistory('${n}')">📖 مکمل سبق ریکارڈ</button>
+        <div class="lesson-label-row">
+            <span class="lesson-box-label">قرآن کا سبق:</span>
+            <div class="font-toggle-group">
+                <button type="button" class="font-toggle-btn ${quranFont === 'urdu' ? 'active' : ''}" onclick="setStudentLessonFont('${safeN}', 'w', 'urdu')">اردو</button>
+                <button type="button" class="font-toggle-btn ${quranFont === 'arabic' ? 'active' : ''}" onclick="setStudentLessonFont('${safeN}', 'w', 'arabic')">عربی</button>
+            </div>
+        </div>
+        <div class="input-with-mic">
+            <input type="text" id="quranInput_${i}" class="diary-input ${quranFontClass}" value="${currentW}" ${disabledInput} onchange="saveW('${safeN}',this.value)" placeholder="قرآن کا سبق...">
+            <button type="button" class="voice-mic-btn lesson-voice-mic-btn" ${disabledInput} title="آواز سے قرآن کا سبق لکھیں" onclick="startLessonVoice(this, '${safeN}', 'w', 'quranInput_${i}')">${GOOGLE_MIC_SVG}</button>
+        </div>
+
+        <div class="lesson-label-row">
+            <span class="lesson-box-label">نماز کا سبق:</span>
+            <div class="font-toggle-group">
+                <button type="button" class="font-toggle-btn ${prayerFont === 'urdu' ? 'active' : ''}" onclick="setStudentLessonFont('${safeN}', 'wD', 'urdu')">اردو</button>
+                <button type="button" class="font-toggle-btn ${prayerFont === 'arabic' ? 'active' : ''}" onclick="setStudentLessonFont('${safeN}', 'wD', 'arabic')">عربی</button>
+            </div>
+        </div>
+        <div class="input-with-mic">
+            <input type="text" id="prayerInput_${i}" class="diary-input ${prayerFontClass}" value="${currentWD}" ${disabledInput} onchange="saveWD('${safeN}',this.value)" placeholder="نماز کا سبق...">
+            <button type="button" class="voice-mic-btn lesson-voice-mic-btn" ${disabledInput} title="آواز سے نماز کا سبق لکھیں" onclick="startLessonVoice(this, '${safeN}', 'wD', 'prayerInput_${i}')">${GOOGLE_MIC_SVG}</button>
+        </div>
+
+        <button class="history-btn" onclick="showLessonHistory('${safeN}')">📖 مکمل سبق ریکارڈ</button>
     </div>
 </div>`;
             b4.innerHTML += `<tr><td>${i+1}</td><td class="student-name">${n}</td><td><button class="video-btn" onclick="toggleVideo(${i})">ویڈیوز</button></td></tr><tr id="videoRow-${i}" class="video-container"><td colspan="3"><div id="videoArea-${i}"></div></td></tr>`;
         });
-        renderTimeline(); renderFormerStudents(); loadReports();
+        updateDailyAttSummary(); renderTimeline(); renderFormerStudents(); loadReports();
     }
 
     function toggleVideo(i) {
@@ -1332,6 +1769,7 @@
         else if(el.innerText==="غیر حاضر"){s="رخصت"; c="status-btn leave";}
         else {s="---"; c="status-btn";}
         el.innerText=s; el.className=c; saveLocalRecord(name, 'aS', s, c);
+        updateDailyAttSummary();
     }
 
     function tglL(el, name) {
@@ -1408,12 +1846,14 @@
 
     function showLessonHistory(studentName){
         let html=""; document.getElementById("lessonHistoryTitle").innerHTML= "📖 "+studentName;
+        const quranFontClass = getLessonFont(studentName, 'w') === 'arabic' ? 'arabic-lesson-font' : '';
+        const prayerFontClass = getLessonFont(studentName, 'wD') === 'arabic' ? 'arabic-lesson-font' : '';
         let dates=Object.keys(globalData).sort().reverse();
         dates.forEach(date=>{
             if(globalData[date] && globalData[date][studentName]){
                 let rec=globalData[date][studentName]; let quran=(rec.w||"").trim(); let namaz=(rec.wD||"").trim();
                 if(quran==="" && namaz==="") return;
-                html+=`<div class="history-card"><div class="history-date">📅 ${formatUrduDate(date)}</div><div style="margin-bottom:8px;"><b>📖 قرآن</b><br>${quran || "-"}</div><div><b>🕌 نماز / دعا</b><br>${namaz || "-"}</div></div>`;
+                html+=`<div class="history-card"><div class="history-date">📅 ${formatUrduDate(date)}</div><div style="margin-bottom:8px;"><b>📖 قرآن</b><br><span class="${quranFontClass}">${quran || "-"}</span></div><div><b>🕌 نماز / دعا</b><br><span class="${prayerFontClass}">${namaz || "-"}</span></div></div>`;
             }
         });
         if(html===""){ html=`<div style="text-align:center; font-size:20px; padding:20px;">ابھی کوئی سبق محفوظ نہیں۔</div>`; }
@@ -1516,4 +1956,3 @@
 
 </body>
 </html>
-
