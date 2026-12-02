@@ -497,6 +497,38 @@
 
         @keyframes lessonFlash{ from{transform:scale(1);} to{transform:scale(1.02);} }
 
+        /* ===== پلے لسٹ آٹو میچ مینیجر ===== */
+        .pl-mgr-row {
+            background: #fffdf7;
+            border: 1px solid #d4af37;
+            border-radius: 10px;
+            padding: 8px 10px;
+            margin-bottom: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            text-align: right;
+        }
+        .pl-mgr-row-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .pl-mgr-select {
+            width: 100%;
+            padding: 6px 8px;
+            border: 1px solid var(--primary);
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            background: #fff;
+            color: #111;
+        }
+        .pl-badge-ok { background: #e8f5e9; color: #1b5e20; border: 1px solid #4caf50; padding: 1px 8px; border-radius: 20px; font-size: 14px; font-weight: bold; }
+        .pl-badge-empty { background: #ffebee; color: #b71c1c; border: 1px solid #ef5350; padding: 1px 8px; border-radius: 20px; font-size: 14px; font-weight: bold; }
+
         /* ===== مکمل صاف سادہ نیٹو ویڈیو پلیئر (بغیر زوم + صرف پلے بٹن کلک) ===== */
         .native-yt-card,
         .native-yt-card * {
@@ -741,6 +773,9 @@
             <input type="text" id="newStudentYT" class="mgmt-input" placeholder="یوٹیوب پلے لسٹ آئی ڈی (آپشنل)">
             <button class="btn-mgmt" style="background: var(--present-clr);" onclick="addStudent()">داخل کریں</button>
         </div>
+        <div style="margin-top: 12px; border-top: 1px dashed #b38728; padding-top: 10px;">
+            <button class="btn-mgmt" style="background: var(--primary); width: 100%;" onclick="openPlaylistManager()">🎬 پلے لسٹس آٹو میچ / مینیجر (موجودہ و سابقہ طلباء)</button>
+        </div>
     </div>
 
     <div class="tabs">
@@ -922,6 +957,23 @@
         <button class="btn-mgmt" style="background:var(--primary); width:100%; margin-bottom:10px;" onclick="menuEditStudent()">✏️ ترمیم کریں</button>
         <button class="btn-mgmt" style="background:#ef6c00; width:100%; margin-bottom:10px;" onclick="menuMoveFormer()">📦 سابقہ میں منتقل کریں</button>
         <button class="btn-mgmt" style="background:#b71c1c; width:100%;" onclick="closeStudentMenu()">بند کریں</button>
+    </div>
+</div>
+
+<div id="playlistManagerModal" class="history-modal" style="z-index:10000;">
+    <div class="history-box" style="max-width:750px;">
+        <div class="history-title" style="margin-bottom:10px;">🎬 پلے لسٹس آٹو میچ / مینیجر</div>
+        <div style="background:#fff3e0; border:2px dashed #ffb74d; border-radius:10px; padding:10px; font-size:17px; font-weight:bold; color:#e65100; margin-bottom:12px;">
+            یوٹیوب سے کاپی کی گئی پلے لسٹس کی فہرست نیچے خانے میں پیسٹ کر کے <b>"⚡ خودکار میچ کریں"</b> دبائیں:
+        </div>
+        <textarea id="bulkPlaylistPasteInput" rows="5" placeholder="کاپی کی گئی پلے لسٹس یہاں پیسٹ کریں..." style="width:100%; padding:10px; border:2px solid var(--primary); border-radius:10px; font-size:14px; direction:ltr; box-sizing:border-box; font-family:Arial, sans-serif !important;"></textarea>
+        <div style="display:flex; gap:8px; margin:10px 0 15px 0; flex-wrap:wrap;">
+            <button type="button" class="btn-mgmt" style="background:#ef6c00; flex:1;" onclick="runAutoMatchPlaylists()">⚡ خودکار میچ کریں (Auto-Match)</button>
+            <button type="button" class="btn-mgmt" style="background:#1b5e20; flex:1;" id="btnSaveAllPlaylists" onclick="saveAllManagedPlaylists()">💾 تمام پلے لسٹس محفوظ کریں</button>
+        </div>
+        <div id="playlistMatchSummary" style="text-align:center; font-weight:bold; font-size:18px; color:var(--primary); margin-bottom:10px;"></div>
+        <div id="playlistManagerList" style="max-height:50vh; overflow-y:auto; padding-left:4px;"></div>
+        <button type="button" class="close-history" style="margin-top:12px;" onclick="closePlaylistManager()">بند کریں</button>
     </div>
 </div>
 
@@ -1462,7 +1514,7 @@
             names[index] = trimmedName; unsavedChanges = true; 
         }
 
-        videoLists[index] = finalPlaylist || "PL3-aVTBoE-13TR-5h0Mi9_ElEtmLI53Zq";
+        videoLists[index] = finalPlaylist;
         await syncSettingsToSupabase(); populateStudentSelect(); updateAll();
         document.getElementById('unsavedNotice').style.display = 'block';
     }
@@ -1470,7 +1522,7 @@
     async function addStudent() {
         const name = document.getElementById('newStudentName').value.trim();
         let ytInput = document.getElementById('newStudentYT').value.trim();
-        let ytList = "PL3-aVTBoE-13TR-5h0Mi9_ElEtmLI53Zq";
+        let ytList = "";
         if(!name) return alert("نام لکھیں"); if(names.includes(name)) return alert("یہ نام پہلے سے موجود ہے!");
 
         if(ytInput) { if(ytInput.includes('list=')) { ytList = ytInput.split('list=').pop().split('&')[0]; } else { ytList = ytInput; } }
@@ -1988,7 +2040,7 @@
     function toggleVideo(i) {
         const row = document.getElementById(`videoRow-${i}`);
         const area = document.getElementById(`videoArea-${i}`);
-        const listID = videoLists[i] || "PL3-aVTBoE-13TR-5h0Mi9_ElEtmLI53Zq";
+        const listID = (videoLists[i] || "").trim();
         const boxId = `student_pl_${i}`;
 
         if (row.style.display === "table-row") {
@@ -2006,6 +2058,10 @@
             });
 
             row.style.display = "table-row";
+            if (!listID) {
+                area.innerHTML = `<div style="padding:15px; color:#b71c1c; font-weight:bold; font-size:20px;">⚠️ ابھی اس طالب علم کی کوئی پلے لسٹ شامل نہیں کی گئی۔</div>`;
+                return;
+            }
             area.innerHTML = `
                 ${buildCustomYTBox({ boxId, listId: listID })}
                 <a href="https://www.youtube.com/playlist?list=${listID}" target="_blank" class="yt-playlist-link-btn">📺 ساری ویڈیوز یوٹیوب پر دیکھیں</a>`;
@@ -2216,7 +2272,7 @@
 
         formerStudents.forEach((student, index) => {
             let restoreBtn = '';
-            if(isTeacherMode){ restoreBtn = `<button class="restore-btn" onclick="restoreStudent(${index})">♻️ ری سٹور کریں</button> <button class="btn-mgmt" style="background:#b71c1c;margin-right:8px;" onclick="deleteFormerStudent(${index})">🗑️ مستقل حذف</button>`; }
+            if(isTeacherMode){ restoreBtn = `<button class="restore-btn" onclick="restoreStudent(${index})">♻️ ری سٹور کریں</button> <button class="btn-mgmt" style="background:var(--primary);margin-right:8px;" onclick="editFormerStudentPlaylist(${index})">✏️ پلے لسٹ</button> <button class="btn-mgmt" style="background:#b71c1c;margin-right:8px;" onclick="deleteFormerStudent(${index})">🗑️ مستقل حذف</button>`; }
             container.innerHTML += `
             <div class="former-student-card">
                 <div class="former-student-name">👤 ${student.name}</div>
@@ -2238,11 +2294,220 @@
             return;
         }
         pauseAllCustomYT();
-        const playlist = student.playlist || 'PL3-aVTBoE-13TR-5h0Mi9_ElEtmLI53Zq';
+        const playlist = (student.playlist || '').trim();
+        if (!playlist) {
+            container.innerHTML = `<div style="padding:12px; color:#b71c1c; font-weight:bold; font-size:19px;">⚠️ اس سابقہ طالب علم کی کوئی پلے لسٹ موجود نہیں ہے۔</div>`;
+            return;
+        }
         container.innerHTML = `
             ${buildCustomYTBox({ boxId, listId: playlist })}
             <a href="intent://www.youtube.com/playlist?list=${playlist}#Intent;package=com.google.android.youtube;scheme=https;end" class="yt-playlist-link-btn">مکمل Playlist یوٹیوب پر دیکھیں</a>`;
         setupNativeYouTubeCards(container);
+    }
+
+    async function editFormerStudentPlaylist(index){
+        if(!isTeacherMode) return;
+        const student = formerStudents[index];
+        if(!student) return;
+        const newPl = prompt(`"${student.name}" کی یوٹیوب پلے لسٹ لنک یا آئی ڈی درج کریں (خالی چھوڑنے پر ہٹ جائے گی):`, student.playlist || "");
+        if(newPl === null) return;
+        let finalPl = newPl.trim();
+        if(finalPl.includes('list=')) { finalPl = finalPl.split('list=').pop().split('&')[0]; }
+        formerStudents[index].playlist = finalPl;
+        await syncSettingsToSupabase();
+        renderFormerStudents();
+        alert('سابقہ طالب علم کی پلے لسٹ محفوظ ہو گئی! ✅');
+    }
+
+    // ===== پلے لسٹس آٹو میچ اور بلک مینیجر =====
+    let parsedYtPlaylistsMap = new Map();
+    let draftCurrentPlaylists = [];
+    let draftFormerPlaylists = [];
+
+    function normalizeUrduForMatch(str) {
+        return (str || '')
+            .replace(/[\u064B-\u065F\u0670\u0640\u0621]/g, '')
+            .replace(/اللہ|الله/g, 'اللہ')
+            .replace(/[آأإ]/g, 'ا')
+            .replace(/[ىيئ]/g, 'ی')
+            .replace(/ؤ/g, 'و')
+            .replace(/[ةھہ]/g, 'ہ')
+            .replace(/[كک]/g, 'ک')
+            .replace(/رضوان|امام حسین|مسجد/g, ' ')
+            .replace(/[^\u0600-\u06FFa-zA-Z0-9\s]/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim()
+            .toLowerCase();
+    }
+
+    function parseBulkPlaylistsFromText(rawText) {
+        const lines = (rawText || '').split(/\r?\n/);
+        lines.forEach(line => {
+            const trimmed = line.trim();
+            if (!trimmed) return;
+            const idMatch = trimmed.match(/[?&]list=([a-zA-Z0-9_-]{10,})/) || trimmed.match(/\/playlist\/([a-zA-Z0-9_-]{10,})/);
+            if (!idMatch) return;
+            const id = idMatch[1];
+            let title = trimmed.split('|')[0].trim();
+            if (title.includes('http')) {
+                title = title.replace(/https?:\/\/\S+/g, '').trim();
+            }
+            if (!title) title = id;
+            parsedYtPlaylistsMap.set(id, { id, title });
+        });
+    }
+
+    function openPlaylistManager() {
+        if (!isTeacherMode) return;
+        draftCurrentPlaylists = names.map((_, idx) => (videoLists[idx] || '').trim());
+        draftFormerPlaylists = formerStudents.map(st => (st.playlist || '').trim());
+        document.getElementById('playlistMatchSummary').innerText = `کل موجودہ طلباء: ${names.length} | سابقہ طلباء: ${formerStudents.length}`;
+        renderPlaylistManagerList();
+        document.getElementById('playlistManagerModal').style.display = 'block';
+    }
+
+    function closePlaylistManager() {
+        document.getElementById('playlistManagerModal').style.display = 'none';
+    }
+
+    function renderPlaylistManagerList() {
+        const container = document.getElementById('playlistManagerList');
+        if (!container) return;
+        const allOptions = Array.from(parsedYtPlaylistsMap.values());
+
+        const buildOptionsHtml = (selectedId) => {
+            let opts = `<option value="">-- کوئی پلے لسٹ نہیں (خالی) --</option>`;
+            let foundSelected = !selectedId;
+            allOptions.forEach(pl => {
+                const sel = pl.id === selectedId ? 'selected' : '';
+                if (sel) foundSelected = true;
+                opts += `<option value="${pl.id}" ${sel}>${pl.title}</option>`;
+            });
+            if (!foundSelected && selectedId) {
+                opts += `<option value="${selectedId}" selected>موجودہ محفوظ شدہ (${selectedId.substring(0, 14)}...)</option>`;
+            }
+            return opts;
+        };
+
+        let html = `<div style="background:var(--primary); color:#fff; padding:6px 12px; border-radius:8px; font-weight:bold; font-size:19px; margin-bottom:8px;">📋 موجودہ طلباء (${names.length})</div>`;
+        names.forEach((n, i) => {
+            const curId = draftCurrentPlaylists[i] || '';
+            const badge = curId ? `<span class="pl-badge-ok">لگی ہوئی ہے</span>` : `<span class="pl-badge-empty">خالی</span>`;
+            html += `
+            <div class="pl-mgr-row">
+                <div class="pl-mgr-row-top">
+                    <span style="font-size:20px; font-weight:bold; color:var(--primary);">${i + 1}. ${n}</span>
+                    ${badge}
+                </div>
+                <select class="pl-mgr-select" onchange="draftCurrentPlaylists[${i}] = this.value; renderPlaylistManagerList();">
+                    ${buildOptionsHtml(curId)}
+                </select>
+            </div>`;
+        });
+
+        if (formerStudents.length > 0) {
+            html += `<div style="background:#ef6c00; color:#fff; padding:6px 12px; border-radius:8px; font-weight:bold; font-size:19px; margin:14px 0 8px 0;">📦 سابقہ طلباء (${formerStudents.length})</div>`;
+            formerStudents.forEach((st, j) => {
+                const curId = draftFormerPlaylists[j] || '';
+                const badge = curId ? `<span class="pl-badge-ok">لگی ہوئی ہے</span>` : `<span class="pl-badge-empty">خالی</span>`;
+                html += `
+                <div class="pl-mgr-row">
+                    <div class="pl-mgr-row-top">
+                        <span style="font-size:20px; font-weight:bold; color:#bf360c;">${j + 1}. ${st.name}</span>
+                        ${badge}
+                    </div>
+                    <select class="pl-mgr-select" onchange="draftFormerPlaylists[${j}] = this.value; renderPlaylistManagerList();">
+                        ${buildOptionsHtml(curId)}
+                    </select>
+                </div>`;
+            });
+        }
+
+        container.innerHTML = html;
+    }
+
+    function runAutoMatchPlaylists() {
+        const rawText = document.getElementById('bulkPlaylistPasteInput').value;
+        parseBulkPlaylistsFromText(rawText);
+        const allPlaylists = Array.from(parsedYtPlaylistsMap.values());
+        if (allPlaylists.length === 0) {
+            return alert("پہلے اوپر والے خانے میں یوٹیوب سے کاپی کی گئی پلے لسٹس پیسٹ کریں!");
+        }
+
+        const findBestPlaylistId = (studentName) => {
+            const targetSpaced = normalizeUrduForMatch(studentName);
+            const targetCompact = targetSpaced.replace(/\s+/g, '');
+            if (!targetCompact) return '';
+
+            // 1. مکمل نام کی یکسانیت (سپیس کے ساتھ یا بغیر سپیس)
+            for (const pl of allPlaylists) {
+                const plSpaced = normalizeUrduForMatch(pl.title);
+                const plCompact = plSpaced.replace(/\s+/g, '');
+                if (plSpaced === targetSpaced || plCompact === targetCompact) {
+                    return pl.id;
+                }
+            }
+
+            // 2. اگر پلے لسٹ کے عنوان میں پورا نام شامل ہو (اور کسی دوسرے طالب علم سے نہ ٹکرائے)
+            if (targetCompact.length >= 5) {
+                const candidates = allPlaylists.filter(pl => {
+                    const plCompact = normalizeUrduForMatch(pl.title).replace(/\s+/g, '');
+                    return plCompact.includes(targetCompact);
+                });
+                if (candidates.length === 1) {
+                    return candidates[0].id;
+                }
+            }
+            return '';
+        };
+
+        let matchedCurrent = 0;
+        names.forEach((n, i) => {
+            const foundId = findBestPlaylistId(n);
+            if (foundId) {
+                draftCurrentPlaylists[i] = foundId;
+                matchedCurrent++;
+            }
+        });
+
+        let matchedFormer = 0;
+        formerStudents.forEach((st, j) => {
+            const foundId = findBestPlaylistId(st.name);
+            if (foundId) {
+                draftFormerPlaylists[j] = foundId;
+                matchedFormer++;
+            }
+        });
+
+        document.getElementById('playlistMatchSummary').innerText =
+            `✅ کل ${allPlaylists.length} پلے لسٹس پڑھی گئیں | موجودہ طلباء میچ: ${matchedCurrent}/${names.length} | سابقہ طلباء میچ: ${matchedFormer}/${formerStudents.length}`;
+        renderPlaylistManagerList();
+    }
+
+    async function saveAllManagedPlaylists() {
+        if (!isTeacherMode) return;
+        const btn = document.getElementById('btnSaveAllPlaylists');
+        btn.innerText = "محفوظ ہو رہا ہے... ⏳";
+        btn.disabled = true;
+
+        try {
+            names.forEach((_, i) => {
+                videoLists[i] = (draftCurrentPlaylists[i] || '').trim();
+            });
+            formerStudents.forEach((st, j) => {
+                st.playlist = (draftFormerPlaylists[j] || '').trim();
+            });
+            await syncSettingsToSupabase();
+            updateAll();
+            closePlaylistManager();
+            alert("زبردست! تمام موجودہ اور سابقہ طلباء کی پلے لسٹس مستقل محفوظ ہو گئی ہیں۔ 🚀");
+        } catch (err) {
+            console.error(err);
+            alert("محفوظ کرنے میں مسئلہ آیا، انٹرنیٹ چیک کریں۔");
+        } finally {
+            btn.innerText = "💾 تمام پلے لسٹس محفوظ کریں";
+            btn.disabled = false;
+        }
     }
 
     async function moveToFormerStudent(index){
