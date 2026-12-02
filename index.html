@@ -35,7 +35,7 @@
             font-size: 24px !important;
         }
 
-        /* ===== یونیک گھومنے والا فونٹ و ویب سائٹ لوڈنگ سپنر ===== */
+        /* ===== میٹریل اسٹائل جامنی لوڈنگ سپنر ===== */
         #fontLoadingOverlay {
             position: fixed;
             inset: 0;
@@ -47,82 +47,49 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 16px;
+            gap: 14px;
             transition: opacity 0.35s ease;
         }
-        .unique-loader-wrap {
-            position: relative;
-            width: 86px;
-            height: 86px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        .material-spinner-svg {
+            width: 58px;
+            height: 58px;
+            animation: materialRotate 1.4s linear infinite;
+            filter: drop-shadow(0 2px 8px rgba(75, 0, 130, 0.35));
         }
-        .loader-ring-outer {
-            position: absolute;
-            inset: 0;
-            border-radius: 50%;
-            border: 4px solid transparent;
-            border-top-color: #4B0082;
-            border-bottom-color: #d4af37;
-            box-shadow: 0 0 22px rgba(75, 0, 130, 0.35), inset 0 0 12px rgba(212, 175, 55, 0.35);
-            animation: spinClockwise 1.15s linear infinite;
-        }
-        .loader-ring-middle {
-            position: absolute;
-            inset: 11px;
-            border-radius: 50%;
-            border: 4px dashed #b38728;
-            border-left-color: #ad1457;
-            border-right-color: #ff6f00;
-            animation: spinCounterClockwise 0.9s linear infinite;
-        }
-        .loader-ring-inner {
-            position: absolute;
-            inset: 23px;
-            border-radius: 50%;
-            border: 3px solid transparent;
-            border-top-color: #ffd700;
-            border-right-color: #4B0082;
-            animation: spinClockwise 0.65s ease-in-out infinite;
-        }
-        .loader-core-dot {
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-            background: radial-gradient(circle, #fff8dc 0%, #d4af37 65%, #4B0082 100%);
-            box-shadow: 0 0 14px rgba(212, 175, 55, 0.9);
-            animation: corePulse 0.9s ease-in-out infinite alternate;
+        .material-spinner-circle {
+            stroke: #4B0082;
+            stroke-width: 4.5;
+            stroke-linecap: round;
+            fill: none;
+            stroke-dasharray: 95, 150;
+            stroke-dashoffset: 0;
+            animation: materialDash 1.4s ease-in-out infinite;
         }
         .loader-loading-text {
             font-family: Arial, Helvetica, sans-serif !important;
-            font-size: 19px;
+            font-size: 18px;
             font-weight: 800;
-            letter-spacing: 2.5px;
+            letter-spacing: 2px;
             color: #4B0082;
-            background: rgba(255, 255, 255, 0.88);
-            padding: 4px 18px;
-            border-radius: 50px;
-            border: 2px solid #b38728;
-            box-shadow: 0 4px 14px rgba(75, 0, 130, 0.2), 0 0 10px rgba(255, 215, 0, 0.45);
             line-height: 1.4 !important;
-            animation: textGlowPulse 1.1s ease-in-out infinite alternate;
         }
-        @keyframes spinClockwise {
+        @keyframes materialRotate {
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
-        @keyframes spinCounterClockwise {
-            0% { transform: rotate(360deg); }
-            100% { transform: rotate(0deg); }
-        }
-        @keyframes corePulse {
-            from { transform: scale(0.8); opacity: 0.75; }
-            to { transform: scale(1.2); opacity: 1; }
-        }
-        @keyframes textGlowPulse {
-            from { opacity: 0.78; transform: scale(0.98); }
-            to { opacity: 1; transform: scale(1.02); }
+        @keyframes materialDash {
+            0% {
+                stroke-dasharray: 15, 150;
+                stroke-dashoffset: 0;
+            }
+            50% {
+                stroke-dasharray: 95, 150;
+                stroke-dashoffset: -32;
+            }
+            100% {
+                stroke-dasharray: 95, 150;
+                stroke-dashoffset: -125;
+            }
         }
 
         :root { 
@@ -737,12 +704,9 @@
 <body>
 
 <div id="fontLoadingOverlay">
-    <div class="unique-loader-wrap">
-        <div class="loader-ring-outer"></div>
-        <div class="loader-ring-middle"></div>
-        <div class="loader-ring-inner"></div>
-        <div class="loader-core-dot"></div>
-    </div>
+    <svg class="material-spinner-svg" viewBox="0 0 50 50">
+        <circle class="material-spinner-circle" cx="25" cy="25" r="20"></circle>
+    </svg>
     <div class="loader-loading-text">Loading...</div>
 </div>
 
