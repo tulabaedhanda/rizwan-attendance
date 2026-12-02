@@ -40,9 +40,9 @@
             position: fixed;
             inset: 0;
             z-index: 999999;
-            background: rgba(255, 250, 230, 0.72);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
+            background: rgba(255, 250, 230, 0.25);
+            backdrop-filter: blur(3px);
+            -webkit-backdrop-filter: blur(3px);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -71,6 +71,8 @@
             font-weight: 800;
             letter-spacing: 2px;
             color: #4B0082;
+            direction: ltr;
+            unicode-bidi: isolate;
             line-height: 1.4 !important;
         }
         @keyframes materialRotate {
@@ -278,6 +280,8 @@
             font-family: Arial, sans-serif !important;
             font-weight: 900;
             font-size: 19px;
+            direction: ltr;
+            display: inline-block;
         }
 
         /* ===== روزانہ حاضری کا خلاصہ (حاضر، غیر حاضر، رخصت) ===== */
@@ -707,7 +711,7 @@
     <svg class="material-spinner-svg" viewBox="0 0 50 50">
         <circle class="material-spinner-circle" cx="25" cy="25" r="20"></circle>
     </svg>
-    <div class="loader-loading-text">Loading...</div>
+    <div class="loader-loading-text" dir="ltr">Loading...</div>
 </div>
 
 <div class="container" id="mainContainer">
@@ -829,12 +833,12 @@
     <div id="regularStudentsTab" class="tab-content">
         <div style="text-align:center; padding:10px; font-weight:bold; font-size:26px; color:var(--primary);" class="monthTitle"></div>
         <div class="reg-days-banner">
-            📅 اس مہینے میں کل کلاس (حاضری) کے دن: <span class="reg-days-num" id="regTotalClassDays">0</span>
+            اس مہینے میں کل کلاس (حاضری) کے دن: <span class="reg-days-num" id="regTotalClassDays">0</span>
         </div>
 
         <div class="reg-section-box">
             <div class="reg-section-header reg-header-zero">
-                <span>🌟 بغیر کسی چھٹی کے مکمل حاضری (0 چھٹی)</span>
+                <span>بغیر کسی چھٹی کے مکمل حاضر ہونے والے طلباء</span>
                 <span class="reg-count-pill">تعداد: <span id="zeroAbsenceCount">0</span></span>
             </div>
             <table>
@@ -2138,7 +2142,7 @@
                 <tr>
                     <td class="reg-num-en">${idx + 1}</td>
                     <td class="student-name">${item.name}</td>
-                    <td><span class="reg-detail-badge reg-badge-perfect">مکمل (<span class="reg-num-en">${item.present}/${totalClassDays}</span>)</span></td>
+                    <td><span class="reg-detail-badge reg-badge-perfect"><span class="reg-num-en" dir="ltr">${item.present}/${totalClassDays}</span></span></td>
                 </tr>`).join('');
 
         oneBody.innerHTML = oneAbsenceList.length === 0
@@ -2147,7 +2151,7 @@
                 <tr>
                     <td class="reg-num-en">${idx + 1}</td>
                     <td class="student-name">${item.name}</td>
-                    <td><span class="reg-detail-badge reg-badge-one"><span class="reg-num-en">${item.present}/${totalClassDays}</span> (${item.reason})</span></td>
+                    <td><span class="reg-detail-badge reg-badge-one"><span class="reg-num-en" dir="ltr">${item.present}/${totalClassDays}</span> (${item.reason})</span></td>
                 </tr>`).join('');
     }
 
