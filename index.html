@@ -2320,7 +2320,7 @@
     }
 
     // ===== پلے لسٹس آٹو میچ اور بلک مینیجر =====
-    let parsedYtPlaylistsMap = new Map();
+    let parsedYtPlaylistsList = [];
     let draftCurrentPlaylists = [];
     let draftFormerPlaylists = [];
 
@@ -2342,6 +2342,7 @@
 
     function parseBulkPlaylistsFromText(rawText) {
         const lines = (rawText || '').split(/\r?\n/);
+        const seenTitleAndId = new Set(parsedYtPlaylistsList.map(item => `${item.title}|||${item.id}`));
         lines.forEach(line => {
             const trimmed = line.trim();
             if (!trimmed) return;
@@ -2353,7 +2354,11 @@
                 title = title.replace(/https?:\/\/\S+/g, '').trim();
             }
             if (!title) title = id;
-            parsedYtPlaylistsMap.set(id, { id, title });
+            const uniqueKey = `${title}|||${id}`;
+            if (!seenTitleAndId.has(uniqueKey)) {
+                seenTitleAndId.add(uniqueKey);
+                parsedYtPlaylistsList.push({ id, title });
+            }
         });
     }
 
@@ -2373,13 +2378,21 @@
     function renderPlaylistManagerList() {
         const container = document.getElementById('playlistManagerList');
         if (!container) return;
-        const allOptions = Array.from(parsedYtPlaylistsMap.values());
+        const allOptions = parsedYtPlaylistsList;
 
-        const buildOptionsHtml = (selectedId) => {
+        const buildOptionsHtml = (selectedId, studentName) => {
             let opts = `<option value="">-- کوئی پلے لسٹ نہیں (خالی) --</option>`;
             let foundSelected = !selectedId;
-            allOptions.forEach(pl => {
-                const sel = pl.id === selectedId ? 'selected' : '';
+            const targetCompact = normalizeUrduForMatch(studentName).replace(/\s+/g, '');
+            let bestMatchIndex = -1;
+            if (selectedId) {
+                bestMatchIndex = allOptions.findIndex(pl => pl.id === selectedId && normalizeUrduForMatch(pl.title).replace(/\s+/g, '').includes(targetCompact));
+                if (bestMatchIndex === -1) {
+                    bestMatchIndex = allOptions.findIndex(pl => pl.id === selectedId);
+                }
+            }
+            allOptions.forEach((pl, idx) => {
+                const sel = (selectedId && idx === bestMatchIndex) ? 'selected' : '';
                 if (sel) foundSelected = true;
                 opts += `<option value="${pl.id}" ${sel}>${pl.title}</option>`;
             });
@@ -2400,7 +2413,7 @@
                     ${badge}
                 </div>
                 <select class="pl-mgr-select" onchange="draftCurrentPlaylists[${i}] = this.value; renderPlaylistManagerList();">
-                    ${buildOptionsHtml(curId)}
+                    ${buildOptionsHtml(curId, n)}
                 </select>
             </div>`;
         });
@@ -2417,7 +2430,7 @@
                         ${badge}
                     </div>
                     <select class="pl-mgr-select" onchange="draftFormerPlaylists[${j}] = this.value; renderPlaylistManagerList();">
-                        ${buildOptionsHtml(curId)}
+                        ${buildOptionsHtml(curId, st.name)}
                     </select>
                 </div>`;
             });
@@ -2429,7 +2442,7 @@
     function runAutoMatchPlaylists() {
         const rawText = document.getElementById('bulkPlaylistPasteInput').value;
         parseBulkPlaylistsFromText(rawText);
-        const allPlaylists = Array.from(parsedYtPlaylistsMap.values());
+        const allPlaylists = parsedYtPlaylistsList;
         if (allPlaylists.length === 0) {
             return alert("پہلے اوپر والے خانے میں یوٹیوب سے کاپی کی گئی پلے لسٹس پیسٹ کریں!");
         }
@@ -2448,7 +2461,7 @@
                 }
             }
 
-            // 2. اگر پلے لسٹ کے عنوان میں پورا نام شامل ہو (اور کسی دوسرے طالب علم سے نہ ٹکرائے)
+            // 2. اگر پلے لسٹ کے عنوان میں پورا نام شامل ہو (مثلاً "جنت فاطمہ رضوان" یا "ایمان فاروق رضوان")
             if (targetCompact.length >= 5) {
                 const candidates = allPlaylists.filter(pl => {
                     const plCompact = normalizeUrduForMatch(pl.title).replace(/\s+/g, '');
@@ -2456,6 +2469,10 @@
                 });
                 if (candidates.length === 1) {
                     return candidates[0].id;
+                }
+                if (candidates.length > 1) {
+                    const rizwanMatch = candidates.filter(pl => pl.title.includes('رضوان'));
+                    if (rizwanMatch.length === 1) return rizwanMatch[0].id;
                 }
             }
             return '';
