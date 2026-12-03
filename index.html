@@ -443,21 +443,286 @@
         .fb-uploader-card select, .fb-uploader-card input, .fb-uploader-card textarea {
             width: 100%; padding: 10px; margin: 6px 0; border: 1px solid #ccc; border-radius: 8px; font-size: 18px; font-weight:bold; box-sizing: border-box; font-family: inherit;
         }
-        .fb-feed-container { display: flex; flex-direction: column; gap: 20px; max-height: 700px; overflow-y: auto; padding: 5px; }
+        .fb-feed-container { display: flex; flex-direction: column; gap: 16px; padding: 2px 0; }
         .fb-post-card {
-            background: rgba(255, 255, 255, 0.9); border: 1px solid #e0e0e0; border-radius: 12px; padding: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); text-align: right; position: relative;
+            background: #ffffff; border: 1px solid #dddfe2;
+            border-radius: 12px; padding: 12px 0 8px 0; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12); text-align: right; position: relative;
+            overflow: hidden;
         }
-        .fb-post-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f0f0f0; padding-bottom: 8px; margin-bottom: 12px; }
-        .fb-post-user { font-size: 20px; font-weight: bold; color: var(--primary); }
-        .fb-post-date { font-size: 14px; color: #777; font-family: Arial, sans-serif !important; }
-        .fb-post-title { font-size: 24px; font-weight: bold; color: #000000; margin-bottom: 12px; line-height: 1.5; }
+        .fb-post-header { display: flex; justify-content: space-between; align-items: center; padding: 0 14px 6px 14px; margin-bottom: 4px; gap: 8px; }
+        .fb-post-author-wrap { display: flex; align-items: center; gap: 10px; }
+        .fb-post-avatar {
+            width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+            background: linear-gradient(135deg, #4B0082 0%, #2b094d 100%);
+            border: 2px solid #b38728; color: #fcf6ba;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 19px; box-shadow: 0 2px 5px rgba(0,0,0,0.18);
+        }
+        .fb-post-meta { display: flex; flex-direction: column; }
+        .fb-post-user { font-size: 20px; font-weight: bold; color: #050505; line-height: 1.4 !important; }
+        .fb-post-date { font-size: 12px; color: #65676b; font-family: Arial, sans-serif !important; font-weight: 600; line-height: 1.3 !important; }
+        .fb-post-title { font-size: 22px; font-weight: bold; color: #050505; margin: 0 0 8px 0; padding: 0 14px; line-height: 1.6; }
         
         .fb-post-media { 
-            width: 100%; border-radius: 10px; border: 3px solid #b38728; box-shadow: inset 0 0 10px rgba(0,0,0,0.1), 0 2px 8px rgba(0,0,0,0.15); overflow: hidden; margin-bottom: 5px; position: relative; background: #fdfbf7;
+            width: 100%; overflow: hidden; margin: 4px 0 0 0; position: relative; background: transparent;
+            display: block;
+        }
+        .fb-post-media .native-yt-card {
+            border-radius: 0 !important;
+            border-left: none !important;
+            border-right: none !important;
+            margin: 0 auto !important;
+            box-shadow: none !important;
+            width: 100% !important;
+            max-width: 100% !important;
+        }
+        .fb-free-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            touch-action: pan-y;
+            user-select: none;
+            -webkit-user-drag: none;
         }
         
-        .timeline-text-post{ background:#fff; padding:18px; margin-top:12px; border-radius:12px; font-size:22px; font-weight:bold; line-height:1.9; white-space:pre-wrap; text-align:right; }
-        .fb-del-btn { background: #b71c1c; color: white; border: none; padding: 4px 12px; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: bold; }
+        .timeline-text-post { background: #f7f8fa; padding: 12px 14px; margin: 4px 14px 8px 14px; border-radius: 10px; font-size: 21px; font-weight: bold; line-height: 1.85; white-space: pre-wrap; text-align: right; color: #111; }
+        .fb-del-btn { background: #b71c1c; color: white; border: none; padding: 4px 12px; border-radius: 6px; cursor: pointer; font-size: 15px; font-weight: bold; flex-shrink: 0; }
+
+        /* ===== ہوبہو فیس بک اسٹائل لائیک اور کمنٹ سیکشن ===== */
+        .fb-ui-box,
+        .fb-ui-box * {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+            line-height: 1.35 !important;
+            box-sizing: border-box;
+        }
+        .fb-stats-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 9px 14px;
+            font-size: 14px;
+            color: #65676b;
+            direction: ltr;
+        }
+        .fb-like-badge-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #65676b;
+            font-size: 14px;
+        }
+        .fb-like-circle-icon {
+            width: 19px;
+            height: 19px;
+            border-radius: 50%;
+            background: #1877f2;
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .fb-comments-count-link {
+            color: #65676b;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .fb-comments-count-link:hover {
+            text-decoration: underline;
+        }
+        .fb-actions-bar {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-top: 1px solid #ced0d4;
+            border-bottom: 1px solid #ced0d4;
+            margin: 0 12px;
+            padding: 3px 0;
+            direction: ltr;
+        }
+        .fb-action-btn {
+            background: transparent;
+            border: none;
+            border-radius: 4px;
+            padding: 7px 6px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #65676b;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+        .fb-action-btn:hover {
+            background: #f2f2f2;
+        }
+        .fb-action-btn:active {
+            background: #e4e6eb;
+        }
+        .fb-action-btn.is-liked {
+            color: #1877f2 !important;
+        }
+        .fb-comments-section {
+            padding: 8px 14px 4px 14px;
+            direction: ltr;
+        }
+        .fb-comments-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .fb-comment-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            direction: ltr;
+        }
+        .fb-comment-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #e4e6eb;
+            color: #1c1e21;
+            font-weight: 700;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .fb-comment-body-col {
+            display: flex;
+            flex-direction: column;
+            max-width: calc(100% - 40px);
+        }
+        .fb-comment-bubble {
+            background: #f0f2f5;
+            border-radius: 18px;
+            padding: 8px 12px;
+            display: inline-block;
+            text-align: left;
+        }
+        .fb-comment-author {
+            font-size: 13px;
+            font-weight: 700;
+            color: #050505;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 2px;
+        }
+        .fb-comment-text {
+            font-size: 15px;
+            color: #050505;
+            word-wrap: break-word;
+            unicode-bidi: plaintext;
+        }
+        .fb-comment-subrow {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 2px 12px 0 12px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #65676b;
+        }
+        .fb-comment-del {
+            background: none;
+            border: none;
+            color: #d32f2f;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 0;
+        }
+        .fb-comment-form {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .fb-name-reveal-row {
+            display: none;
+            padding-left: 40px;
+        }
+        .fb-name-reveal-row.is-open {
+            display: block;
+        }
+        .fb-comment-name-input {
+            width: 100%;
+            background: #f0f2f5;
+            border: 1px solid #dcdfe3;
+            border-radius: 16px;
+            padding: 6px 12px;
+            font-size: 13px;
+            color: #050505;
+            outline: none;
+            unicode-bidi: plaintext;
+        }
+        .fb-comment-name-input:focus {
+            border-color: #1877f2;
+            background: #ffffff;
+        }
+        .fb-comment-composer {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            direction: ltr;
+        }
+        .fb-composer-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #e4e6eb;
+            color: #65676b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .fb-comment-pill {
+            flex: 1;
+            min-width: 0;
+            background: #f0f2f5;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            padding: 4px 8px 4px 14px;
+            gap: 6px;
+        }
+        .fb-comment-text-input {
+            flex: 1;
+            min-width: 0;
+            background: transparent;
+            border: none;
+            font-size: 14px;
+            color: #050505;
+            outline: none;
+            padding: 4px 0;
+            unicode-bidi: plaintext;
+        }
+        .fb-comment-text-input::placeholder {
+            color: #65676b;
+        }
+        .fb-comment-send-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: none;
+            background: transparent;
+            color: #1877f2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            padding: 0;
+        }
+        .fb-comment-send-btn:hover {
+            background: rgba(24, 119, 242, 0.1);
+        }
 
         .teacher-badge { background: rgba(232, 245, 233, 0.9); color: #2e7d32; border: 2px solid #4caf50; padding: 10px; border-radius: 10px; text-align: center; font-weight: bold; margin-bottom: 15px; font-size: 20px; }
 
@@ -574,10 +839,10 @@
             position: absolute;
             top: 0; left: 0;
             width: 100%; height: 100%;
-            object-fit: cover;
+            object-fit: contain;
             z-index: 2;
             pointer-events: none;
-            background: radial-gradient(circle at center, #3b1775 0%, #150b29 100%);
+            background: #000;
             transition: opacity 0.3s ease;
         }
 
@@ -732,7 +997,7 @@
         }
 
         @media print {
-            .tabs, .footer-tools, .date-picker-container, .login-portal, .teacher-badge, .management-panel, .fb-uploader-card, .fb-del-btn, .parent-notice-bar, .three-dots-btn, .voice-mic-btn, .font-toggle-group, .teacher-font-control { display: none !important; }
+            .tabs, .footer-tools, .date-picker-container, .login-portal, .teacher-badge, .management-panel, .fb-uploader-card, .fb-del-btn, .parent-notice-bar, .three-dots-btn, .voice-mic-btn, .font-toggle-group, .teacher-font-control, .fb-actions-bar, .fb-comment-form, .fb-comment-del { display: none !important; }
             * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
         }
     </style>
@@ -979,6 +1244,9 @@
 
 <script>
     const GOOGLE_MIC_SVG = `<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" style="display:block;"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z"/></svg>`;
+
+    // پرانا محفوظ شدہ کمنٹ نام صاف کریں تاکہ پہلے سے کوئی نام لکھا نہ آئے
+    try { localStorage.removeItem('rizwan_masjid_commenter_name'); } catch (e) {}
 
     // جمیل نوری فونٹ اور مکمل ویب سائٹ لوڈ ہونے تک لوڈنگ سپنر چلائیں
     let isFontLoadedFlag = false;
@@ -1551,7 +1819,7 @@
         const dObj = new Date(); const formattedCurrentUrduDate = `${urduDays[dObj.getDay()]}، ${dObj.getDate()} ${urduMonths[dObj.getMonth()]} ${dObj.getFullYear()}`;
         if(!title) return alert("براہ کرم عنوان لکھیں!"); if(!url && !text){ alert('لنک یا پیغام درج کریں'); return; }
 
-        timelinePosts.unshift({ student, title, text, url: url || "", date: formattedCurrentUrduDate });
+        timelinePosts.unshift({ student, title, text, url: url || "", date: formattedCurrentUrduDate, likes: 0, comments: [] });
         await syncSettingsToSupabase();
         document.getElementById('mediaTitleInput').value = ''; document.getElementById('mediaUrlInput').value = ''; document.getElementById('timelineText').value = '';
         renderTimeline();
@@ -1572,6 +1840,126 @@
         return '';
     }
 
+    function extractGoogleDriveId(url) {
+        if (!url) return '';
+        const m1 = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+        if (m1) return m1[1];
+        const m2 = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+        if (m2) return m2[1];
+        const m3 = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+        if (m3) return m3[1];
+        return '';
+    }
+
+    function handleDriveImgError(imgEl, driveId) {
+        if (!imgEl.dataset.triedBackup) {
+            imgEl.dataset.triedBackup = '1';
+            imgEl.src = `https://drive.google.com/thumbnail?id=${driveId}&sz=w1600`;
+        } else {
+            const iframe = document.createElement('iframe');
+            iframe.src = `https://drive.google.com/file/d/${driveId}/preview`;
+            iframe.style.cssText = 'aspect-ratio: 16/9; width: 100%; border: none; display: block;';
+            iframe.allowFullscreen = true;
+            imgEl.replaceWith(iframe);
+        }
+    }
+
+    function pauseAllDriveVideos(exceptVideoEl = null) {
+        document.querySelectorAll('.fb-drive-video').forEach(v => {
+            if (v !== exceptVideoEl && !v.paused) {
+                try { v.pause(); } catch (e) {}
+            }
+        });
+    }
+
+    function probeDriveVideo(driveId, wrapId) {
+        const probe = document.createElement('video');
+        probe.preload = 'metadata';
+        probe.muted = true;
+        const streamUrl = `https://drive.usercontent.google.com/download?id=${driveId}&export=download&confirm=t`;
+
+        const cleanup = () => {
+            probe.onloadedmetadata = null;
+            probe.onerror = null;
+            try {
+                probe.removeAttribute('src');
+                probe.load();
+            } catch (e) {}
+        };
+
+        probe.onloadedmetadata = function() {
+            const vw = probe.videoWidth || 0;
+            const vh = probe.videoHeight || 0;
+            cleanup();
+            const wrap = document.getElementById(wrapId);
+            if (!wrap) return;
+            wrap.dataset.isDriveVideo = '1';
+            if (vw > 0 && vh > 0) {
+                wrap.dataset.vw = vw;
+                wrap.dataset.vh = vh;
+            }
+            const playOverlay = wrap.querySelector('.fb-drive-play-layer');
+            if (playOverlay) playOverlay.style.display = 'flex';
+        };
+
+        probe.onerror = function() {
+            cleanup();
+        };
+
+        probe.src = streamUrl;
+    }
+
+    function playDriveVideo(wrapId, driveId) {
+        const wrap = document.getElementById(wrapId);
+        if (!wrap) return;
+        pauseAllCustomYT();
+        pauseAllDriveVideos();
+
+        const img = wrap.querySelector('img.fb-free-img');
+        const natW = Number(wrap.dataset.vw) || (img && img.naturalWidth) || 16;
+        const natH = Number(wrap.dataset.vh) || (img && img.naturalHeight) || 9;
+        const streamUrl = `https://drive.usercontent.google.com/download?id=${driveId}&export=download&confirm=t`;
+
+        const videoEl = document.createElement('video');
+        videoEl.className = 'fb-drive-video';
+        videoEl.controls = true;
+        videoEl.autoplay = true;
+        videoEl.playsInline = true;
+        videoEl.setAttribute('playsinline', '');
+        videoEl.setAttribute('webkit-playsinline', '');
+        videoEl.style.cssText = 'width: 100%; height: auto; display: block; background: #000;';
+        if (img && img.src) videoEl.poster = img.src;
+
+        videoEl.onplay = function() {
+            pauseAllCustomYT();
+            pauseAllDriveVideos(videoEl);
+        };
+
+        videoEl.onerror = function() {
+            const iframe = document.createElement('iframe');
+            iframe.src = `https://drive.google.com/file/d/${driveId}/preview`;
+            iframe.style.cssText = `aspect-ratio: ${natW} / ${natH}; width: 100%; border: none; display: block; background: #000;`;
+            iframe.allowFullscreen = true;
+            iframe.allow = 'autoplay; fullscreen';
+            wrap.innerHTML = '';
+            wrap.appendChild(iframe);
+        };
+
+        videoEl.src = streamUrl;
+        wrap.innerHTML = '';
+        wrap.appendChild(videoEl);
+        videoEl.play().catch(() => {});
+    }
+
+    function escapeHtmlSafe(str) {
+        return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
     function formatTimeSec(sec) {
         sec = Math.floor(sec || 0);
         const m = String(Math.floor(sec / 60)).padStart(2, '0');
@@ -1580,12 +1968,8 @@
     }
 
     function buildCustomYTBox({ boxId, videoId = '', listId = '', isShort = false }) {
-        const cardStyle = isShort
-            ? "max-width: 340px; width: 100%;"
-            : "max-width: 100%; width: 100%;";
-        const stageStyle = isShort
-            ? "aspect-ratio: 9/16;"
-            : "aspect-ratio: 16/9;";
+        const cardStyle = "max-width: 100%; width: 100%;";
+        const stageStyle = isShort ? "aspect-ratio: 9/16;" : "aspect-ratio: 16/9;";
         const thumbSrc = videoId
             ? `https://i.ytimg.com/vi/${videoId}/sddefault.jpg`
             : `data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7`;
@@ -1597,7 +1981,7 @@
         <div class="native-yt-card" id="${boxId}" data-videoid="${videoId}" data-listid="${listId}" style="${cardStyle}">
             <div class="native-yt-stage" style="${stageStyle}">
                 <div class="native-yt-player-target" id="target_${boxId}"></div>
-                <img class="native-yt-thumb" src="${thumbSrc}" ${thumbFallback} alt="Video">
+                <img class="native-yt-thumb" src="${thumbSrc}" ${thumbFallback} alt="Video" loading="lazy">
                 <div class="native-yt-click-layer" onclick="toggleCustomYT('${boxId}')">
                     <div class="native-yt-center-btn" onclick="event.stopPropagation(); toggleCustomYT('${boxId}')"><svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><polygon points="6,4 20,12 6,20"></polygon></svg></div>
                 </div>
@@ -1618,33 +2002,248 @@
             const isShort = url.includes('/shorts/');
             const boxId = `ytbox_${idx}_${videoId}`;
             return buildCustomYTBox({ boxId, videoId, isShort });
-        } else if (url.includes('drive.google.com')) {
-            let embedUrl = url.replace('/view?usp=sharing', '/preview').replace('/view', '/preview');
-            return `<iframe src="${embedUrl}" style="aspect-ratio: 16/9; width: 100%; border:none; border-radius:12px;" allowfullscreen></iframe>`;
+        } else if (url.includes('drive.google.com') || url.includes('lh3.googleusercontent.com')) {
+            const driveId = extractGoogleDriveId(url);
+            if (driveId) {
+                const directImgUrl = `https://lh3.googleusercontent.com/d/${driveId}`;
+                const wrapId = `driveMediaWrap_${idx}_${driveId}`;
+                setTimeout(() => probeDriveVideo(driveId, wrapId), 0);
+                return `
+                    <div id="${wrapId}" style="position: relative; width: 100%; overflow: hidden;">
+                        <img src="${directImgUrl}" class="fb-free-img" loading="lazy" alt="میڈیا" onerror="handleDriveImgError(this, '${driveId}')">
+                        <div class="fb-drive-play-layer" onclick="playDriveVideo('${wrapId}', '${driveId}')" style="display: none; position: absolute; inset: 0; align-items: center; justify-content: center; cursor: pointer; background: rgba(0,0,0,0.18);">
+                            <div class="native-yt-center-btn"><svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><polygon points="6,4 20,12 6,20"></polygon></svg></div>
+                        </div>
+                    </div>`;
+            }
+            let embedUrl = url.replace('/view?usp=sharing', '/preview').replace('/view', '/preview').replace('?usp=drivesdk', '');
+            return `<iframe src="${embedUrl}" style="aspect-ratio: 16/9; width: 100%; border:none;" allowfullscreen></iframe>`;
         } else if (url.includes('facebook.com') || url.includes('fb.watch')) {
-            return `<iframe src="https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url)}&show_text=0" style="aspect-ratio: 16/9; width: 100%; border:none; border-radius:12px;" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>`;
+            let encodedUrl = encodeURIComponent(url);
+            return `<iframe src="https://www.facebook.com/plugins/video.php?href=${encodedUrl}&show_text=0" style="aspect-ratio: 16/9; width: 100%; border:none;" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>`;
         } else { 
-            return `<img src="${url}" style="width: 100%; height: auto; border-radius: 12px; display: block; object-fit: contain;" loading="lazy">`; 
+            return `<img src="${url}" class="fb-free-img" loading="lazy" alt="تصویر">`; 
         }
+    }
+
+    function getLikedPostsMap() {
+        try {
+            return JSON.parse(localStorage.getItem('rizwan_masjid_liked_posts') || '{}');
+        } catch (e) { return {}; }
+    }
+
+    function saveLikedPostsMap(map) {
+        try {
+            localStorage.setItem('rizwan_masjid_liked_posts', JSON.stringify(map));
+        } catch (e) {}
+    }
+
+    function getPostUniqueKey(post, idx) {
+        return `${post.date || ''}_${post.title || ''}_${idx}`;
+    }
+
+    async function quietlySyncTimelineToCloud() {
+        try {
+            const cachedRaw = localStorage.getItem('rizwan_masjid_settings_cache');
+            if (cachedRaw) {
+                const cachedObj = JSON.parse(cachedRaw);
+                cachedObj.timeline = timelinePosts;
+                localStorage.setItem('rizwan_masjid_settings_cache', JSON.stringify(cachedObj));
+            }
+        } catch (e) {}
+
+        try {
+            await _supabase
+                .from('masjid_settings')
+                .update({ timeline: JSON.stringify(timelinePosts) })
+                .eq('id', 1);
+        } catch (err) {
+            console.warn("Timeline sync note:", err);
+        }
+    }
+
+    function togglePostLike(idx) {
+        const post = timelinePosts[idx];
+        if (!post) return;
+        const likedMap = getLikedPostsMap();
+        const key = getPostUniqueKey(post, idx);
+        post.likes = Math.max(0, Number(post.likes) || 0);
+
+        if (likedMap[key]) {
+            delete likedMap[key];
+            post.likes = Math.max(0, post.likes - 1);
+        } else {
+            likedMap[key] = true;
+            post.likes += 1;
+        }
+        saveLikedPostsMap(likedMap);
+        renderTimeline();
+        quietlySyncTimelineToCloud();
+    }
+
+    function revealCommentNameRow(idx) {
+        if (isTeacherMode) return;
+        const rowEl = document.getElementById(`fbNameRow_${idx}`);
+        if (rowEl) rowEl.classList.add('is-open');
+    }
+
+    function focusPostComment(idx) {
+        revealCommentNameRow(idx);
+        const inputEl = document.getElementById(`fbCommentInput_${idx}`);
+        if (inputEl) {
+            inputEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            inputEl.focus();
+        }
+    }
+
+    function submitPostComment(idx, e) {
+        if (e) e.preventDefault();
+        const post = timelinePosts[idx];
+        if (!post) return;
+
+        const nameInput = document.getElementById(`fbCommentName_${idx}`);
+        const textInput = document.getElementById(`fbCommentInput_${idx}`);
+        if (!textInput) return;
+
+        const textVal = textInput.value.trim();
+        if (!textVal) return;
+
+        let authorVal = nameInput ? nameInput.value.trim() : '';
+        if (!authorVal) {
+            authorVal = isTeacherMode ? 'ناصر علی (استاد)' : 'زائر';
+        }
+
+        const dObj = new Date();
+        const commentDate = `${dObj.getDate()} ${urduMonths[dObj.getMonth()]} ${dObj.getFullYear()}`;
+
+        if (!Array.isArray(post.comments)) post.comments = [];
+        post.comments.push({
+            name: authorVal,
+            text: textVal,
+            date: commentDate
+        });
+
+        renderTimeline();
+        quietlySyncTimelineToCloud();
+    }
+
+    function deletePostComment(postIdx, commentIdx) {
+        if (!isTeacherMode) return;
+        const post = timelinePosts[postIdx];
+        if (!post || !Array.isArray(post.comments)) return;
+        if (!confirm("کیا آپ یہ تبصرہ حذف کرنا چاہتے ہیں؟")) return;
+        post.comments.splice(commentIdx, 1);
+        renderTimeline();
+        quietlySyncTimelineToCloud();
     }
 
     function renderTimeline() {
         pauseAllCustomYT();
-        const feed = document.getElementById('fbFeedTimeline'); feed.innerHTML = '';
-        if(timelinePosts.length === 0) return;
+        const feed = document.getElementById('fbFeedTimeline');
+        if(!timelinePosts || timelinePosts.length === 0) {
+            feed.innerHTML = '';
+            return;
+        }
+
+        const likedMap = getLikedPostsMap();
+
+        let html = '';
         timelinePosts.forEach((post, idx) => {
-            const delBtn = isTeacherMode ? `<button class="fb-del-btn" onclick="deleteTimelinePost(${idx})">حذف کریں</button>` : '';
-            feed.innerHTML += `
+            if (typeof post.likes !== 'number') post.likes = Number(post.likes) || 0;
+            if (!Array.isArray(post.comments)) post.comments = [];
+
+            const isLiked = !!likedMap[getPostUniqueKey(post, idx)];
+            const deleteBtnHtml = isTeacherMode ? `<button class="fb-del-btn" onclick="deleteTimelinePost(${idx})">حذف کریں</button>` : '';
+            const tagStudentHtml = post.student ? `<span style="background:rgba(75, 0, 130, 0.12); color:#4B0082; padding:1px 8px; border-radius:4px; font-size:14px; margin-right:6px; font-weight:bold;">👤 ${post.student}</span>` : '';
+
+            let commentsListHtml = '';
+            if (post.comments.length > 0) {
+                commentsListHtml = `<div class="fb-comments-list">` + post.comments.map((cm, cIdx) => {
+                    const safeAuthor = escapeHtmlSafe(cm.name || 'زائر');
+                    const safeText = escapeHtmlSafe(cm.text || '');
+                    const safeDate = escapeHtmlSafe(cm.date || '');
+                    const firstChar = (cm.name || 'U').trim().charAt(0).toUpperCase();
+                    const delCommentBtn = isTeacherMode ? `<button type="button" class="fb-comment-del" onclick="deletePostComment(${idx}, ${cIdx})">Delete</button>` : '';
+                    return `
+                        <div class="fb-comment-item">
+                            <div class="fb-comment-avatar">${escapeHtmlSafe(firstChar)}</div>
+                            <div class="fb-comment-body-col">
+                                <div class="fb-comment-bubble">
+                                    <div class="fb-comment-author"><span>${safeAuthor}</span></div>
+                                    <div class="fb-comment-text">${safeText}</div>
+                                </div>
+                                <div class="fb-comment-subrow">
+                                    ${safeDate ? `<span>${safeDate}</span>` : ''}
+                                    ${delCommentBtn}
+                                </div>
+                            </div>
+                        </div>`;
+                }).join('') + `</div>`;
+            }
+
+            const commentCountLabel = post.comments.length === 1 ? '1 Comment' : `${post.comments.length} Comments`;
+
+            html += `
                 <div class="fb-post-card">
                     <div class="fb-post-header">
-                        <div><span class="fb-post-user">رضوان مسجد گیلری</span></div>
-                        <div><span class="fb-post-date">${post.date}</span> ${delBtn}</div>
+                        <div class="fb-post-author-wrap">
+                            <div class="fb-post-avatar">🕌</div>
+                            <div class="fb-post-meta">
+                                <div><span class="fb-post-user">رضوان مسجد گیلری</span>${tagStudentHtml}</div>
+                                <span class="fb-post-date">${post.date}</span>
+                            </div>
+                        </div>
+                        <div>${deleteBtnHtml}</div>
                     </div>
                     <div class="fb-post-title">${post.title}</div>
                     ${post.text ? `<div class="timeline-text-post">${post.text}</div>` : ''}
-                    ${post.url ? `<div class="fb-post-media" style="background: transparent; border: none; box-shadow: none;">${formatMediaEmbed(post.url, idx)}</div>` : ''}
+                    ${post.url ? `<div class="fb-post-media">${formatMediaEmbed(post.url, idx)}</div>` : ''}
+
+                    <div class="fb-ui-box">
+                        <div class="fb-stats-bar">
+                            <div class="fb-like-badge-wrap">
+                                <span class="fb-like-circle-icon">
+                                    <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg>
+                                </span>
+                                <span>${post.likes}</span>
+                            </div>
+                            <div class="fb-comments-count-link" onclick="focusPostComment(${idx})">${commentCountLabel}</div>
+                        </div>
+
+                        <div class="fb-actions-bar">
+                            <button type="button" class="fb-action-btn ${isLiked ? 'is-liked' : ''}" onclick="togglePostLike(${idx})">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="${isLiked ? '#1877f2' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>
+                                <span>Like</span>
+                            </button>
+                            <button type="button" class="fb-action-btn" onclick="focusPostComment(${idx})">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                                <span>Comment</span>
+                            </button>
+                        </div>
+
+                        <div class="fb-comments-section">
+                            ${commentsListHtml}
+                            <form class="fb-comment-form" onsubmit="submitPostComment(${idx}, event)">
+                                <div class="fb-name-reveal-row" id="fbNameRow_${idx}">
+                                    <input type="text" id="fbCommentName_${idx}" class="fb-comment-name-input" value="" autocomplete="off" placeholder="Your name...">
+                                </div>
+                                <div class="fb-comment-composer">
+                                    <div class="fb-composer-avatar">
+                                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                                    </div>
+                                    <div class="fb-comment-pill">
+                                        <input type="text" id="fbCommentInput_${idx}" class="fb-comment-text-input" autocomplete="off" placeholder="Write a comment..." onfocus="revealCommentNameRow(${idx})">
+                                        <button type="submit" class="fb-comment-send-btn" title="Post comment">
+                                            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
                 </div>`;
         });
+        feed.innerHTML = html;
         setupNativeYouTubeCards();
     }
 
@@ -1675,12 +2274,8 @@
                 const stageEl = box.querySelector('.native-yt-stage');
                 if (data.width && data.height && stageEl) {
                     stageEl.style.aspectRatio = `${data.width} / ${data.height}`;
-                    if (data.height > data.width) {
-                        box.style.maxWidth = '340px';
-                        box.style.margin = '0 auto';
-                    } else {
-                        box.style.maxWidth = '100%';
-                    }
+                    box.style.maxWidth = '100%';
+                    box.style.width = '100%';
                 }
             }).catch(() => {});
     }
@@ -1896,6 +2491,7 @@
         Object.keys(ytPlayers).forEach(id => {
             if (id !== exceptBoxId) pauseCustomYT(id);
         });
+        pauseAllDriveVideos();
     }
 
     function getVolumeSVG(muted) {
