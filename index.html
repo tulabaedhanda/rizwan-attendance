@@ -146,21 +146,35 @@
             font-size: 18px; margin-bottom: 12px;
         }
 
-        /* ===== چھٹی کی وجہ (گلاسی بارڈر بینر + استاد ان پٹ باکس) ===== */
+        /* ===== چھٹی کی وجہ (اوپر چپکا ہوا بڑا گلاسی باکس + پیچھے ہلکا بلر) ===== */
         .holiday-glass-banner {
             display: none;
-            background: rgba(183, 28, 28, 0.14);
-            backdrop-filter: blur(12px) saturate(160%);
-            -webkit-backdrop-filter: blur(12px) saturate(160%);
-            border: 2px solid rgba(183, 28, 28, 0.45);
-            box-shadow: 0 6px 18px rgba(183, 28, 28, 0.16), inset 0 0 14px rgba(255, 255, 255, 0.45);
-            border-radius: 14px;
-            padding: 10px 16px;
+            position: sticky;
+            top: 8px;
+            z-index: 40;
+            background: rgba(255, 235, 238, 0.72);
+            backdrop-filter: blur(10px) saturate(165%);
+            -webkit-backdrop-filter: blur(10px) saturate(165%);
+            border: 2.5px solid rgba(183, 28, 28, 0.5);
+            box-shadow: 0 10px 26px rgba(183, 28, 28, 0.22), inset 0 0 16px rgba(255, 255, 255, 0.55);
+            border-radius: 16px;
+            padding: 14px 18px;
             margin-bottom: 14px;
             text-align: center;
             color: #8e0000;
-            font-size: 22px;
+        }
+        .holiday-glass-label {
+            font-size: 18px;
             font-weight: bold;
+            color: #b71c1c;
+            line-height: 1.4 !important;
+            margin-bottom: 2px;
+        }
+        .holiday-glass-reason {
+            font-size: 28px;
+            font-weight: bold;
+            color: #7f0000;
+            line-height: 1.6 !important;
         }
         .holiday-editor-box {
             display: none;
@@ -272,16 +286,16 @@
             box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
         }
         .reg-section-header {
-            padding: 12px 14px;
+            padding: 14px 14px;
             color: #ffffff;
-            font-size: 22px;
+            font-size: 23px;
             font-weight: bold;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
-            gap: 4px;
+            gap: 6px;
         }
         .reg-header-zero {
             background: linear-gradient(90deg, #1b5e20 0%, #2e7d32 100%);
@@ -293,19 +307,19 @@
         }
         .reg-count-big {
             color: #fcf6ba;
-            font-size: 28px;
+            font-size: 35px;
             font-weight: bold;
             text-align: center;
-            line-height: 1.5 !important;
+            line-height: 1.45 !important;
         }
         .reg-count-big span {
             font-family: Arial, sans-serif !important;
             font-weight: 900;
-            font-size: 30px;
+            font-size: 38px;
             color: #ffffff;
         }
         .reg-plain-record {
-            font-size: 20px;
+            font-size: 25px;
             font-weight: bold;
         }
         .reg-plain-perfect {
@@ -317,7 +331,7 @@
         .reg-num-en {
             font-family: Arial, sans-serif !important;
             font-weight: 900;
-            font-size: 20px;
+            font-size: 26px;
             direction: ltr;
             display: inline-block;
         }
@@ -429,8 +443,8 @@
             line-height: 1.35 !important;
         }
         .monthly-reg-table th {
-            background: var(--primary);
-            color: #ffffff;
+            background: var(--primary) !important;
+            color: #ffffff !important;
         }
         .reg-sticky-no {
             position: sticky;
@@ -464,17 +478,20 @@
             z-index: 5;
         }
         .reg-day-num-cell {
+            background: var(--primary) !important;
+            color: #ffffff !important;
             font-family: Arial, sans-serif !important;
-            font-size: 13px !important;
+            font-size: 15px !important;
             font-weight: 900 !important;
-            min-width: 26px;
-            padding: 3px 2px !important;
+            min-width: 30px;
+            padding: 9px 3px !important;
         }
         .reg-day-name-cell {
-            background: #ede7f6 !important;
-            color: #311b92 !important;
-            font-size: 12px !important;
-            padding: 3px 1px !important;
+            background: var(--primary) !important;
+            color: #ffffff !important;
+            font-size: 15px !important;
+            font-weight: bold !important;
+            padding: 9px 2px !important;
             white-space: nowrap;
         }
         .reg-mark-p {
@@ -496,20 +513,30 @@
             font-size: 15px !important;
         }
         .reg-holiday-col-cell {
-            background: #c62828 !important;
-            color: #ffffff !important;
-            vertical-align: middle !important;
+            background: #ef9a9a !important;
+            vertical-align: stretch !important;
             text-align: center !important;
-            padding: 6px 2px !important;
-            min-width: 28px;
+            padding: 8px 2px !important;
+            min-width: 34px;
+            height: 1px;
+        }
+        .reg-holiday-repeat-wrap {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            align-items: center;
+            height: 100%;
+            min-height: 100%;
+            gap: 28px;
         }
         .reg-holiday-vertical-text {
             writing-mode: vertical-rl;
-            text-orientation: mixed;
-            color: #ffffff !important;
-            font-weight: bold !important;
-            font-size: 18px !important;
-            letter-spacing: 0.5px;
+            transform: rotate(180deg);
+            color: #ffd600 !important;
+            text-shadow: 0 1px 2px rgba(90, 0, 0, 0.85), 0 0 1px rgba(60, 0, 0, 0.9);
+            font-weight: 900 !important;
+            font-size: 20px !important;
+            letter-spacing: 0.4px;
             display: inline-block;
             margin: 0 auto;
             white-space: nowrap;
@@ -1310,7 +1337,7 @@
             body.printing-monthly-register .reg-day-name-cell {
                 min-width: 0 !important;
                 font-size: 8px !important;
-                padding: 1px 0 !important;
+                padding: 2px 0 !important;
             }
             body.printing-monthly-register .reg-holiday-vertical-text {
                 font-size: 10px !important;
@@ -1363,8 +1390,8 @@
         <button class="tab-btn active" onclick="openTab('dailyAtt', event)">حاضری</button>
         <button class="tab-btn" onclick="openTab('dailyLesson', event)">سبق</button>
         <button class="tab-btn" onclick="openTab('videoTab', event)">ویڈیوز</button>
-        <button class="tab-btn" onclick="openTab('monthlyRegisterTab', event)">ماہانہ رجسٹر</button>
         <button class="tab-btn" onclick="openTab('attReport', event)">حاضری رپورٹ</button>
+        <button class="tab-btn" onclick="openTab('monthlyRegisterTab', event)">ماہانہ رجسٹر</button>
         <button class="tab-btn" onclick="openTab('regularStudentsTab', event)">پابند طلباء</button>
         <button class="tab-btn" onclick="openTab('lessReport', event)">سبق رپورٹ</button>
         <button class="tab-btn" onclick="openTab('miscellaneousTab', event)">متفرق</button>
@@ -1467,21 +1494,21 @@
         </table>
     </div>
 
-    <div id="monthlyRegisterTab" class="tab-content">
-        <div style="text-align:center; padding:8px; font-weight:bold; font-size:26px; color:var(--primary);">
-            رجسٹر حاضری روزانہ - <span class="monthTitle"></span>
-        </div>
-        <div class="register-scroll-wrap">
-            <table class="monthly-reg-table" id="monthlyRegisterTable"></table>
-        </div>
-    </div>
-
     <div id="attReport" class="tab-content">
         <div style="text-align:center; padding:10px; font-weight:bold; font-size:26px; color:var(--primary);" class="monthTitle"></div>
         <table>
             <thead><tr><th>نام</th><th style="background:var(--present-clr)">حاضر</th><th style="background:var(--absent-clr)">غیر حاضر</th><th style="background:var(--leave-clr)">رخصت</th></tr></thead>
             <tbody id="attReportBody"></tbody>
         </table>
+    </div>
+
+    <div id="monthlyRegisterTab" class="tab-content">
+        <div style="text-align:center; padding:8px; font-weight:bold; font-size:26px; color:var(--primary);">
+            رجسٹر حاضری - <span class="monthTitle"></span>
+        </div>
+        <div class="register-scroll-wrap">
+            <table class="monthly-reg-table" id="monthlyRegisterTable"></table>
+        </div>
     </div>
 
     <div id="regularStudentsTab" class="tab-content">
@@ -2180,10 +2207,10 @@
 
         const reason = (holidayReasons && holidayReasons[date]) ? holidayReasons[date].trim() : '';
         if (reason) {
-            banner.innerText = reason;
+            banner.innerHTML = `<div class="holiday-glass-label">وجہ چھٹی کی</div><div class="holiday-glass-reason">${escapeHtmlSafe(reason)}</div>`;
             banner.style.display = 'block';
         } else {
-            banner.innerText = '';
+            banner.innerHTML = '';
             banner.style.display = 'none';
         }
 
@@ -3258,36 +3285,6 @@
         }
     }
 
-    let autoLessonSyncTimer = null;
-    function scheduleAutoLessonSave(dateStr, studentName) {
-        if (!isTeacherMode) return;
-        clearTimeout(autoLessonSyncTimer);
-        autoLessonSyncTimer = setTimeout(async () => {
-            try {
-                const r = globalData[dateStr] && globalData[dateStr][studentName];
-                if (!r) return;
-                const payload = [{
-                    date: dateStr,
-                    student_name: studentName,
-                    attendance_status: r.aS || '---',
-                    attendance_class: r.aC || 'status-btn',
-                    lesson_status: r.lS || '---',
-                    lesson_class: r.lC || 'status-btn',
-                    quran_lesson: r.w || '',
-                    prayer_lesson: r.wD || ''
-                }];
-                const { error } = await _supabase.from('attendance_records').upsert(payload, { onConflict: 'date,student_name' });
-                if (!error) {
-                    unsavedChanges = false;
-                    const noticeEl = document.getElementById('unsavedNotice');
-                    if (noticeEl) noticeEl.style.display = 'none';
-                }
-            } catch (err) {
-                console.warn("Auto lesson save note:", err);
-            }
-        }, 1200);
-    }
-
     function saveLocalRecord(name, k, v, c) {
         const d = document.getElementById('mainDate').value;
         if(!globalData[d]) globalData[d] = {};
@@ -3300,10 +3297,6 @@
 
         localStorage.setItem('rizwan_masjid_backup', JSON.stringify(globalData));
         unsavedChanges = true; document.getElementById('unsavedNotice').style.display = 'block';
-
-        if (k === 'w' || k === 'wD') {
-            scheduleAutoLessonSave(d, name);
-        }
     }
 
     function tglA(el, name) {
@@ -3360,7 +3353,7 @@
         finally { if(btn) { btn.innerText = "سارا ریکارڈ آن لائن بھیجیں 🚀"; btn.disabled = false; } }
     }
 
-    // ===== ماہانہ رجسٹر (پورے مہینے کی ایک ساتھ حاضری + چھٹی کا سرخ ورٹیکل کالم) =====
+    // ===== ماہانہ رجسٹر (پورے مہینے کی ایک ساتھ حاضری + چھٹی کا ہلکا سرخ ورٹیکل کالم) =====
     function renderMonthlyRegister() {
         const tbl = document.getElementById('monthlyRegisterTable');
         const selectedDate = document.getElementById('mainDate').value;
@@ -3402,7 +3395,11 @@
             dayMeta.forEach(m => {
                 if (m.holidayText) {
                     if (rIdx === 0) {
-                        tbodyHtml += `<td rowspan="${totalRows}" class="reg-holiday-col-cell"><span class="reg-holiday-vertical-text">${escapeHtmlSafe(m.holidayText)}</span></td>`;
+                        const rowsPerRepeat = Math.max(14, Math.min(28, Math.ceil((m.holidayText.length * 11 + 120) / 36)));
+                        const repeatCount = Math.max(1, Math.round(totalRows / rowsPerRepeat));
+                        const safeHoliday = escapeHtmlSafe(m.holidayText);
+                        const repeatedSpans = Array.from({ length: repeatCount }, () => `<span class="reg-holiday-vertical-text">${safeHoliday}</span>`).join('');
+                        tbodyHtml += `<td rowspan="${totalRows}" class="reg-holiday-col-cell"><div class="reg-holiday-repeat-wrap">${repeatedSpans}</div></td>`;
                     }
                 } else {
                     const rec = (globalData[m.dateStr] && globalData[m.dateStr][studentName]) ? globalData[m.dateStr][studentName] : null;
