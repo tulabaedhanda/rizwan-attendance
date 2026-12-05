@@ -146,6 +146,50 @@
             font-size: 18px; margin-bottom: 12px;
         }
 
+        /* ===== چھٹی کی وجہ (گلاسی بارڈر بینر + استاد ان پٹ باکس) ===== */
+        .holiday-glass-banner {
+            display: none;
+            background: rgba(183, 28, 28, 0.14);
+            backdrop-filter: blur(12px) saturate(160%);
+            -webkit-backdrop-filter: blur(12px) saturate(160%);
+            border: 2px solid rgba(183, 28, 28, 0.45);
+            box-shadow: 0 6px 18px rgba(183, 28, 28, 0.16), inset 0 0 14px rgba(255, 255, 255, 0.45);
+            border-radius: 14px;
+            padding: 10px 16px;
+            margin-bottom: 14px;
+            text-align: center;
+            color: #8e0000;
+            font-size: 22px;
+            font-weight: bold;
+        }
+        .holiday-editor-box {
+            display: none;
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 2px solid rgba(183, 28, 28, 0.35);
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 14px;
+        }
+        .holiday-editor-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .holiday-editor-row input {
+            flex: 1;
+            min-width: 180px;
+            padding: 6px 12px;
+            border: 1.5px solid #b71c1c;
+            border-radius: 8px;
+            font-size: 19px;
+            font-weight: bold;
+            background: #fff;
+            color: #111;
+        }
+
         #unsavedNotice {
             display: none;
             background-color: #ffcdd2; color: #b71c1c; border: 2px dashed #e53935;
@@ -228,15 +272,16 @@
             box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
         }
         .reg-section-header {
-            padding: 10px 14px;
+            padding: 12px 14px;
             color: #ffffff;
             font-size: 22px;
             font-weight: bold;
             display: flex;
-            justify-content: space-between;
+            flex-direction: column;
+            justify-content: center;
             align-items: center;
-            flex-wrap: wrap;
-            gap: 8px;
+            text-align: center;
+            gap: 4px;
         }
         .reg-header-zero {
             background: linear-gradient(90deg, #1b5e20 0%, #2e7d32 100%);
@@ -246,40 +291,33 @@
             background: linear-gradient(90deg, #e65100 0%, #ef6c00 100%);
             border-bottom: 2px solid #fcf6ba;
         }
-        .reg-count-pill {
-            background: rgba(255, 255, 255, 0.95);
-            color: #111;
-            padding: 2px 12px;
-            border-radius: 50px;
-            font-size: 18px;
+        .reg-count-big {
+            color: #fcf6ba;
+            font-size: 28px;
             font-weight: bold;
-            border: 1px solid #fcf6ba;
+            text-align: center;
+            line-height: 1.5 !important;
         }
-        .reg-count-pill span {
+        .reg-count-big span {
             font-family: Arial, sans-serif !important;
             font-weight: 900;
+            font-size: 30px;
+            color: #ffffff;
         }
-        .reg-detail-badge {
-            display: inline-block;
-            padding: 3px 12px;
-            border-radius: 50px;
-            font-size: 18px;
+        .reg-plain-record {
+            font-size: 20px;
             font-weight: bold;
         }
-        .reg-badge-perfect {
-            background: #e8f5e9;
+        .reg-plain-perfect {
             color: #1b5e20;
-            border: 1px solid #4caf50;
         }
-        .reg-badge-one {
-            background: #fff3e0;
+        .reg-plain-one {
             color: #bf360c;
-            border: 1px solid #ff9800;
         }
         .reg-num-en {
             font-family: Arial, sans-serif !important;
             font-weight: 900;
-            font-size: 19px;
+            font-size: 20px;
             direction: ltr;
             display: inline-block;
         }
@@ -311,6 +349,171 @@
             font-weight: 900;
             line-height: 1.3 !important;
             color: #ffffff !important;
+        }
+
+        /* ===== روزانہ غیر حاضر اور رخصت طلباء کی نمبر وار فہرست ===== */
+        .daily-status-lists-wrap {
+            margin-top: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .daily-status-box {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .daily-status-box.absent-box {
+            border: 2px solid #b71c1c;
+        }
+        .daily-status-box.leave-box {
+            border: 2px solid #ef6c00;
+        }
+        .daily-status-box-header {
+            padding: 8px 14px;
+            color: #ffffff;
+            font-size: 21px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .absent-box .daily-status-box-header {
+            background: linear-gradient(90deg, #b71c1c 0%, #d32f2f 100%);
+        }
+        .leave-box .daily-status-box-header {
+            background: linear-gradient(90deg, #e65100 0%, #ef6c00 100%);
+        }
+        .daily-status-list {
+            padding: 10px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            text-align: right;
+        }
+        .daily-status-item {
+            font-size: 22px;
+            font-weight: bold;
+            color: #111;
+            border-bottom: 1px dashed #e0e0e0;
+            padding: 3px 0;
+        }
+        .daily-status-item:last-child {
+            border-bottom: none;
+        }
+
+        /* ===== ماہانہ رجسٹر (پورے مہینے کی ایک ساتھ حاضری) ===== */
+        .register-scroll-wrap {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            background: #ffffff;
+            border: 2px solid #b38728;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+        }
+        .monthly-reg-table {
+            width: max-content;
+            min-width: 100%;
+            border-collapse: collapse;
+            background: #ffffff;
+        }
+        .monthly-reg-table th,
+        .monthly-reg-table td {
+            border: 1px solid #999;
+            padding: 4px 5px;
+            text-align: center;
+            font-size: 16px;
+            font-weight: bold;
+            line-height: 1.35 !important;
+        }
+        .monthly-reg-table th {
+            background: var(--primary);
+            color: #ffffff;
+        }
+        .reg-sticky-no {
+            position: sticky;
+            right: 0;
+            z-index: 3;
+            background: #f5f0ff !important;
+            color: #111 !important;
+            min-width: 36px;
+        }
+        .monthly-reg-table thead .reg-sticky-no {
+            background: var(--primary) !important;
+            color: #fff !important;
+            z-index: 5;
+        }
+        .reg-sticky-name {
+            position: sticky;
+            right: 36px;
+            z-index: 3;
+            background: #ffffff !important;
+            color: #111 !important;
+            text-align: right !important;
+            padding: 4px 8px !important;
+            min-width: 135px;
+            white-space: nowrap;
+            font-size: 18px !important;
+            border-left: 2px solid #4B0082 !important;
+        }
+        .monthly-reg-table thead .reg-sticky-name {
+            background: var(--primary) !important;
+            color: #fff !important;
+            z-index: 5;
+        }
+        .reg-day-num-cell {
+            font-family: Arial, sans-serif !important;
+            font-size: 13px !important;
+            font-weight: 900 !important;
+            min-width: 26px;
+            padding: 3px 2px !important;
+        }
+        .reg-day-name-cell {
+            background: #ede7f6 !important;
+            color: #311b92 !important;
+            font-size: 12px !important;
+            padding: 3px 1px !important;
+            white-space: nowrap;
+        }
+        .reg-mark-p {
+            color: #1b5e20;
+            font-family: Arial, sans-serif !important;
+            font-weight: 900;
+            font-size: 16px !important;
+        }
+        .reg-mark-a {
+            color: #b71c1c;
+            font-family: Arial, sans-serif !important;
+            font-weight: 900;
+            font-size: 15px !important;
+        }
+        .reg-mark-l {
+            color: #ef6c00;
+            font-family: Arial, sans-serif !important;
+            font-weight: 900;
+            font-size: 15px !important;
+        }
+        .reg-holiday-col-cell {
+            background: #c62828 !important;
+            color: #ffffff !important;
+            vertical-align: middle !important;
+            text-align: center !important;
+            padding: 6px 2px !important;
+            min-width: 28px;
+        }
+        .reg-holiday-vertical-text {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            color: #ffffff !important;
+            font-weight: bold !important;
+            font-size: 18px !important;
+            letter-spacing: 0.5px;
+            display: inline-block;
+            margin: 0 auto;
+            white-space: nowrap;
+            line-height: 1.2 !important;
         }
 
         .student-lesson-card {
@@ -750,14 +953,68 @@
         .class-time-editor{ text-align:center; margin-bottom:12px; }
         .class-time-editor input{ width:80%; max-width:500px; padding:8px; border:2px solid #b38728; border-radius:10px; font-size:20px; font-weight:bold; }
 
-        /* ===== سبق ہسٹری ===== */
+        /* ===== پروفیشنل سبق ہسٹری (مکمل سبق ریکارڈ) ===== */
         .history-btn{ margin-top:8px; width:100%; padding:8px; border:none; border-radius:8px; background:#4B0082; color:#fff; font-size:19px; font-weight:bold; cursor:pointer; }
-        .history-modal{ display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,.65); z-index:9999; overflow:auto; }
-        .history-box{ width:95%; max-width:700px; margin:25px auto; background:#fff; border-radius:15px; padding:18px; }
-        .history-title{ text-align:center; color:#4B0082; font-size:28px; font-weight:bold; margin-bottom:20px; }
-        .history-card{ border:2px solid #b38728; border-radius:10px; padding:12px; margin-bottom:12px; background:#fffdf7; font-size: 22px; font-weight: bold; }
-        .history-date{ color:#b71c1c; font-size:20px; font-weight:bold; margin-bottom:10px; }
-        .close-history{ width:100%; padding:10px; border:none; border-radius:10px; background:#b71c1c; color:#fff; font-size:20px; font-weight:bold; cursor:pointer; }
+        .history-modal{ display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(15, 5, 30, 0.72); backdrop-filter:blur(5px); -webkit-backdrop-filter:blur(5px); z-index:9999; overflow:auto; padding:12px; box-sizing:border-box; }
+        .history-box{ width:96%; max-width:720px; margin:18px auto; background:linear-gradient(180deg, #fffdf9 0%, #f8f4ff 100%); border-radius:20px; padding:0 0 18px 0; border:3px solid #b38728; box-shadow:0 20px 50px rgba(0,0,0,0.45), 0 0 25px rgba(218,165,32,0.35); overflow:hidden; }
+        .history-header-banner {
+            background: linear-gradient(135deg, #4B0082 0%, #2b094d 100%);
+            border-bottom: 3px solid #b38728;
+            padding: 16px 18px 14px 18px;
+            text-align: center;
+            color: #ffffff;
+            margin-bottom: 16px;
+        }
+        .history-title{ text-align:center; color:#fcf6ba; font-size:28px; font-weight:bold; margin:0; text-shadow:0 2px 6px rgba(0,0,0,0.4); }
+        .history-subtitle { color: #e1bee7; font-size: 16px; font-weight: bold; margin-top: 2px; }
+        .history-body-wrap { padding: 0 16px; }
+        .history-card{
+            border: 1.5px solid #d4af37;
+            border-right: 6px solid #4B0082;
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 14px;
+            background: #ffffff;
+            box-shadow: 0 4px 14px rgba(75, 0, 130, 0.08);
+            text-align: right;
+        }
+        .history-date{
+            display: inline-block;
+            background: linear-gradient(90deg, #4B0082 0%, #6a1b9a 100%);
+            color: #fcf6ba;
+            padding: 2px 14px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            border: 1px solid #b38728;
+        }
+        .history-lesson-block {
+            background: #faf7ff;
+            border: 1px solid #e1d5f5;
+            border-radius: 10px;
+            padding: 8px 12px;
+            margin-bottom: 8px;
+            font-size: 21px;
+            font-weight: bold;
+            color: #111;
+        }
+        .history-lesson-block.namaz-block {
+            background: #fffbf2;
+            border-color: #f3e0b5;
+            margin-bottom: 0;
+        }
+        .history-block-label {
+            font-size: 17px;
+            color: #4B0082;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 2px;
+        }
+        .namaz-block .history-block-label {
+            color: #8d5b00;
+        }
+        .close-history{ width:calc(100% - 32px); margin:8px 16px 0 16px; padding:11px; border:2px solid #fcf6ba; border-radius:12px; background:linear-gradient(90deg, #b71c1c 0%, #8e0000 100%); color:#fff; font-size:21px; font-weight:bold; cursor:pointer; box-shadow:0 4px 12px rgba(183,28,28,0.3); }
         .lesson-highlight{ border:4px solid gold !important; box-shadow: 0 0 25px gold, 0 0 40px #ffd700 !important; animation:lessonFlash .8s infinite alternate; }
 
         @keyframes lessonFlash{ from{transform:scale(1);} to{transform:scale(1.02);} }
@@ -997,8 +1254,67 @@
         }
 
         @media print {
-            .tabs, .footer-tools, .date-picker-container, .login-portal, .teacher-badge, .management-panel, .fb-uploader-card, .fb-del-btn, .parent-notice-bar, .three-dots-btn, .voice-mic-btn, .font-toggle-group, .teacher-font-control, .fb-actions-bar, .fb-comment-form, .fb-comment-del { display: none !important; }
+            .tabs, .footer-tools, .date-picker-container, .login-portal, .teacher-badge, .management-panel, .fb-uploader-card, .fb-del-btn, .parent-notice-bar, .three-dots-btn, .voice-mic-btn, .font-toggle-group, .teacher-font-control, .fb-actions-bar, .fb-comment-form, .fb-comment-del, .holiday-editor-box { display: none !important; }
             * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+            body.printing-monthly-register {
+                background: #fff !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            body.printing-monthly-register .header-section,
+            body.printing-monthly-register .class-time-box {
+                display: none !important;
+            }
+            body.printing-monthly-register .container {
+                border: none !important;
+                box-shadow: none !important;
+                background: #fff !important;
+                padding: 2px !important;
+                margin: 0 !important;
+                width: 100% !important;
+            }
+            body.printing-monthly-register .register-scroll-wrap {
+                overflow: visible !important;
+                border: 1px solid #000 !important;
+                box-shadow: none !important;
+            }
+            body.printing-monthly-register .monthly-reg-table {
+                width: 100% !important;
+                min-width: 100% !important;
+                table-layout: fixed !important;
+            }
+            body.printing-monthly-register .monthly-reg-table th,
+            body.printing-monthly-register .monthly-reg-table td {
+                padding: 1px 1px !important;
+                font-size: 9px !important;
+                line-height: 1.05 !important;
+                border: 1px solid #444 !important;
+            }
+            body.printing-monthly-register .reg-sticky-no {
+                position: static !important;
+                width: 18px !important;
+                min-width: 18px !important;
+                font-size: 9px !important;
+            }
+            body.printing-monthly-register .reg-sticky-name {
+                position: static !important;
+                width: 82px !important;
+                min-width: 82px !important;
+                font-size: 10px !important;
+                padding: 1px 3px !important;
+                overflow: hidden !important;
+                text-overflow: ellipsis !important;
+            }
+            body.printing-monthly-register .reg-day-num-cell,
+            body.printing-monthly-register .reg-day-name-cell {
+                min-width: 0 !important;
+                font-size: 8px !important;
+                padding: 1px 0 !important;
+            }
+            body.printing-monthly-register .reg-holiday-vertical-text {
+                font-size: 10px !important;
+            }
         }
     </style>
 </head>
@@ -1047,6 +1363,7 @@
         <button class="tab-btn active" onclick="openTab('dailyAtt', event)">حاضری</button>
         <button class="tab-btn" onclick="openTab('dailyLesson', event)">سبق</button>
         <button class="tab-btn" onclick="openTab('videoTab', event)">ویڈیوز</button>
+        <button class="tab-btn" onclick="openTab('monthlyRegisterTab', event)">ماہانہ رجسٹر</button>
         <button class="tab-btn" onclick="openTab('attReport', event)">حاضری رپورٹ</button>
         <button class="tab-btn" onclick="openTab('regularStudentsTab', event)">پابند طلباء</button>
         <button class="tab-btn" onclick="openTab('lessReport', event)">سبق رپورٹ</button>
@@ -1059,6 +1376,17 @@
         <div class="parent-notice-bar" id="loadingBar" style="display:none;">🔄 کلاؤڈ سے آپ کا پرانا ڈیٹا لایا جا رہا ہے...</div>
         
         <div class="parent-notice-bar">📢 ریکارڈ دیکھنے کیلئے اوپر دی گئی تاریخ منتخب کریں</div>
+
+        <div id="dailyHolidayBanner" class="holiday-glass-banner"></div>
+
+        <div id="holidayEditorBox" class="holiday-editor-box">
+            <div style="font-size:18px; font-weight:bold; color:#b71c1c; margin-bottom:4px;">📅 اس تاریخ کی چھٹی کی وجہ لکھیں (اگر چھٹی ہو):</div>
+            <div class="holiday-editor-row">
+                <input type="text" id="holidayReasonInput" placeholder="مثلاً: محفل کی وجہ سے چھٹی">
+                <button type="button" class="btn-mgmt" style="background:#b71c1c;" onclick="saveHolidayReason()">محفوظ کریں</button>
+                <button type="button" class="btn-mgmt" style="background:#555;" onclick="clearHolidayReason()">چھٹی ختم کریں</button>
+            </div>
+        </div>
 
         <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
             <div></div>
@@ -1081,6 +1409,23 @@
             <div class="att-sum-card" style="background: var(--leave-clr); border-color: #fcf6ba; color: #ffffff;">
                 <div class="att-sum-label">رخصت</div>
                 <div class="att-sum-num" id="dailyLeaveCount">0</div>
+            </div>
+        </div>
+
+        <div class="daily-status-lists-wrap" id="dailyAbsentLeaveLists">
+            <div class="daily-status-box absent-box" id="dailyAbsentListBox" style="display:none;">
+                <div class="daily-status-box-header">
+                    <span>غیر حاضر طلباء</span>
+                    <span id="dailyAbsentListBadge"></span>
+                </div>
+                <div class="daily-status-list" id="dailyAbsentNamesList"></div>
+            </div>
+            <div class="daily-status-box leave-box" id="dailyLeaveListBox" style="display:none;">
+                <div class="daily-status-box-header">
+                    <span>رخصت والے طلباء</span>
+                    <span id="dailyLeaveListBadge"></span>
+                </div>
+                <div class="daily-status-list" id="dailyLeaveNamesList"></div>
             </div>
         </div>
     </div>
@@ -1122,6 +1467,15 @@
         </table>
     </div>
 
+    <div id="monthlyRegisterTab" class="tab-content">
+        <div style="text-align:center; padding:8px; font-weight:bold; font-size:26px; color:var(--primary);">
+            رجسٹر حاضری روزانہ - <span class="monthTitle"></span>
+        </div>
+        <div class="register-scroll-wrap">
+            <table class="monthly-reg-table" id="monthlyRegisterTable"></table>
+        </div>
+    </div>
+
     <div id="attReport" class="tab-content">
         <div style="text-align:center; padding:10px; font-weight:bold; font-size:26px; color:var(--primary);" class="monthTitle"></div>
         <table>
@@ -1138,8 +1492,8 @@
 
         <div class="reg-section-box">
             <div class="reg-section-header reg-header-zero">
-                <span>بغیر کسی چھٹی کے مکمل حاضر ہونے والے طلباء</span>
-                <span class="reg-count-pill">تعداد: <span id="zeroAbsenceCount">0</span></span>
+                <div>بغیر کسی چھٹی کے مکمل حاضر ہونے والے طلباء</div>
+                <div class="reg-count-big">تعداد: <span id="zeroAbsenceCount">0</span></div>
             </div>
             <table>
                 <thead>
@@ -1155,8 +1509,8 @@
 
         <div class="reg-section-box">
             <div class="reg-section-header reg-header-one">
-                <span>✨ صرف ایک چھٹی کرنے والے طلباء (1 چھٹی)</span>
-                <span class="reg-count-pill">تعداد: <span id="oneAbsenceCount">0</span></span>
+                <div>✨ صرف ایک چھٹی کرنے والے طلباء (1 چھٹی)</div>
+                <div class="reg-count-big">تعداد: <span id="oneAbsenceCount">0</span></div>
             </div>
             <table>
                 <thead>
@@ -1198,7 +1552,7 @@
     </div>
 
     <div class="footer-tools">
-        <button class="btn-tool" style="background:#311b92" onclick="window.print()">پرنٹ نکالیں</button>
+        <button class="btn-tool" style="background:#311b92" onclick="handleSmartPrint()">پرنٹ نکالیں</button>
         <button class="btn-tool teacher-only-btn" id="syncSupabaseBtn" onclick="forceFullSync()" style="background:#1b5e20;">سارا ریکارڈ آن لائن بھیجیں 🚀</button>
         <button class="btn-tool teacher-only-btn" style="background:var(--primary)" id="exportBtn" onclick="downloadBackup()">بیک اپ (Backup)</button>
     </div>
@@ -1226,8 +1580,8 @@
 </div>
 
 <div id="playlistManagerModal" class="history-modal" style="z-index:10000;">
-    <div class="history-box" style="max-width:750px;">
-        <div class="history-title" style="margin-bottom:10px;">🎬 پلے لسٹس آٹو میچ / مینیجر</div>
+    <div class="history-box" style="max-width:750px; padding:18px;">
+        <div class="history-title" style="color:var(--primary); margin-bottom:10px;">🎬 پلے لسٹس آٹو میچ / مینیجر</div>
         <div style="background:#fff3e0; border:2px dashed #ffb74d; border-radius:10px; padding:10px; font-size:17px; font-weight:bold; color:#e65100; margin-bottom:12px;">
             یوٹیوب سے کاپی کی گئی پلے لسٹس کی فہرست نیچے خانے میں پیسٹ کر کے <b>"⚡ خودکار میچ کریں"</b> دبائیں:
         </div>
@@ -1238,12 +1592,57 @@
         </div>
         <div id="playlistMatchSummary" style="text-align:center; font-weight:bold; font-size:18px; color:var(--primary); margin-bottom:10px;"></div>
         <div id="playlistManagerList" style="max-height:50vh; overflow-y:auto; padding-left:4px;"></div>
-        <button type="button" class="close-history" style="margin-top:12px;" onclick="closePlaylistManager()">بند کریں</button>
+        <button type="button" class="close-history" style="width:100%; margin:12px 0 0 0;" onclick="closePlaylistManager()">بند کریں</button>
     </div>
 </div>
 
 <script>
     const GOOGLE_MIC_SVG = `<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" style="display:block;"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z"/></svg>`;
+
+    // ===== وائبریشن اور ہلکی ٹِک کی آواز (ہر موبائل میں ناظر اور استاد دونوں کے لیے) =====
+    let sharedAudioCtx = null;
+    function unlockTapAudio() {
+        try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            if (!sharedAudioCtx) sharedAudioCtx = new AudioCtx();
+            if (sharedAudioCtx.state === 'suspended') {
+                sharedAudioCtx.resume().catch(() => {});
+            }
+        } catch (e) {}
+    }
+    ['touchstart', 'pointerdown', 'click'].forEach(evt => {
+        document.addEventListener(evt, unlockTapAudio, { passive: true, once: false });
+    });
+
+    function triggerTapFeedback(type = 'tab') {
+        try {
+            if (navigator && typeof navigator.vibrate === 'function') {
+                navigator.vibrate(type === 'att' ? 35 : 22);
+            }
+        } catch (e) {}
+
+        try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            if (!sharedAudioCtx) sharedAudioCtx = new AudioCtx();
+            if (sharedAudioCtx.state === 'suspended') {
+                sharedAudioCtx.resume().catch(() => {});
+            }
+            const now = sharedAudioCtx.currentTime;
+            const osc = sharedAudioCtx.createOscillator();
+            const gain = sharedAudioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(type === 'att' ? 980 : 820, now);
+            osc.frequency.exponentialRampToValueAtTime(type === 'att' ? 420 : 340, now + 0.032);
+            gain.gain.setValueAtTime(0.09, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+            osc.connect(gain);
+            gain.connect(sharedAudioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.038);
+        } catch (e) {}
+    }
 
     // پرانا محفوظ شدہ کمنٹ نام صاف کریں تاکہ پہلے سے کوئی نام لکھا نہ آئے
     try { localStorage.removeItem('rizwan_masjid_commenter_name'); } catch (e) {}
@@ -1314,6 +1713,7 @@
     
     let formerStudents = [];
     window.studentJoinDates = {};
+    let holidayReasons = {};
     let unsavedChanges = false;
     let loadedMonths = new Set();
     let isSettingsLoaded = false;
@@ -1382,9 +1782,20 @@
         }
     }
 
-    // ===== وائس ٹائپنگ (Speech-to-Text - موبائل و ڈیسک ٹاپ مکمل سپورٹ) =====
+    // ===== وائس ٹائپنگ (Speech-to-Text - کروم، موبائل اور HTML-to-APK ایپ مکمل سپورٹ) =====
     let activeSpeechRecognition = null;
     let activeMicButton = null;
+    let activeVoiceCallback = null;
+    let activeVoiceInputEl = null;
+
+    // اینڈرائیڈ ایپ (WebView / APK) سے وائس ٹیکسٹ وصول کرنے کا برج
+    window.receiveAndroidVoiceText = function(text) {
+        const clean = (text || '').trim();
+        if (clean && typeof activeVoiceCallback === 'function') {
+            activeVoiceCallback(clean);
+        }
+        stopActiveSpeech();
+    };
 
     function stopActiveSpeech() {
         if (activeSpeechRecognition) {
@@ -1395,93 +1806,135 @@
             activeMicButton.classList.remove('listening');
             activeMicButton = null;
         }
+        activeVoiceCallback = null;
     }
 
-    function startVoiceRecognition({ lang, onResult, btnEl }) {
-        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-        if (!SpeechRecognition) {
-            alert("معذرت! آپ کے براؤزر میں آواز سے لکھنے (Voice Typing) کی سہولت موجود نہیں ہے۔ براہ کرم Google Chrome استعمال کریں۔");
-            return;
-        }
+    async function ensureMicPermissionForApp() {
+        try {
+            if (navigator.mediaDevices && typeof navigator.mediaDevices.getUserMedia === 'function') {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                stream.getTracks().forEach(t => { try { t.stop(); } catch (e) {} });
+            }
+        } catch (e) {}
+    }
 
+    async function startVoiceRecognition({ lang, onResult, btnEl, targetInputId = null }) {
         if (activeMicButton === btnEl) {
             stopActiveSpeech();
             return;
         }
 
         stopActiveSpeech();
+        activeVoiceCallback = onResult;
+        activeVoiceInputEl = targetInputId ? document.getElementById(targetInputId) : null;
 
-        const recognition = new SpeechRecognition();
-        recognition.lang = lang || 'ur-PK';
-        recognition.continuous = false;
-        recognition.interimResults = true;
-        recognition.maxAlternatives = 1;
-
-        activeSpeechRecognition = recognition;
-        activeMicButton = btnEl;
-        if (btnEl) btnEl.classList.add('listening');
-
-        let latestTranscript = '';
-        let resultApplied = false;
-
-        const applyTranscript = (textToApply) => {
-            const clean = (textToApply || '').trim();
-            if (clean && !resultApplied && onResult) {
-                resultApplied = true;
-                onResult(clean);
+        // اگر اینڈرائیڈ APK بلڈر کا نیٹو وائس برج موجود ہو
+        if (window.Android && typeof window.Android.startVoiceRecognition === 'function') {
+            if (btnEl) { activeMicButton = btnEl; btnEl.classList.add('listening'); }
+            try {
+                window.Android.startVoiceRecognition(lang || 'ur-PK');
+                return;
+            } catch (e) {
+                stopActiveSpeech();
             }
-        };
-
-        recognition.onresult = function(event) {
-            let finalPart = '';
-            let interimPart = '';
-            for (let i = event.resultIndex; i < event.results.length; i++) {
-                const t = event.results[i][0] ? event.results[i][0].transcript : '';
-                if (event.results[i].isFinal) {
-                    finalPart += t;
-                } else {
-                    interimPart += t;
-                }
-            }
-            latestTranscript = (finalPart || interimPart).trim();
-            if (finalPart.trim()) {
-                applyTranscript(finalPart);
-            }
-        };
-
-        recognition.onerror = function(event) {
-            console.error("Voice Error:", event.error);
-            if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
-                alert("مائیکروفون کی اجازت نہیں ملی یا Google Voice Typing بند ہے۔ براہ کرم Chrome کی سیٹنگز میں مائیکروفون آن کریں!");
-            } else if (event.error === 'network') {
-                alert("وائس ٹائپنگ کے لیے انٹرنیٹ کنکشن ضروری ہے۔");
-            }
-            stopActiveSpeech();
-        };
-
-        recognition.onend = function() {
-            if (latestTranscript && !resultApplied) {
-                applyTranscript(latestTranscript);
-            }
-            if (activeMicButton === btnEl) {
-                btnEl.classList.remove('listening');
-                activeMicButton = null;
-            }
-            activeSpeechRecognition = null;
-        };
-
-        try {
-            recognition.start();
-        } catch (e) {
-            console.error("Speech start error:", e);
-            stopActiveSpeech();
         }
+
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRecognition) {
+            if (activeVoiceInputEl) {
+                activeVoiceInputEl.focus();
+                alert("اس ایپ ویو میں براہِ راست مائیک API دستیاب نہیں، اس لیے خانہ کھول دیا گیا ہے؛ اب کی بورڈ کے مائیک (🎤) سے بول کر لکھیں۔");
+            } else {
+                alert("آپ کے براؤزر یا ایپ میں آواز سے لکھنے (Voice Typing) کی سہولت فعال نہیں ہے۔ براہ کرم Google Chrome یا کی بورڈ مائیک استعمال کریں۔");
+            }
+            return;
+        }
+
+        await ensureMicPermissionForApp();
+
+        let triedFallbackLang = false;
+        const launchRecognizer = (useLang) => {
+            const recognition = new SpeechRecognition();
+            recognition.lang = useLang;
+            recognition.continuous = false;
+            recognition.interimResults = true;
+            recognition.maxAlternatives = 1;
+
+            activeSpeechRecognition = recognition;
+            activeMicButton = btnEl;
+            if (btnEl) btnEl.classList.add('listening');
+
+            let latestTranscript = '';
+            let resultApplied = false;
+
+            const applyTranscript = (textToApply) => {
+                const clean = (textToApply || '').trim();
+                if (clean && !resultApplied && onResult) {
+                    resultApplied = true;
+                    onResult(clean);
+                }
+            };
+
+            recognition.onresult = function(event) {
+                let finalPart = '';
+                let interimPart = '';
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    const t = event.results[i][0] ? event.results[i][0].transcript : '';
+                    if (event.results[i].isFinal) {
+                        finalPart += t;
+                    } else {
+                        interimPart += t;
+                    }
+                }
+                latestTranscript = (finalPart || interimPart).trim();
+                if (finalPart.trim()) {
+                    applyTranscript(finalPart);
+                }
+            };
+
+            recognition.onerror = function(event) {
+                console.error("Voice Error:", event.error);
+                if (event.error === 'language-not-supported' && !triedFallbackLang) {
+                    triedFallbackLang = true;
+                    launchRecognizer(useLang.startsWith('ar') ? 'ar' : 'ur');
+                    return;
+                }
+                if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+                    if (activeVoiceInputEl) activeVoiceInputEl.focus();
+                    alert("مائیکروفون کی اجازت نہیں ملی یا Google Voice Typing بند ہے۔ ایپ/Chrome سیٹنگز میں مائیکروفون آن کریں یا کی بورڈ کا مائیک استعمال کریں!");
+                } else if (event.error === 'network') {
+                    alert("وائس ٹائپنگ کے لیے انٹرنیٹ کنکشن ضروری ہے۔");
+                }
+                stopActiveSpeech();
+            };
+
+            recognition.onend = function() {
+                if (latestTranscript && !resultApplied) {
+                    applyTranscript(latestTranscript);
+                }
+                if (activeMicButton === btnEl) {
+                    btnEl.classList.remove('listening');
+                    activeMicButton = null;
+                }
+                activeSpeechRecognition = null;
+            };
+
+            try {
+                recognition.start();
+            } catch (e) {
+                console.error("Speech start error:", e);
+                stopActiveSpeech();
+            }
+        };
+
+        launchRecognizer(lang || 'ur-PK');
     }
 
     function startSearchVoice(btnEl) {
         startVoiceRecognition({
             lang: 'ur-PK',
             btnEl: btnEl,
+            targetInputId: 'lessonSearch',
             onResult: (text) => {
                 const cleanText = text.replace(/[۔،؟!,.?]+$/g, '').trim();
                 const searchInput = document.getElementById('lessonSearch');
@@ -1501,6 +1954,7 @@
         startVoiceRecognition({
             lang: lang,
             btnEl: btnEl,
+            targetInputId: inputId,
             onResult: (text) => {
                 const inputEl = document.getElementById(inputId);
                 if (!inputEl) return;
@@ -1547,7 +2001,9 @@
         }
 
         const localBackup = localStorage.getItem('rizwan_masjid_backup');
-        if(localBackup) { globalData = JSON.parse(localBackup); }
+        if(localBackup) {
+            try { globalData = JSON.parse(localBackup); } catch (e) { globalData = {}; }
+        }
 
         try {
             await fetchBasicSettings();
@@ -1585,6 +2041,9 @@
                     if (window.studentJoinDates.__fontPrefs__) {
                         lessonFontPrefs = window.studentJoinDates.__fontPrefs__;
                     }
+                    if (window.studentJoinDates.__holidays__) {
+                        holidayReasons = window.studentJoinDates.__holidays__;
+                    }
                 }
                 if (c.class_time !== undefined) {
                     classTime = c.class_time;
@@ -1616,6 +2075,9 @@
                     lessonFontPrefs = window.studentJoinDates.__fontPrefs__;
                     saveLessonFontPrefs();
                 }
+                if (window.studentJoinDates && window.studentJoinDates.__holidays__) {
+                    holidayReasons = window.studentJoinDates.__holidays__;
+                }
             }
             classTime = settingsData.class_time || "";
             document.getElementById('classTimeBox').innerText = classTime;
@@ -1639,6 +2101,12 @@
 
     async function fetchMonthData(monthPrefix) {
         try {
+            let localPending = {};
+            try {
+                const rawBak = localStorage.getItem('rizwan_masjid_backup');
+                if (rawBak) localPending = JSON.parse(rawBak);
+            } catch (e) {}
+
             let limit = 1000; let start = 0;
             while(true) {
                 const { data, error } = await _supabase.from('attendance_records').select('*').like('date', `${monthPrefix}%`).range(start, start + limit - 1);
@@ -1646,10 +2114,14 @@
                 if (data && data.length > 0) {
                     data.forEach(row => {
                         if (!globalData[row.date]) globalData[row.date] = {};
+                        const pendingRec = (localPending[row.date] && localPending[row.date][row.student_name]) ? localPending[row.date][row.student_name] : null;
                         globalData[row.date][row.student_name] = {
-                            aS: row.attendance_status || '---', aC: row.attendance_class || 'status-btn',
-                            lS: row.lesson_status || '---', lC: row.lesson_class || 'status-btn',
-                            w: row.quran_lesson || '', wD: row.prayer_lesson || ''
+                            aS: pendingRec && pendingRec.aS ? pendingRec.aS : (row.attendance_status || '---'),
+                            aC: pendingRec && pendingRec.aC ? pendingRec.aC : (row.attendance_class || 'status-btn'),
+                            lS: pendingRec && pendingRec.lS ? pendingRec.lS : (row.lesson_status || '---'),
+                            lC: pendingRec && pendingRec.lC ? pendingRec.lC : (row.lesson_class || 'status-btn'),
+                            w: (pendingRec && pendingRec.w !== undefined && pendingRec.w !== '') ? pendingRec.w : (row.quran_lesson || ''),
+                            wD: (pendingRec && pendingRec.wD !== undefined && pendingRec.wD !== '') ? pendingRec.wD : (row.prayer_lesson || '')
                         };
                     });
                 }
@@ -1673,8 +2145,11 @@
             throw new Error("Settings not loaded from cloud");
         }
 
-        const joinDatesWithFonts = Object.assign({}, window.studentJoinDates || {}, { __fontPrefs__: lessonFontPrefs });
-        window.studentJoinDates = joinDatesWithFonts;
+        const joinDatesWithMeta = Object.assign({}, window.studentJoinDates || {}, {
+            __fontPrefs__: lessonFontPrefs,
+            __holidays__: holidayReasons
+        });
+        window.studentJoinDates = joinDatesWithMeta;
 
         const payload = {
             id: 1,
@@ -1682,7 +2157,7 @@
             videos: JSON.stringify(videoLists),
             timeline: JSON.stringify(timelinePosts),
             former_students: JSON.stringify(formerStudents),
-            student_join_dates: JSON.stringify(joinDatesWithFonts),
+            student_join_dates: JSON.stringify(joinDatesWithMeta),
             class_time: classTime
         };
         const { error } = await _supabase.from('masjid_settings').upsert(payload);
@@ -1690,9 +2165,68 @@
 
         localStorage.setItem('rizwan_masjid_settings_cache', JSON.stringify({
             names, videos: videoLists, timeline: timelinePosts,
-            former_students: formerStudents, student_join_dates: joinDatesWithFonts,
+            former_students: formerStudents, student_join_dates: joinDatesWithMeta,
             class_time: classTime
         }));
+    }
+
+    // ===== چھٹی کی وجہ محفوظ اور ظاہر کرنے کے فنکشنز =====
+    function updateHolidayDisplayUI() {
+        const date = document.getElementById('mainDate').value;
+        const banner = document.getElementById('dailyHolidayBanner');
+        const editorBox = document.getElementById('holidayEditorBox');
+        const inputEl = document.getElementById('holidayReasonInput');
+        if (!date || !banner) return;
+
+        const reason = (holidayReasons && holidayReasons[date]) ? holidayReasons[date].trim() : '';
+        if (reason) {
+            banner.innerText = reason;
+            banner.style.display = 'block';
+        } else {
+            banner.innerText = '';
+            banner.style.display = 'none';
+        }
+
+        if (editorBox) {
+            editorBox.style.display = isTeacherMode ? 'block' : 'none';
+        }
+        if (inputEl && document.activeElement !== inputEl) {
+            inputEl.value = reason;
+        }
+    }
+
+    async function saveHolidayReason() {
+        if (!isTeacherMode) return;
+        const date = document.getElementById('mainDate').value;
+        if (!date) return;
+        const val = (document.getElementById('holidayReasonInput').value || '').trim();
+        if (!val) {
+            return clearHolidayReason();
+        }
+        holidayReasons[date] = val;
+        updateHolidayDisplayUI();
+        renderMonthlyRegister();
+        try {
+            await syncSettingsToSupabase();
+            alert("چھٹی کی وجہ محفوظ ہو گئی! ✅");
+        } catch (e) {
+            alert("چھٹی محفوظ کرنے میں مسئلہ آیا، انٹرنیٹ چیک کریں۔");
+        }
+    }
+
+    async function clearHolidayReason() {
+        if (!isTeacherMode) return;
+        const date = document.getElementById('mainDate').value;
+        if (!date) return;
+        delete holidayReasons[date];
+        const inp = document.getElementById('holidayReasonInput');
+        if (inp) inp.value = '';
+        updateHolidayDisplayUI();
+        renderMonthlyRegister();
+        try {
+            await syncSettingsToSupabase();
+            alert("اس تاریخ کی چھٹی ختم کر دی گئی! ✅");
+        } catch (e) {}
     }
 
     function populateStudentSelect() {
@@ -1805,12 +2339,33 @@
     }
 
     function openTab(id, e) {
+        triggerTapFeedback('tab');
         pauseAllCustomYT();
         document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
         document.getElementById(id).classList.add('active');
         e.currentTarget.classList.add('active');
         if(id.includes('Report') || id === 'regularStudentsTab') loadReports();
+        if(id === 'monthlyRegisterTab') renderMonthlyRegister();
+    }
+
+    function handleSmartPrint() {
+        const regTab = document.getElementById('monthlyRegisterTab');
+        const isRegActive = regTab && regTab.classList.contains('active');
+        let styleTag = null;
+        if (isRegActive) {
+            document.body.classList.add('printing-monthly-register');
+            styleTag = document.createElement('style');
+            styleTag.id = 'tempLandscapePrintStyle';
+            styleTag.innerHTML = '@page { size: A4 landscape; margin: 4mm; }';
+            document.head.appendChild(styleTag);
+        }
+        window.print();
+        setTimeout(() => {
+            document.body.classList.remove('printing-monthly-register');
+            const oldTag = document.getElementById('tempLandscapePrintStyle');
+            if (oldTag) oldTag.remove();
+        }, 500);
     }
 
     async function addTimelinePost() {
@@ -2552,13 +3107,21 @@
         const date = document.getElementById('mainDate').value;
         const dayData = (date && globalData[date]) ? globalData[date] : {};
         let presentCount = 0, absentCount = 0, leaveCount = 0;
+        const absentNames = [];
+        const leaveNames = [];
 
         names.forEach(n => {
             const rec = dayData[n];
             if (rec) {
                 if (rec.aS === 'حاضر') presentCount++;
-                else if (rec.aS === 'غیر حاضر') absentCount++;
-                else if (rec.aS === 'رخصت') leaveCount++;
+                else if (rec.aS === 'غیر حاضر') {
+                    absentCount++;
+                    absentNames.push(n);
+                }
+                else if (rec.aS === 'رخصت') {
+                    leaveCount++;
+                    leaveNames.push(n);
+                }
             }
         });
 
@@ -2568,12 +3131,42 @@
         if (pEl) pEl.innerText = presentCount;
         if (aEl) aEl.innerText = absentCount;
         if (lEl) lEl.innerText = leaveCount;
+
+        const absBox = document.getElementById('dailyAbsentListBox');
+        const absListEl = document.getElementById('dailyAbsentNamesList');
+        const absBadgeEl = document.getElementById('dailyAbsentListBadge');
+        if (absBox && absListEl) {
+            if (absentNames.length > 0) {
+                absBox.style.display = 'block';
+                if (absBadgeEl) absBadgeEl.innerText = `تعداد: ${absentNames.length}`;
+                absListEl.innerHTML = absentNames.map((st, idx) => `<div class="daily-status-item">${idx + 1}. ${st}</div>`).join('');
+            } else {
+                absBox.style.display = 'none';
+                absListEl.innerHTML = '';
+            }
+        }
+
+        const lvBox = document.getElementById('dailyLeaveListBox');
+        const lvListEl = document.getElementById('dailyLeaveNamesList');
+        const lvBadgeEl = document.getElementById('dailyLeaveListBadge');
+        if (lvBox && lvListEl) {
+            if (leaveNames.length > 0) {
+                lvBox.style.display = 'block';
+                if (lvBadgeEl) lvBadgeEl.innerText = `تعداد: ${leaveNames.length}`;
+                lvListEl.innerHTML = leaveNames.map((st, idx) => `<div class="daily-status-item">${idx + 1}. ${st}</div>`).join('');
+            } else {
+                lvBox.style.display = 'none';
+                lvListEl.innerHTML = '';
+            }
+        }
     }
 
     function updateAll() {
         const date = document.getElementById('mainDate').value; if(!date) return;
         const dObj = new Date(date); document.getElementById('displayUrduDate').innerText = `${urduDays[dObj.getDay()]}، ${dObj.getDate()} ${urduMonths[dObj.getMonth()]} ${dObj.getFullYear()}`;
         document.getElementById('totalStudentsCount').innerText = `تعداد: ${names.length}`;
+
+        updateHolidayDisplayUI();
 
         const dayData = globalData[date] || {};
         const b1 = document.getElementById('attTableBody'), b4 = document.getElementById('videoTableBody'), lessCardsContainer = document.getElementById('lessCardsContainer');
@@ -2609,7 +3202,7 @@
             </div>
         </div>
         <div class="input-with-mic">
-            <input type="text" id="quranInput_${i}" class="diary-input ${quranFontClass}" value="${currentW}" ${disabledInput} onchange="saveW('${safeN}',this.value)" placeholder="قرآن کا سبق...">
+            <input type="text" id="quranInput_${i}" class="diary-input ${quranFontClass}" value="${escapeHtmlSafe(currentW)}" ${disabledInput} oninput="saveW('${safeN}',this.value)" onchange="saveW('${safeN}',this.value)" placeholder="قرآن کا سبق...">
             <button type="button" class="voice-mic-btn lesson-voice-mic-btn" ${disabledInput} title="آواز سے قرآن کا سبق لکھیں" onclick="startLessonVoice(this, '${safeN}', 'w', 'quranInput_${i}')">${GOOGLE_MIC_SVG}</button>
         </div>
 
@@ -2621,7 +3214,7 @@
             </div>
         </div>
         <div class="input-with-mic">
-            <input type="text" id="prayerInput_${i}" class="diary-input ${prayerFontClass}" value="${currentWD}" ${disabledInput} onchange="saveWD('${safeN}',this.value)" placeholder="نماز کا سبق...">
+            <input type="text" id="prayerInput_${i}" class="diary-input ${prayerFontClass}" value="${escapeHtmlSafe(currentWD)}" ${disabledInput} oninput="saveWD('${safeN}',this.value)" onchange="saveWD('${safeN}',this.value)" placeholder="نماز کا سبق...">
             <button type="button" class="voice-mic-btn lesson-voice-mic-btn" ${disabledInput} title="آواز سے نماز کا سبق لکھیں" onclick="startLessonVoice(this, '${safeN}', 'wD', 'prayerInput_${i}')">${GOOGLE_MIC_SVG}</button>
         </div>
 
@@ -2630,7 +3223,7 @@
 </div>`;
             b4.innerHTML += `<tr><td>${i+1}</td><td class="student-name">${n}</td><td><button class="video-btn" onclick="toggleVideo(${i})">ویڈیوز</button></td></tr><tr id="videoRow-${i}" class="video-container"><td colspan="3"><div id="videoArea-${i}"></div></td></tr>`;
         });
-        updateDailyAttSummary(); renderTimeline(); renderFormerStudents(); loadReports();
+        updateDailyAttSummary(); renderTimeline(); renderFormerStudents(); loadReports(); renderMonthlyRegister();
     }
 
     function toggleVideo(i) {
@@ -2665,6 +3258,36 @@
         }
     }
 
+    let autoLessonSyncTimer = null;
+    function scheduleAutoLessonSave(dateStr, studentName) {
+        if (!isTeacherMode) return;
+        clearTimeout(autoLessonSyncTimer);
+        autoLessonSyncTimer = setTimeout(async () => {
+            try {
+                const r = globalData[dateStr] && globalData[dateStr][studentName];
+                if (!r) return;
+                const payload = [{
+                    date: dateStr,
+                    student_name: studentName,
+                    attendance_status: r.aS || '---',
+                    attendance_class: r.aC || 'status-btn',
+                    lesson_status: r.lS || '---',
+                    lesson_class: r.lC || 'status-btn',
+                    quran_lesson: r.w || '',
+                    prayer_lesson: r.wD || ''
+                }];
+                const { error } = await _supabase.from('attendance_records').upsert(payload, { onConflict: 'date,student_name' });
+                if (!error) {
+                    unsavedChanges = false;
+                    const noticeEl = document.getElementById('unsavedNotice');
+                    if (noticeEl) noticeEl.style.display = 'none';
+                }
+            } catch (err) {
+                console.warn("Auto lesson save note:", err);
+            }
+        }, 1200);
+    }
+
     function saveLocalRecord(name, k, v, c) {
         const d = document.getElementById('mainDate').value;
         if(!globalData[d]) globalData[d] = {};
@@ -2677,10 +3300,15 @@
 
         localStorage.setItem('rizwan_masjid_backup', JSON.stringify(globalData));
         unsavedChanges = true; document.getElementById('unsavedNotice').style.display = 'block';
+
+        if (k === 'w' || k === 'wD') {
+            scheduleAutoLessonSave(d, name);
+        }
     }
 
     function tglA(el, name) {
-        if (!isTeacherMode) return; 
+        if (!isTeacherMode) return;
+        triggerTapFeedback('att');
         let s, c;
         if(el.innerText==="---"){s="حاضر"; c="status-btn present";}
         else if(el.innerText==="حاضر"){s="غیر حاضر"; c="status-btn absent";}
@@ -2730,6 +3358,69 @@
             alert("کامیاب! سارا ریکارڈ Supabase پر پکا محفوظ ہو گیا ہے۔ 🚀");
         } catch (err) { console.error("Sync Error:", err); alert("اپ لوڈنگ میں مسئلہ آیا، انٹرنیٹ کنکشن چیک کریں۔"); } 
         finally { if(btn) { btn.innerText = "سارا ریکارڈ آن لائن بھیجیں 🚀"; btn.disabled = false; } }
+    }
+
+    // ===== ماہانہ رجسٹر (پورے مہینے کی ایک ساتھ حاضری + چھٹی کا سرخ ورٹیکل کالم) =====
+    function renderMonthlyRegister() {
+        const tbl = document.getElementById('monthlyRegisterTable');
+        const selectedDate = document.getElementById('mainDate').value;
+        if (!tbl || !selectedDate) return;
+
+        const dObj = new Date(selectedDate);
+        const year = dObj.getFullYear();
+        const month = dObj.getMonth();
+        const monthStr = String(month + 1).padStart(2, '0');
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+        const dayMeta = [];
+        for (let day = 1; day <= daysInMonth; day++) {
+            const dd = String(day).padStart(2, '0');
+            const dateStr = `${year}-${monthStr}-${dd}`;
+            const weekday = urduDays[new Date(year, month, day).getDay()];
+            const holidayText = (holidayReasons && holidayReasons[dateStr]) ? holidayReasons[dateStr].trim() : '';
+            dayMeta.push({ day, dateStr, weekday, holidayText });
+        }
+
+        let theadHtml = `<thead>
+            <tr>
+                <th rowspan="2" class="reg-sticky-no">نمبر</th>
+                <th rowspan="2" class="reg-sticky-name">نام طالب علم</th>
+                ${dayMeta.map(m => `<th class="reg-day-num-cell">${m.day}</th>`).join('')}
+            </tr>
+            <tr>
+                ${dayMeta.map(m => `<th class="reg-day-name-cell">${m.weekday}</th>`).join('')}
+            </tr>
+        </thead>`;
+
+        const totalRows = Math.max(1, names.length);
+        let tbodyHtml = '<tbody>';
+        names.forEach((studentName, rIdx) => {
+            tbodyHtml += `<tr>
+                <td class="reg-sticky-no">${rIdx + 1}</td>
+                <td class="reg-sticky-name">${studentName}</td>`;
+
+            dayMeta.forEach(m => {
+                if (m.holidayText) {
+                    if (rIdx === 0) {
+                        tbodyHtml += `<td rowspan="${totalRows}" class="reg-holiday-col-cell"><span class="reg-holiday-vertical-text">${escapeHtmlSafe(m.holidayText)}</span></td>`;
+                    }
+                } else {
+                    const rec = (globalData[m.dateStr] && globalData[m.dateStr][studentName]) ? globalData[m.dateStr][studentName] : null;
+                    let markHtml = '';
+                    if (rec) {
+                        if (rec.aS === 'حاضر') markHtml = `<span class="reg-mark-p">✓</span>`;
+                        else if (rec.aS === 'غیر حاضر') markHtml = `<span class="reg-mark-a">✗</span>`;
+                        else if (rec.aS === 'رخصت') markHtml = `<span class="reg-mark-l">L</span>`;
+                    }
+                    tbodyHtml += `<td>${markHtml}</td>`;
+                }
+            });
+
+            tbodyHtml += `</tr>`;
+        });
+        tbodyHtml += '</tbody>';
+
+        tbl.innerHTML = theadHtml + tbodyHtml;
     }
 
     function renderRegularStudentsReport(monthKey) {
@@ -2792,18 +3483,18 @@
             ? `<tr><td colspan="3" style="color:#666; font-size:20px; padding:16px;">اس مہینے میں بغیر چھٹی والا کوئی طالب علم نہیں ہے۔</td></tr>`
             : zeroAbsenceList.map((item, idx) => `
                 <tr>
-                    <td class="reg-num-en">${idx + 1}</td>
+                    <td>${idx + 1}</td>
                     <td class="student-name">${item.name}</td>
-                    <td><span class="reg-detail-badge reg-badge-perfect"><span class="reg-num-en" dir="ltr">${item.present}/${totalClassDays}</span></span></td>
+                    <td><span class="reg-plain-record reg-plain-perfect"><span class="reg-num-en" dir="ltr">${item.present}/${totalClassDays}</span></span></td>
                 </tr>`).join('');
 
         oneBody.innerHTML = oneAbsenceList.length === 0
             ? `<tr><td colspan="3" style="color:#666; font-size:20px; padding:16px;">اس مہینے میں صرف ایک چھٹی کرنے والا کوئی طالب علم نہیں ہے۔</td></tr>`
             : oneAbsenceList.map((item, idx) => `
                 <tr>
-                    <td class="reg-num-en">${idx + 1}</td>
+                    <td>${idx + 1}</td>
                     <td class="student-name">${item.name}</td>
-                    <td><span class="reg-detail-badge reg-badge-one"><span class="reg-num-en" dir="ltr">${item.present}/${totalClassDays}</span> (${item.reason})</span></td>
+                    <td><span class="reg-plain-record reg-plain-one"><span class="reg-num-en" dir="ltr">${item.present}/${totalClassDays}</span> (${item.reason})</span></td>
                 </tr>`).join('');
     }
 
@@ -2848,10 +3539,20 @@
             if(globalData[date] && globalData[date][studentName]){
                 let rec=globalData[date][studentName]; let quran=(rec.w||"").trim(); let namaz=(rec.wD||"").trim();
                 if(quran==="" && namaz==="") return;
-                html+=`<div class="history-card"><div class="history-date">📅 ${formatUrduDate(date)}</div><div style="margin-bottom:8px;"><b>📖 قرآن</b><br><span class="${quranFontClass}">${quran || "-"}</span></div><div><b>🕌 نماز / دعا</b><br><span class="${prayerFontClass}">${namaz || "-"}</span></div></div>`;
+                html+=`<div class="history-card">
+                    <div class="history-date">📅 ${formatUrduDate(date)}</div>
+                    <div class="history-lesson-block">
+                        <span class="history-block-label">📖 قرآن کا سبق:</span>
+                        <span class="${quranFontClass}">${escapeHtmlSafe(quran) || "-"}</span>
+                    </div>
+                    <div class="history-lesson-block namaz-block">
+                        <span class="history-block-label">🕌 نماز / دعا کا سبق:</span>
+                        <span class="${prayerFontClass}">${escapeHtmlSafe(namaz) || "-"}</span>
+                    </div>
+                </div>`;
             }
         });
-        if(html===""){ html=`<div style="text-align:center; font-size:20px; padding:20px;">ابھی کوئی سبق محفوظ نہیں۔</div>`; }
+        if(html===""){ html=`<div style="text-align:center; font-size:21px; font-weight:bold; color:#555; padding:26px 12px; background:#fff; border-radius:12px; border:1px dashed #b38728;">ابھی تک اس طالب علم کا کوئی سبق محفوظ نہیں ہے۔</div>`; }
         document.getElementById("lessonHistoryBody").innerHTML=html; document.getElementById("lessonHistoryModal").style.display="block";
     }
 
@@ -3169,8 +3870,11 @@
 
 <div id="lessonHistoryModal" class="history-modal">
     <div class="history-box">
-        <div id="lessonHistoryTitle" class="history-title"></div>
-        <div id="lessonHistoryBody"></div>
+        <div class="history-header-banner">
+            <div id="lessonHistoryTitle" class="history-title"></div>
+            <div class="history-subtitle">مکمل تعلیمی و روزانہ سبق ریکارڈ</div>
+        </div>
+        <div class="history-body-wrap" id="lessonHistoryBody"></div>
         <button class="close-history" onclick="closeLessonHistory()">بند کریں</button>
     </div>
 </div>
