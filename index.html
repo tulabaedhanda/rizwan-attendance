@@ -54,10 +54,10 @@
             width: 58px;
             height: 58px;
             animation: materialRotate 1.4s linear infinite;
-            filter: drop-shadow(0 2px 8px rgba(75, 0, 130, 0.35));
+            filter: drop-shadow(0 2px 8px rgba(63, 0, 113, 0.45));
         }
         .material-spinner-circle {
-            stroke: #4B0082;
+            stroke: #3f0071;
             stroke-width: 4.5;
             stroke-linecap: round;
             fill: none;
@@ -70,7 +70,7 @@
             font-size: 18px;
             font-weight: 800;
             letter-spacing: 2px;
-            color: #4B0082;
+            color: #3f0071;
             direction: ltr;
             unicode-bidi: isolate;
             line-height: 1.4 !important;
@@ -95,10 +95,10 @@
         }
 
         :root { 
-            --primary: #4B0082; 
-            --present-clr: #1b5e20;
-            --absent-clr: #b71c1c;
-            --leave-clr: #ef6c00;
+            --primary: #3f0071; 
+            --present-clr: #0f521a;
+            --absent-clr: #8e0000;
+            --leave-clr: #b55400;
             --gold-gradient: linear-gradient(45deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
             --gold-glow: 0 10px 30px rgba(0,0,0,0.5), 0 0 20px rgba(218, 165, 32, 0.4), inset 0 0 20px rgba(255, 215, 0, 0.3);
         }
@@ -141,7 +141,7 @@
         }
 
         .parent-notice-bar {
-            background-color: rgba(255, 243, 224, 0.85); color: #e65100; border: 2px dashed #ffb74d;
+            background-color: rgba(255, 243, 224, 0.85); color: #bf360c; border: 2px dashed #e65100;
             padding: 8px; border-radius: 10px; text-align: center; font-weight: bold;
             font-size: 18px; margin-bottom: 12px;
         }
@@ -180,11 +180,11 @@
             background: rgba(255, 205, 210, 0.42);
             backdrop-filter: blur(5px) saturate(145%);
             -webkit-backdrop-filter: blur(5px) saturate(145%);
-            border: 3.5px solid #d50000;
+            border: 3.5px solid #b71c1c;
             box-shadow:
-                0 0 18px rgba(255, 23, 68, 0.78),
-                0 0 36px rgba(213, 0, 0, 0.48),
-                inset 0 0 18px rgba(255, 23, 68, 0.35);
+                0 0 18px rgba(213, 0, 0, 0.78),
+                0 0 36px rgba(142, 0, 0, 0.48),
+                inset 0 0 18px rgba(213, 0, 0, 0.35);
         }
         .holiday-names-glass-text {
             font-size: 36px;
@@ -199,7 +199,7 @@
             background: rgba(255, 255, 255, 0.78);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
-            border: 2px solid rgba(183, 28, 28, 0.35);
+            border: 2px solid rgba(142, 0, 0, 0.45);
             border-radius: 12px;
             padding: 10px 12px;
             margin-bottom: 14px;
@@ -214,7 +214,7 @@
             flex: 1;
             min-width: 180px;
             padding: 6px 12px;
-            border: 1.5px solid #b71c1c;
+            border: 1.5px solid #8e0000;
             border-radius: 8px;
             font-size: 19px;
             font-weight: bold;
@@ -224,54 +224,109 @@
 
         #unsavedNotice {
             display: none;
-            background-color: #ffcdd2; color: #b71c1c; border: 2px dashed #e53935;
+            background-color: #ffcdd2; color: #8e0000; border: 2px dashed #b71c1c;
             padding: 8px; border-radius: 10px; text-align: center; font-weight: bold;
             font-size: 18px; margin-bottom: 12px; animation: blinker 1.5s linear infinite;
         }
         @keyframes blinker { 50% { opacity: 0.7; } }
 
         .tabs { 
-            display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; background: rgba(75, 0, 130, 0.1);
-            padding: 6px; border-radius: 14px; border: 1px solid rgba(75, 0, 130, 0.2); box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+            display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; background: rgba(63, 0, 113, 0.12);
+            padding: 6px; border-radius: 14px; border: 1px solid rgba(63, 0, 113, 0.25); box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
         }
         .tab-btn { 
             flex: 1; min-width: 85px; padding: 10px 4px; cursor: pointer; border: 1px solid transparent; 
             background: transparent; font-size: 19px; font-weight: bold; color: var(--primary); border-radius: 10px;
             text-align: center; transition: all 0.25s ease;
         }
-        .tab-btn:hover { background: rgba(75, 0, 130, 0.15); color: #311b92; }
-        .tab-btn.active { background: var(--primary); color: white !important; border-color: #311b92; box-shadow: 0 4px 12px rgba(75, 0, 130, 0.3); }
+        .tab-btn:hover { background: rgba(63, 0, 113, 0.18); color: #240046; }
+        .tab-btn.active { background: var(--primary); color: white !important; border-color: #240046; box-shadow: 0 4px 12px rgba(63, 0, 113, 0.35); }
         .tab-content { display: none; }
         .tab-content.active { display: block; }
         
         table { width: 100%; border-collapse: collapse; background: rgba(255, 255, 255, 0.85); border-radius: 10px; overflow: hidden; }
         
         /* ٹیبل کے الفاظ بڑے اور بولڈ کیے گئے ہیں */
-        th, td { padding: 10px 5px; border: 1px solid #ddd; text-align: center; font-size: 22px; font-weight: bold; }
+        th, td { padding: 10px 5px; border: 1px solid #ddd; text-align: center; font-size: 23px; font-weight: bold; }
         th { background-color: var(--primary); color: white; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         
-        /* نام کے الفاظ کا سائز 24px کر دیا گیا ہے */
-        .student-name { text-align: right !important; padding-right: 10px; font-weight: bold; font-size: 24px; width: 40%; }
+        /* نام کے الفاظ کا سائز بڑا کیا گیا ہے */
+        .student-name { text-align: right !important; padding-right: 10px; font-weight: bold; font-size: 27px; width: 42%; }
         
         .three-dots-btn {
             display: none; cursor: pointer; color: #b38728; font-weight: bold; font-size: 20px; padding: 0 8px; user-select: none; transition: color 0.2s;
         }
         .three-dots-btn:hover { color: var(--primary); }
 
-        /* حاضر/غیر حاضر بٹن کے الفاظ 20px کر دیے گئے ہیں */
+        /* حاضر/غیر حاضر/رخصت بٹن - نیچے والے ڈبوں جیسا گلاسی پتی اسٹائل اور گاڑھے رنگ */
         .status-btn { 
-            width: 90px; padding: 6px 0; cursor: pointer; font-weight: bold; border-radius: 6px; background: #eee; border: 1px solid #ccc; display: inline-block; text-align: center; font-size: 20px;
+            position: relative;
+            overflow: hidden;
+            width: 110px;
+            padding: 7px 4px;
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 18px 4px 18px 4px;
+            background: linear-gradient(145deg, #e0e0e0 0%, #c8c8c8 100%);
+            border: 2px solid #b5b5b5;
+            display: inline-block;
+            text-align: center;
+            font-size: 24px;
+            line-height: 1.5 !important;
+            box-shadow:
+                0 5px 12px rgba(0, 0, 0, 0.2),
+                inset 0 2px 3px rgba(255, 255, 255, 0.55),
+                inset 0 -3px 6px rgba(0, 0, 0, 0.16);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
-        .present { background-color: var(--present-clr) !important; color: white !important; }
-        .absent { background-color: var(--absent-clr) !important; color: white !important; }
-        .leave { background-color: var(--leave-clr) !important; color: white !important; }
+        .status-btn::before {
+            content: '';
+            position: absolute;
+            top: -18%;
+            left: -10%;
+            width: 120%;
+            height: 58%;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.05) 100%);
+            border-radius: 0 0 60% 60%;
+            pointer-events: none;
+        }
+        .present {
+            background: linear-gradient(145deg, rgba(24, 122, 46, 0.96) 0%, rgba(12, 78, 26, 0.98) 55%, rgba(5, 48, 14, 1) 100%) !important;
+            border-color: rgba(150, 230, 168, 0.8) !important;
+            color: #ffffff !important;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.55);
+            box-shadow:
+                0 6px 14px rgba(10, 65, 20, 0.42),
+                inset 0 2px 3px rgba(255, 255, 255, 0.45),
+                inset 0 -3px 7px rgba(0, 0, 0, 0.28) !important;
+        }
+        .absent {
+            background: linear-gradient(145deg, rgba(190, 18, 22, 0.96) 0%, rgba(135, 8, 12, 0.98) 55%, rgba(86, 2, 6, 1) 100%) !important;
+            border-color: rgba(255, 175, 182, 0.8) !important;
+            color: #ffffff !important;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.55);
+            box-shadow:
+                0 6px 14px rgba(120, 6, 10, 0.42),
+                inset 0 2px 3px rgba(255, 255, 255, 0.45),
+                inset 0 -3px 7px rgba(0, 0, 0, 0.28) !important;
+        }
+        .leave {
+            background: linear-gradient(145deg, rgba(212, 120, 0, 0.97) 0%, rgba(164, 82, 0, 0.98) 55%, rgba(114, 52, 0, 1) 100%) !important;
+            border-color: rgba(255, 224, 140, 0.88) !important;
+            color: #ffffff !important;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.55);
+            box-shadow:
+                0 6px 14px rgba(130, 62, 0, 0.42),
+                inset 0 2px 3px rgba(255, 255, 255, 0.5),
+                inset 0 -3px 7px rgba(0, 0, 0, 0.28) !important;
+        }
         
         /* گنتی والے نمبرز کو چھیڑا نہیں گیا (ان کا فونٹ ایریل ہی رہے گا) */
         .report-count { font-weight: 900; font-family: Arial, sans-serif !important; font-size: 24px; }
 
         /* ===== پابند طلباء (مکمل حاضری / صرف ایک چھٹی) کا دلکش ڈیزائن ===== */
         .reg-days-banner {
-            background: linear-gradient(135deg, #4B0082 0%, #2b094d 100%);
+            background: linear-gradient(135deg, #3f0071 0%, #1e0338 100%);
             color: #fcf6ba;
             border: 3px solid #b38728;
             border-radius: 15px;
@@ -280,12 +335,12 @@
             font-size: 22px;
             font-weight: bold;
             margin-bottom: 18px;
-            box-shadow: 0 6px 16px rgba(75, 0, 130, 0.28), inset 0 0 12px rgba(255, 215, 0, 0.25);
+            box-shadow: 0 6px 16px rgba(63, 0, 113, 0.34), inset 0 0 12px rgba(255, 215, 0, 0.25);
         }
         .reg-days-num {
             display: inline-block;
             background: #fcf6ba;
-            color: #4B0082;
+            color: #3f0071;
             font-family: Arial, sans-serif !important;
             font-weight: 900;
             font-size: 24px;
@@ -316,11 +371,11 @@
             gap: 6px;
         }
         .reg-header-zero {
-            background: linear-gradient(90deg, #1b5e20 0%, #2e7d32 100%);
+            background: linear-gradient(90deg, #0b4616 0%, #166e26 100%);
             border-bottom: 2px solid #fcf6ba;
         }
         .reg-header-one {
-            background: linear-gradient(90deg, #e65100 0%, #ef6c00 100%);
+            background: linear-gradient(90deg, #9c4400 0%, #c75f00 100%);
             border-bottom: 2px solid #fcf6ba;
         }
         .reg-count-big {
@@ -341,10 +396,10 @@
             font-weight: bold;
         }
         .reg-plain-perfect {
-            color: #1b5e20;
+            color: #0f521a;
         }
         .reg-plain-one {
-            color: #bf360c;
+            color: #a33200;
         }
         .reg-num-en {
             font-family: Arial, sans-serif !important;
@@ -354,7 +409,7 @@
             display: inline-block;
         }
 
-        /* ===== روزانہ حاضری کا خلاصہ (حاضر، غیر حاضر، رخصت - گلاسی ترچھی پتی ڈیزائن) ===== */
+        /* ===== روزانہ حاضری کا خلاصہ (حاضر، غیر حاضر، رخصت - گاڑھا گلاسی ترچھی پتی ڈیزائن) ===== */
         .daily-att-summary {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -371,9 +426,9 @@
             -webkit-backdrop-filter: blur(10px) saturate(140%);
             border: 2px solid rgba(255, 255, 255, 0.58);
             box-shadow:
-                0 10px 22px rgba(0, 0, 0, 0.24),
-                inset 0 2px 3px rgba(255, 255, 255, 0.55),
-                inset 0 -3px 8px rgba(0, 0, 0, 0.2);
+                0 10px 22px rgba(0, 0, 0, 0.28),
+                inset 0 2px 3px rgba(255, 255, 255, 0.52),
+                inset 0 -3px 8px rgba(0, 0, 0, 0.25);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
         .att-sum-card::before {
@@ -383,86 +438,109 @@
             left: -10%;
             width: 120%;
             height: 58%;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.08) 100%);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.06) 100%);
             border-radius: 0 0 60% 60%;
             pointer-events: none;
         }
         .att-sum-card.att-sum-present {
-            background: linear-gradient(145deg, rgba(46, 174, 78, 0.92) 0%, rgba(22, 122, 46, 0.95) 55%, rgba(11, 78, 28, 0.98) 100%);
-            border-color: rgba(185, 246, 202, 0.8);
+            background: linear-gradient(145deg, rgba(24, 122, 46, 0.96) 0%, rgba(12, 78, 26, 0.98) 55%, rgba(5, 48, 14, 1) 100%);
+            border-color: rgba(150, 230, 168, 0.82);
             box-shadow:
-                0 10px 20px rgba(27, 94, 32, 0.36),
-                inset 0 2px 3px rgba(255, 255, 255, 0.52),
-                inset 0 -3px 8px rgba(0, 0, 0, 0.22);
+                0 10px 22px rgba(10, 65, 20, 0.45),
+                inset 0 2px 3px rgba(255, 255, 255, 0.48),
+                inset 0 -3px 8px rgba(0, 0, 0, 0.28);
         }
         .att-sum-card.att-sum-absent {
-            background: linear-gradient(145deg, rgba(235, 64, 58, 0.92) 0%, rgba(185, 24, 28, 0.95) 55%, rgba(126, 10, 18, 0.98) 100%);
-            border-color: rgba(255, 205, 210, 0.8);
+            background: linear-gradient(145deg, rgba(190, 18, 22, 0.96) 0%, rgba(135, 8, 12, 0.98) 55%, rgba(86, 2, 6, 1) 100%);
+            border-color: rgba(255, 175, 182, 0.82);
             box-shadow:
-                0 10px 20px rgba(183, 28, 28, 0.36),
-                inset 0 2px 3px rgba(255, 255, 255, 0.5),
-                inset 0 -3px 8px rgba(0, 0, 0, 0.22);
+                0 10px 22px rgba(120, 6, 10, 0.45),
+                inset 0 2px 3px rgba(255, 255, 255, 0.46),
+                inset 0 -3px 8px rgba(0, 0, 0, 0.28);
         }
         .att-sum-card.att-sum-leave {
-            background: linear-gradient(145deg, rgba(255, 224, 72, 0.95) 0%, rgba(246, 188, 12, 0.96) 55%, rgba(214, 140, 0, 0.98) 100%);
-            border-color: rgba(255, 248, 196, 0.92);
+            background: linear-gradient(145deg, rgba(212, 120, 0, 0.97) 0%, rgba(164, 82, 0, 0.98) 55%, rgba(114, 52, 0, 1) 100%);
+            border-color: rgba(255, 224, 140, 0.9);
             box-shadow:
-                0 10px 20px rgba(204, 132, 0, 0.36),
-                inset 0 2px 4px rgba(255, 255, 255, 0.72),
-                inset 0 -3px 8px rgba(130, 74, 0, 0.24);
+                0 10px 22px rgba(130, 62, 0, 0.45),
+                inset 0 2px 4px rgba(255, 255, 255, 0.55),
+                inset 0 -3px 8px rgba(70, 32, 0, 0.3);
         }
         .att-sum-label {
             position: relative;
             z-index: 1;
-            font-size: 21px;
+            font-size: 25px;
             font-weight: bold;
             line-height: 1.4 !important;
             color: #ffffff !important;
-            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
         }
         .att-sum-num {
             position: relative;
             z-index: 1;
             font-family: Arial, sans-serif !important;
-            font-size: 28px;
+            font-size: 32px;
             font-weight: 900;
             line-height: 1.25 !important;
             color: #ffffff !important;
-            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
         }
         .att-sum-card.att-sum-leave .att-sum-label,
         .att-sum-card.att-sum-leave .att-sum-num {
-            color: #261200 !important;
-            text-shadow: 0 1px 1px rgba(255, 255, 255, 0.65);
+            color: #ffffff !important;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
         }
 
-        /* ===== تینوں ڈبوں کے نیچے مسجد کا نام اور دن و تاریخ ===== */
+        /* ===== تینوں ڈبوں کے نیچے مسجد کا نام اور دن و تاریخ (گاڑھا جامنی گلاسی گریڈینٹ) ===== */
         .daily-summary-masjid-box {
+            position: relative;
+            overflow: hidden;
             margin: 16px 0 4px 0;
-            padding: 12px 14px;
+            padding: 14px 16px;
             text-align: center;
-            background: rgba(255, 255, 255, 0.88);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border: 2px solid #b38728;
-            border-radius: 14px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12), 0 0 10px rgba(218, 165, 32, 0.3);
+            background: linear-gradient(145deg, rgba(84, 12, 142, 0.96) 0%, rgba(52, 0, 96, 0.98) 55%, rgba(28, 0, 56, 0.99) 100%);
+            backdrop-filter: blur(12px) saturate(160%);
+            -webkit-backdrop-filter: blur(12px) saturate(160%);
+            border: 2px solid #d4af37;
+            border-radius: 16px;
+            box-shadow:
+                0 10px 22px rgba(42, 0, 82, 0.42),
+                0 0 14px rgba(218, 165, 32, 0.35),
+                inset 0 2px 3px rgba(255, 255, 255, 0.38),
+                inset 0 -3px 8px rgba(0, 0, 0, 0.32);
+        }
+        .daily-summary-masjid-box::before {
+            content: '';
+            position: absolute;
+            top: -18%;
+            left: -10%;
+            width: 120%;
+            height: 58%;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.04) 100%);
+            border-radius: 0 0 60% 60%;
+            pointer-events: none;
         }
         .daily-summary-masjid-name {
-            font-size: 32px;
+            position: relative;
+            z-index: 1;
+            font-size: 34px;
             font-weight: bold;
-            color: var(--primary);
+            color: #ffd86b;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
             line-height: 1.5 !important;
         }
         .daily-summary-masjid-date {
-            font-size: 20px;
+            position: relative;
+            z-index: 1;
+            font-size: 21px;
             font-weight: bold;
-            color: #222222;
+            color: #ffffff;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
             line-height: 1.5 !important;
             margin-top: 2px;
         }
 
-        /* ===== روزانہ غیر حاضر اور رخصت طلباء کی نمبر وار فہرست (ہر 6 بچوں بعد خودکار اگلی قطار) ===== */
+        /* ===== روزانہ غیر حاضر اور رخصت طلباء کی نمبر وار فہرست (2 یا زائد پر 2 قطاریں، ہر قطار میں صرف 5 نام) ===== */
         .daily-status-lists-wrap {
             margin-top: 12px;
             display: flex;
@@ -470,36 +548,59 @@
             gap: 12px;
         }
         .daily-status-box {
-            background: rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.92);
             border-radius: 14px;
             overflow: hidden;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.16);
         }
         .daily-status-box.absent-box {
-            border: 2px solid #b71c1c;
+            border: 2px solid #8e0000;
         }
         .daily-status-box.leave-box {
-            border: 2px solid #ef6c00;
+            border: 2px solid #a84c00;
         }
         .daily-status-box-header {
-            padding: 8px 14px;
+            position: relative;
+            overflow: hidden;
+            padding: 10px 14px;
             color: #ffffff;
-            font-size: 21px;
+            font-size: 23px;
             font-weight: bold;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            backdrop-filter: blur(10px) saturate(140%);
+            -webkit-backdrop-filter: blur(10px) saturate(140%);
+            box-shadow:
+                inset 0 2px 3px rgba(255, 255, 255, 0.42),
+                inset 0 -3px 7px rgba(0, 0, 0, 0.26);
+        }
+        .daily-status-box-header::before {
+            content: '';
+            position: absolute;
+            top: -18%;
+            left: -10%;
+            width: 120%;
+            height: 58%;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.04) 100%);
+            border-radius: 0 0 60% 60%;
+            pointer-events: none;
+        }
+        .daily-status-box-header > span {
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
         }
         .absent-box .daily-status-box-header {
-            background: linear-gradient(90deg, #b71c1c 0%, #d32f2f 100%);
+            background: linear-gradient(145deg, rgba(190, 18, 22, 0.96) 0%, rgba(135, 8, 12, 0.98) 55%, rgba(86, 2, 6, 1) 100%);
         }
         .leave-box .daily-status-box-header {
-            background: linear-gradient(90deg, #e65100 0%, #ef6c00 100%);
+            background: linear-gradient(145deg, rgba(212, 120, 0, 0.97) 0%, rgba(164, 82, 0, 0.98) 55%, rgba(114, 52, 0, 1) 100%);
         }
         .daily-status-list {
-            padding: 10px 14px;
+            padding: 10px 12px;
             display: grid;
-            gap: 12px;
+            gap: 10px;
             text-align: right;
             align-items: start;
         }
@@ -511,34 +612,45 @@
         }
         .daily-status-list.cols-3 {
             grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+        }
+        .daily-status-list.cols-4 {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 6px;
+        }
+        .daily-status-list.cols-5 {
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 4px;
         }
         .daily-status-col {
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            gap: 3px;
             min-width: 0;
         }
-        .daily-status-list.cols-2 .daily-status-col:not(:nth-child(2n)):not(:last-child),
-        .daily-status-list.cols-3 .daily-status-col:not(:nth-child(3n)):not(:last-child) {
-            border-left: 1px dashed #d5d5d5;
-            padding-left: 10px;
-        }
         .daily-status-item {
-            font-size: 22px;
+            font-size: 24px;
             font-weight: bold;
             color: #111;
-            border-bottom: 1px dashed #e0e0e0;
-            padding: 3px 0;
+            border-bottom: none;
+            padding: 2px 0;
             word-break: break-word;
+            line-height: 1.65 !important;
         }
         .daily-status-list.cols-2 .daily-status-item {
-            font-size: 20px;
+            font-size: 22px;
         }
         .daily-status-list.cols-3 .daily-status-item {
-            font-size: 18px;
+            font-size: 17px;
+            line-height: 1.55 !important;
         }
-        .daily-status-item:last-child {
-            border-bottom: none;
+        .daily-status-list.cols-4 .daily-status-item {
+            font-size: 14px;
+            line-height: 1.45 !important;
+        }
+        .daily-status-list.cols-5 .daily-status-item {
+            font-size: 12px;
+            line-height: 1.4 !important;
         }
 
         /* ===== ماہانہ رجسٹر (پورے مہینے کی ایک ساتھ حاضری) ===== */
@@ -594,7 +706,7 @@
             min-width: 135px;
             white-space: nowrap;
             font-size: 18px !important;
-            border-left: 2px solid #4B0082 !important;
+            border-left: 2px solid var(--primary) !important;
         }
         .monthly-reg-table thead .reg-sticky-name {
             background: var(--primary) !important;
@@ -619,27 +731,27 @@
             white-space: nowrap;
         }
         .reg-mark-p {
-            color: #1b5e20;
+            color: #0f521a;
             font-family: Arial, sans-serif !important;
             font-weight: 900;
             font-size: 16px !important;
         }
         .reg-mark-a {
-            color: #b71c1c;
+            color: #8e0000;
             font-family: Arial, sans-serif !important;
             font-weight: 900;
             font-size: 15px !important;
         }
         .reg-mark-l {
-            color: #ef6c00;
+            color: #b55400;
             font-family: Arial, sans-serif !important;
             font-weight: 900;
             font-size: 15px !important;
         }
         .reg-holiday-col-cell {
             background: #ffcdd2 !important;
-            border-left: 1.5px solid #c62828 !important;
-            border-right: 1.5px solid #c62828 !important;
+            border-left: 1.5px solid #8e0000 !important;
+            border-right: 1.5px solid #8e0000 !important;
             vertical-align: stretch !important;
             text-align: center !important;
             padding: 8px 2px !important;
@@ -678,9 +790,9 @@
         }
         .former-student-name{ color:var(--primary); font-size:26px; font-weight:bold; margin-bottom:10px; }
         .former-student-line{ font-size:20px; font-weight:bold; margin-bottom:6px; color:#111; }
-        .restore-btn{ background:#1b5e20; color:white; border:none; border-radius:10px; padding:8px 18px; font-size:18px; font-weight:bold; cursor:pointer; margin-top:10px; }
+        .restore-btn{ background:#0f521a; color:white; border:none; border-radius:10px; padding:8px 18px; font-size:18px; font-weight:bold; cursor:pointer; margin-top:10px; }
 
-        .lesson-row-container { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 8px; font-size: 22px; font-weight: bold; }
+        .lesson-row-container { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 8px; font-size: 24px; font-weight: bold; }
         .lesson-inputs-holder { display: flex; flex-direction: column; gap: 5px; width: 100%; margin-top: 5px; border-top: 1px dashed #ccc; padding-top: 5px; }
         .lesson-label-row { display: flex; justify-content: space-between; align-items: center; margin-top: 2px; flex-wrap: wrap; gap: 6px; }
         .lesson-box-label { font-size: 18px; color: var(--primary); font-weight: bold; text-align: right; }
@@ -698,7 +810,7 @@
             background: rgba(255, 255, 255, 0.85);
             padding: 2px;
             border-radius: 8px;
-            border: 1px solid rgba(75, 0, 130, 0.35);
+            border: 1px solid rgba(63, 0, 113, 0.35);
         }
         .teacher-mode-active .font-toggle-group {
             display: inline-flex;
@@ -760,13 +872,13 @@
             cursor: not-allowed;
         }
         .voice-mic-btn.listening {
-            background: #b71c1c !important;
+            background: #8e0000 !important;
             color: #ffffff !important;
             border-color: #ffd700 !important;
             animation: micPulse 1s infinite alternate;
         }
         @keyframes micPulse {
-            from { transform: scale(1); box-shadow: 0 0 5px #b71c1c; }
+            from { transform: scale(1); box-shadow: 0 0 5px #8e0000; }
             to { transform: scale(1.08); box-shadow: 0 0 16px #ff1744; }
         }
         
@@ -809,7 +921,7 @@
         .fb-post-author-wrap { display: flex; align-items: center; gap: 10px; }
         .fb-post-avatar {
             width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
-            background: linear-gradient(135deg, #4B0082 0%, #2b094d 100%);
+            background: linear-gradient(135deg, #3f0071 0%, #1e0338 100%);
             border: 2px solid #b38728; color: #fcf6ba;
             display: flex; align-items: center; justify-content: center;
             font-size: 19px; box-shadow: 0 2px 5px rgba(0,0,0,0.18);
@@ -842,7 +954,7 @@
         }
         
         .timeline-text-post { background: #f7f8fa; padding: 12px 14px; margin: 4px 14px 8px 14px; border-radius: 10px; font-size: 21px; font-weight: bold; line-height: 1.85; white-space: pre-wrap; text-align: right; color: #111; }
-        .fb-del-btn { background: #b71c1c; color: white; border: none; padding: 4px 12px; border-radius: 6px; cursor: pointer; font-size: 15px; font-weight: bold; flex-shrink: 0; }
+        .fb-del-btn { background: #8e0000; color: white; border: none; padding: 4px 12px; border-radius: 6px; cursor: pointer; font-size: 15px; font-weight: bold; flex-shrink: 0; }
 
         /* ===== ہوبہو فیس بک اسٹائل لائیک اور کمنٹ سیکشن ===== */
         .fb-ui-box,
@@ -988,7 +1100,7 @@
         .fb-comment-del {
             background: none;
             border: none;
-            color: #d32f2f;
+            color: #b71c1c;
             font-size: 12px;
             font-weight: 600;
             cursor: pointer;
@@ -1080,7 +1192,7 @@
             background: rgba(24, 119, 242, 0.1);
         }
 
-        .teacher-badge { background: rgba(232, 245, 233, 0.9); color: #2e7d32; border: 2px solid #4caf50; padding: 10px; border-radius: 10px; text-align: center; font-weight: bold; margin-bottom: 15px; font-size: 20px; }
+        .teacher-badge { background: rgba(232, 245, 233, 0.9); color: #0f521a; border: 2px solid #1b5e20; padding: 10px; border-radius: 10px; text-align: center; font-weight: bold; margin-bottom: 15px; font-size: 20px; }
 
         .footer-tools { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; }
         .btn-tool { padding: 12px; font-size: 19px; cursor: pointer; border: none; border-radius: 10px; color: white; flex: 1; min-width: 120px; font-weight: bold; }
@@ -1090,28 +1202,28 @@
         .mgmt-input { padding: 8px; border: 1px solid #ccc; border-radius: 5px; font-size: 18px; font-weight:bold; width: 60%; max-width: 250px; }
         .btn-mgmt { padding: 8px 15px; font-size: 18px; font-weight: bold; border: none; border-radius: 5px; cursor: pointer; color: white; }
 
-        .video-btn { background: #ff0000; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; font-size: 16px; font-weight: bold; }
+        .video-btn { background: #b71c1c; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; font-size: 16px; font-weight: bold; }
         .video-container { display: none; padding: 10px; background: rgba(249, 249, 249, 0.9); text-align: center; }
-        .yt-playlist-link-btn { display: inline-block; background: #ff0000; color: white !important; text-decoration: none; padding: 8px 15px; border-radius: 5px; font-size: 16px; font-weight: bold; margin-top: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        .yt-playlist-link-btn { display: inline-block; background: #b71c1c; color: white !important; text-decoration: none; padding: 8px 15px; border-radius: 5px; font-size: 16px; font-weight: bold; margin-top: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
 
         .login-portal { margin-top: 40px; background: rgba(255, 249, 229, 0.9); border: 3px dashed var(--primary); padding: 15px; border-radius: 15px; text-align: center; }
         .login-portal h3 { margin-top: 0; color: var(--primary); font-size: 22px; font-weight:bold; }
         .login-input { padding: 8px; margin: 5px; border: 1px solid var(--primary); border-radius: 5px; font-size: 18px; font-weight:bold; width: 80%; max-width: 200px; text-align: center; }
         .login-submit { background: var(--primary); color: white; border: none; padding: 8px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 18px; }
-        .logout-btn-style { display:none; background:#b71c1c; color: white; border: none; padding: 8px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 18px; }
+        .logout-btn-style { display:none; background:#8e0000; color: white; border: none; padding: 8px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 18px; }
         
         .forgot-pass-link { display: inline-block; margin-top: 12px; color: var(--primary); font-weight: bold; font-size: 17px; text-decoration: underline; cursor: pointer; }
 
-        .class-time-box{ width:80%; max-width:500px; margin:12px auto; padding:12px; min-height:50px; background:rgba(255,255,255,0.9); border:3px solid #b38728; border-radius:15px; text-align:center; font-size:24px; font-weight:bold; color:#4B0082; box-shadow: 0 0 10px rgba(218,165,32,0.4), inset 0 0 8px rgba(255,215,0,0.2); }
+        .class-time-box{ width:80%; max-width:500px; margin:12px auto; padding:12px; min-height:50px; background:rgba(255,255,255,0.9); border:3px solid #b38728; border-radius:15px; text-align:center; font-size:24px; font-weight:bold; color:var(--primary); box-shadow: 0 0 10px rgba(218,165,32,0.4), inset 0 0 8px rgba(255,215,0,0.2); }
         .class-time-editor{ text-align:center; margin-bottom:12px; }
         .class-time-editor input{ width:80%; max-width:500px; padding:8px; border:2px solid #b38728; border-radius:10px; font-size:20px; font-weight:bold; }
 
         /* ===== پروفیشنل سبق ہسٹری (مکمل سبق ریکارڈ) ===== */
-        .history-btn{ margin-top:8px; width:100%; padding:8px; border:none; border-radius:8px; background:#4B0082; color:#fff; font-size:19px; font-weight:bold; cursor:pointer; }
+        .history-btn{ margin-top:8px; width:100%; padding:8px; border:none; border-radius:8px; background:var(--primary); color:#fff; font-size:19px; font-weight:bold; cursor:pointer; }
         .history-modal{ display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(15, 5, 30, 0.72); backdrop-filter:blur(5px); -webkit-backdrop-filter:blur(5px); z-index:9999; overflow:auto; padding:12px; box-sizing:border-box; }
         .history-box{ width:96%; max-width:720px; margin:18px auto; background:linear-gradient(180deg, #fffdf9 0%, #f8f4ff 100%); border-radius:20px; padding:0 0 18px 0; border:3px solid #b38728; box-shadow:0 20px 50px rgba(0,0,0,0.45), 0 0 25px rgba(218,165,32,0.35); overflow:hidden; }
         .history-header-banner {
-            background: linear-gradient(135deg, #4B0082 0%, #2b094d 100%);
+            background: linear-gradient(135deg, #3f0071 0%, #1e0338 100%);
             border-bottom: 3px solid #b38728;
             padding: 16px 18px 14px 18px;
             text-align: center;
@@ -1123,17 +1235,17 @@
         .history-body-wrap { padding: 0 16px; }
         .history-card{
             border: 1.5px solid #d4af37;
-            border-right: 6px solid #4B0082;
+            border-right: 6px solid var(--primary);
             border-radius: 14px;
             padding: 14px;
             margin-bottom: 14px;
             background: #ffffff;
-            box-shadow: 0 4px 14px rgba(75, 0, 130, 0.08);
+            box-shadow: 0 4px 14px rgba(63, 0, 113, 0.08);
             text-align: right;
         }
         .history-date{
             display: inline-block;
-            background: linear-gradient(90deg, #4B0082 0%, #6a1b9a 100%);
+            background: linear-gradient(90deg, #3f0071 0%, #5e148f 100%);
             color: #fcf6ba;
             padding: 2px 14px;
             border-radius: 50px;
@@ -1159,7 +1271,7 @@
         }
         .history-block-label {
             font-size: 17px;
-            color: #4B0082;
+            color: var(--primary);
             font-weight: bold;
             display: block;
             margin-bottom: 2px;
@@ -1167,7 +1279,7 @@
         .namaz-block .history-block-label {
             color: #8d5b00;
         }
-        .close-history{ width:calc(100% - 32px); margin:8px 16px 0 16px; padding:11px; border:2px solid #fcf6ba; border-radius:12px; background:linear-gradient(90deg, #b71c1c 0%, #8e0000 100%); color:#fff; font-size:21px; font-weight:bold; cursor:pointer; box-shadow:0 4px 12px rgba(183,28,28,0.3); }
+        .close-history{ width:calc(100% - 32px); margin:8px 16px 0 16px; padding:11px; border:2px solid #fcf6ba; border-radius:12px; background:linear-gradient(90deg, #8e0000 0%, #5c0000 100%); color:#fff; font-size:21px; font-weight:bold; cursor:pointer; box-shadow:0 4px 12px rgba(142,0,0,0.35); }
         .lesson-highlight{ border:4px solid gold !important; box-shadow: 0 0 25px gold, 0 0 40px #ffd700 !important; animation:lessonFlash .8s infinite alternate; }
 
         @keyframes lessonFlash{ from{transform:scale(1);} to{transform:scale(1.02);} }
@@ -1201,8 +1313,8 @@
             background: #fff;
             color: #111;
         }
-        .pl-badge-ok { background: #e8f5e9; color: #1b5e20; border: 1px solid #4caf50; padding: 1px 8px; border-radius: 20px; font-size: 14px; font-weight: bold; }
-        .pl-badge-empty { background: #ffebee; color: #b71c1c; border: 1px solid #ef5350; padding: 1px 8px; border-radius: 20px; font-size: 14px; font-weight: bold; }
+        .pl-badge-ok { background: #e8f5e9; color: #0f521a; border: 1px solid #1b5e20; padding: 1px 8px; border-radius: 20px; font-size: 14px; font-weight: bold; }
+        .pl-badge-empty { background: #ffebee; color: #8e0000; border: 1px solid #b71c1c; padding: 1px 8px; border-radius: 20px; font-size: 14px; font-weight: bold; }
 
         /* ===== مکمل صاف سادہ نیٹو ویڈیو پلیئر (بغیر زوم + صرف پلے بٹن کلک) ===== */
         .native-yt-card,
@@ -1221,7 +1333,7 @@
             margin: 0 auto 10px auto;
             box-shadow:
                 0 14px 28px rgba(0, 0, 0, 0.42),
-                0 6px 14px rgba(75, 0, 130, 0.28),
+                0 6px 14px rgba(63, 0, 113, 0.28),
                 0 2px 10px rgba(218, 165, 32, 0.35);
             display: flex;
             flex-direction: column;
@@ -1283,7 +1395,7 @@
             cursor: pointer;
             width: 62px; height: 62px;
             border-radius: 50%;
-            background: rgba(75, 0, 130, 0.82);
+            background: rgba(63, 0, 113, 0.85);
             backdrop-filter: blur(6px);
             -webkit-backdrop-filter: blur(6px);
             color: #fcf6ba;
@@ -1356,7 +1468,7 @@
         }
 
         .native-yt-icon-btn.is-muted {
-            background: rgba(183, 28, 28, 0.35);
+            background: rgba(142, 0, 0, 0.45);
             border-color: rgba(255, 138, 128, 0.7);
             color: #ffcdd2;
         }
@@ -1531,10 +1643,10 @@
         <div class="parent-notice-bar">📢 ریکارڈ دیکھنے کیلئے اوپر دی گئی تاریخ منتخب کریں</div>
 
         <div id="holidayEditorBox" class="holiday-editor-box">
-            <div style="font-size:18px; font-weight:bold; color:#b71c1c; margin-bottom:4px;">📅 اس تاریخ کی چھٹی کی وجہ لکھیں (اگر چھٹی ہو):</div>
+            <div style="font-size:18px; font-weight:bold; color:#8e0000; margin-bottom:4px;">📅 اس تاریخ کی چھٹی کی وجہ لکھیں (اگر چھٹی ہو):</div>
             <div class="holiday-editor-row">
                 <input type="text" id="holidayReasonInput" placeholder="مثلاً: محفل کی وجہ سے چھٹی">
-                <button type="button" class="btn-mgmt" style="background:#b71c1c;" onclick="saveHolidayReason()">محفوظ کریں</button>
+                <button type="button" class="btn-mgmt" style="background:#8e0000;" onclick="saveHolidayReason()">محفوظ کریں</button>
                 <button type="button" class="btn-mgmt" style="background:#555;" onclick="clearHolidayReason()">چھٹی ختم کریں</button>
             </div>
         </div>
@@ -1596,7 +1708,7 @@
     <div id="dailyLesson" class="tab-content">
         <div style="position:sticky;top:0;z-index:20; background:rgba(255,250,230,.92); padding:10px; backdrop-filter:blur(8px); border-radius:12px; margin-bottom:10px; box-sizing:border-box; overflow:hidden;">
             <div class="input-with-mic">
-                <input id="lessonSearch" type="text" placeholder="طالب علم کا نام یا نمبر لکھیں..." onkeyup="searchLessonStudent(event)" style="font-size:20px; border:2px solid #4B0082; border-radius:12px; font-weight:bold;">
+                <input id="lessonSearch" type="text" placeholder="طالب علم کا نام یا نمبر لکھیں..." onkeyup="searchLessonStudent(event)" style="font-size:20px; border:2px solid var(--primary); border-radius:12px; font-weight:bold;">
                 <button type="button" class="voice-mic-btn" id="searchVoiceBtn" title="آواز سے طالب علم تلاش کریں" onclick="startSearchVoice(this)">
                     <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" style="display:block;">
                         <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z"/>
@@ -1715,8 +1827,8 @@
     </div>
 
     <div class="footer-tools">
-        <button class="btn-tool" style="background:#311b92" onclick="handleSmartPrint()">پرنٹ نکالیں</button>
-        <button class="btn-tool teacher-only-btn" id="syncSupabaseBtn" onclick="forceFullSync()" style="background:#1b5e20;">سارا ریکارڈ آن لائن بھیجیں 🚀</button>
+        <button class="btn-tool" style="background:#240046" onclick="handleSmartPrint()">پرنٹ نکالیں</button>
+        <button class="btn-tool teacher-only-btn" id="syncSupabaseBtn" onclick="forceFullSync()" style="background:#0f521a;">سارا ریکارڈ آن لائن بھیجیں 🚀</button>
         <button class="btn-tool teacher-only-btn" style="background:var(--primary)" id="exportBtn" onclick="downloadBackup()">بیک اپ (Backup)</button>
     </div>
 
@@ -1737,21 +1849,21 @@
     <div style="background:white; width:90%; max-width:320px; margin:120px auto; padding:15px; border-radius:15px; text-align:center;">
         <input type="hidden" id="menuStudentIndex">
         <button class="btn-mgmt" style="background:var(--primary); width:100%; margin-bottom:10px;" onclick="menuEditStudent()">✏️ ترمیم کریں</button>
-        <button class="btn-mgmt" style="background:#ef6c00; width:100%; margin-bottom:10px;" onclick="menuMoveFormer()">📦 سابقہ میں منتقل کریں</button>
-        <button class="btn-mgmt" style="background:#b71c1c; width:100%;" onclick="closeStudentMenu()">بند کریں</button>
+        <button class="btn-mgmt" style="background:#b55400; width:100%; margin-bottom:10px;" onclick="menuMoveFormer()">📦 سابقہ میں منتقل کریں</button>
+        <button class="btn-mgmt" style="background:#8e0000; width:100%;" onclick="closeStudentMenu()">بند کریں</button>
     </div>
 </div>
 
 <div id="playlistManagerModal" class="history-modal" style="z-index:10000;">
     <div class="history-box" style="max-width:750px; padding:18px;">
         <div class="history-title" style="color:var(--primary); margin-bottom:10px;">🎬 پلے لسٹس آٹو میچ / مینیجر</div>
-        <div style="background:#fff3e0; border:2px dashed #ffb74d; border-radius:10px; padding:10px; font-size:17px; font-weight:bold; color:#e65100; margin-bottom:12px;">
+        <div style="background:#fff3e0; border:2px dashed #e65100; border-radius:10px; padding:10px; font-size:17px; font-weight:bold; color:#bf360c; margin-bottom:12px;">
             یوٹیوب سے کاپی کی گئی پلے لسٹس کی فہرست نیچے خانے میں پیسٹ کر کے <b>"⚡ خودکار میچ کریں"</b> دبائیں:
         </div>
         <textarea id="bulkPlaylistPasteInput" rows="5" placeholder="کاپی کی گئی پلے لسٹس یہاں پیسٹ کریں..." style="width:100%; padding:10px; border:2px solid var(--primary); border-radius:10px; font-size:14px; direction:ltr; box-sizing:border-box; font-family:Arial, sans-serif !important;"></textarea>
         <div style="display:flex; gap:8px; margin:10px 0 15px 0; flex-wrap:wrap;">
-            <button type="button" class="btn-mgmt" style="background:#ef6c00; flex:1;" onclick="runAutoMatchPlaylists()">⚡ خودکار میچ کریں (Auto-Match)</button>
-            <button type="button" class="btn-mgmt" style="background:#1b5e20; flex:1;" id="btnSaveAllPlaylists" onclick="saveAllManagedPlaylists()">💾 تمام پلے لسٹس محفوظ کریں</button>
+            <button type="button" class="btn-mgmt" style="background:#b55400; flex:1;" onclick="runAutoMatchPlaylists()">⚡ خودکار میچ کریں (Auto-Match)</button>
+            <button type="button" class="btn-mgmt" style="background:#0f521a; flex:1;" id="btnSaveAllPlaylists" onclick="saveAllManagedPlaylists()">💾 تمام پلے لسٹس محفوظ کریں</button>
         </div>
         <div id="playlistMatchSummary" style="text-align:center; font-weight:bold; font-size:18px; color:var(--primary); margin-bottom:10px;"></div>
         <div id="playlistManagerList" style="max-height:50vh; overflow-y:auto; padding-left:4px;"></div>
@@ -2881,7 +2993,7 @@
 
             const isLiked = !!likedMap[getPostUniqueKey(post, idx)];
             const deleteBtnHtml = isTeacherMode ? `<button class="fb-del-btn" onclick="deleteTimelinePost(${idx})">حذف کریں</button>` : '';
-            const tagStudentHtml = post.student ? `<span style="background:rgba(75, 0, 130, 0.12); color:#4B0082; padding:1px 8px; border-radius:4px; font-size:14px; margin-right:6px; font-weight:bold;">👤 ${post.student}</span>` : '';
+            const tagStudentHtml = post.student ? `<span style="background:rgba(63, 0, 113, 0.14); color:#3f0071; padding:1px 8px; border-radius:4px; font-size:14px; margin-right:6px; font-weight:bold;">👤 ${post.student}</span>` : '';
 
             let commentsListHtml = '';
             if (post.comments.length > 0) {
@@ -3276,16 +3388,37 @@
     }
 
     function renderAutoChunkedStatusList(listEl, studentNames) {
-        const chunkSize = 6;
+        const total = studentNames.length;
+        const maxPerCol = 5;
         const chunks = [];
-        for (let i = 0; i < studentNames.length; i += chunkSize) {
-            chunks.push(studentNames.slice(i, i + chunkSize));
+
+        if (total === 1) {
+            chunks.push(studentNames.slice(0, 1));
+        } else if (total >= 2 && total <= 5) {
+            const firstColSize = Math.ceil(total / 2);
+            chunks.push(studentNames.slice(0, firstColSize));
+            chunks.push(studentNames.slice(firstColSize));
+        } else {
+            for (let i = 0; i < total; i += maxPerCol) {
+                chunks.push(studentNames.slice(i, i + maxPerCol));
+            }
         }
-        const colClass = chunks.length === 1 ? 'cols-1' : (chunks.length === 2 ? 'cols-2' : 'cols-3');
+
+        const numCols = chunks.length;
+        const colClass = numCols <= 5 ? `cols-${numCols}` : 'cols-5';
         listEl.className = `daily-status-list ${colClass}`;
-        listEl.innerHTML = chunks.map((chunk, cIdx) => {
-            const startNum = cIdx * chunkSize;
-            const itemsHtml = chunk.map((st, idx) => `<div class="daily-status-item">${startNum + idx + 1}. ${st}</div>`).join('');
+        if (numCols > 5) {
+            listEl.style.gridTemplateColumns = `repeat(${numCols}, minmax(0, 1fr))`;
+        } else {
+            listEl.style.gridTemplateColumns = '';
+        }
+
+        let runningIndex = 0;
+        listEl.innerHTML = chunks.map((chunk) => {
+            const itemsHtml = chunk.map((st) => {
+                runningIndex++;
+                return `<div class="daily-status-item">${runningIndex}. ${st}</div>`;
+            }).join('');
             return `<div class="daily-status-col">${itemsHtml}</div>`;
         }).join('');
     }
@@ -3439,7 +3572,7 @@
 
             row.style.display = "table-row";
             if (!listID) {
-                area.innerHTML = `<div style="padding:15px; color:#b71c1c; font-weight:bold; font-size:20px;">⚠️ ابھی اس طالب علم کی کوئی پلے لسٹ شامل نہیں کی گئی۔</div>`;
+                area.innerHTML = `<div style="padding:15px; color:#8e0000; font-weight:bold; font-size:20px;">⚠️ ابھی اس طالب علم کی کوئی پلے لسٹ شامل نہیں کی گئی۔</div>`;
                 return;
             }
             area.innerHTML = `
@@ -3730,7 +3863,7 @@
 
         formerStudents.forEach((student, index) => {
             let restoreBtn = '';
-            if(isTeacherMode){ restoreBtn = `<button class="restore-btn" onclick="restoreStudent(${index})">♻️ ری سٹور کریں</button> <button class="btn-mgmt" style="background:var(--primary);margin-right:8px;" onclick="editFormerStudentPlaylist(${index})">✏️ پلے لسٹ</button> <button class="btn-mgmt" style="background:#b71c1c;margin-right:8px;" onclick="deleteFormerStudent(${index})">🗑️ مستقل حذف</button>`; }
+            if(isTeacherMode){ restoreBtn = `<button class="restore-btn" onclick="restoreStudent(${index})">♻️ ری سٹور کریں</button> <button class="btn-mgmt" style="background:var(--primary);margin-right:8px;" onclick="editFormerStudentPlaylist(${index})">✏️ پلے لسٹ</button> <button class="btn-mgmt" style="background:#8e0000;margin-right:8px;" onclick="deleteFormerStudent(${index})">🗑️ مستقل حذف</button>`; }
             container.innerHTML += `
             <div class="former-student-card">
                 <div class="former-student-name">👤 ${student.name}</div>
@@ -3754,7 +3887,7 @@
         pauseAllCustomYT();
         const playlist = (student.playlist || '').trim();
         if (!playlist) {
-            container.innerHTML = `<div style="padding:12px; color:#b71c1c; font-weight:bold; font-size:19px;">⚠️ اس سابقہ طالب علم کی کوئی پلے لسٹ موجود نہیں ہے۔</div>`;
+            container.innerHTML = `<div style="padding:12px; color:#8e0000; font-weight:bold; font-size:19px;">⚠️ اس سابقہ طالب علم کی کوئی پلے لسٹ موجود نہیں ہے۔</div>`;
             return;
         }
         container.innerHTML = `
@@ -3877,14 +4010,14 @@
         });
 
         if (formerStudents.length > 0) {
-            html += `<div style="background:#ef6c00; color:#fff; padding:6px 12px; border-radius:8px; font-weight:bold; font-size:19px; margin:14px 0 8px 0;">📦 سابقہ طلباء (${formerStudents.length})</div>`;
+            html += `<div style="background:#b55400; color:#fff; padding:6px 12px; border-radius:8px; font-weight:bold; font-size:19px; margin:14px 0 8px 0;">📦 سابقہ طلباء (${formerStudents.length})</div>`;
             formerStudents.forEach((st, j) => {
                 const curId = draftFormerPlaylists[j] || '';
                 const badge = curId ? `<span class="pl-badge-ok">لگی ہوئی ہے</span>` : `<span class="pl-badge-empty">خالی</span>`;
                 html += `
                 <div class="pl-mgr-row">
                     <div class="pl-mgr-row-top">
-                        <span style="font-size:20px; font-weight:bold; color:#bf360c;">${j + 1}. ${st.name}</span>
+                        <span style="font-size:20px; font-weight:bold; color:#a33200;">${j + 1}. ${st.name}</span>
                         ${badge}
                     </div>
                     <select class="pl-mgr-select" onchange="draftFormerPlaylists[${j}] = this.value; renderPlaylistManagerList();">
