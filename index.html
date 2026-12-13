@@ -40,7 +40,7 @@
             position: fixed;
             inset: 0;
             z-index: 999999;
-            background: rgba(255, 248, 231, 0.25);
+            background: rgba(253, 240, 206, 0.35);
             backdrop-filter: blur(3px);
             -webkit-backdrop-filter: blur(3px);
             display: flex;
@@ -99,8 +99,8 @@
             --present-clr: #0f521a;
             --absent-clr: #8e0000;
             --leave-clr: #b55400;
-            --cream-bg: #fff8e7;
-            --cream-soft: rgba(255, 248, 231, 0.94);
+            --cream-bg: #fdf0ce;
+            --cream-soft: rgba(253, 240, 206, 0.94);
             --glossy-primary: linear-gradient(145deg, rgba(94, 18, 158, 0.97) 0%, rgba(56, 0, 102, 0.98) 55%, rgba(28, 0, 58, 1) 100%);
             --glossy-present: linear-gradient(145deg, rgba(24, 122, 46, 0.96) 0%, rgba(12, 78, 26, 0.98) 55%, rgba(5, 48, 14, 1) 100%);
             --glossy-absent: linear-gradient(145deg, rgba(190, 18, 22, 0.96) 0%, rgba(135, 8, 12, 0.98) 55%, rgba(86, 2, 6, 1) 100%);
@@ -120,7 +120,7 @@
 
         .container { 
             max-width: 100%; margin: auto; 
-            background: rgba(255, 248, 231, 0.84); 
+            background: rgba(253, 240, 206, 0.88); 
             backdrop-filter: blur(12px) saturate(180%);
             -webkit-backdrop-filter: blur(12px) saturate(180%);
             padding: 15px; border-radius: 20px; 
@@ -148,7 +148,7 @@
         }
 
         .parent-notice-bar {
-            background-color: rgba(255, 243, 218, 0.92); color: #a33200; border: 2px dashed #c75f00;
+            background-color: rgba(253, 234, 194, 0.94); color: #a33200; border: 2px dashed #c75f00;
             padding: 8px; border-radius: 10px; text-align: center; font-weight: bold;
             font-size: 18px; margin-bottom: 12px;
         }
@@ -198,12 +198,12 @@
             font-weight: bold;
             color: #6a0000;
             line-height: 1.65 !important;
-            text-shadow: 0 1px 0 rgba(255, 248, 231, 0.9), 0 0 14px rgba(255, 248, 231, 0.95);
+            text-shadow: 0 1px 0 rgba(253, 240, 206, 0.9), 0 0 14px rgba(253, 240, 206, 0.95);
             word-break: break-word;
         }
         .holiday-editor-box {
             display: none;
-            background: rgba(255, 248, 231, 0.9);
+            background: rgba(253, 240, 206, 0.92);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
             border: 2px solid rgba(142, 0, 0, 0.45);
@@ -259,7 +259,6 @@
         
         table { width: 100%; border-collapse: collapse; background: var(--cream-soft); border-radius: 10px; overflow: hidden; }
         
-        /* ٹیبل کے الفاظ بڑے اور بولڈ کیے گئے ہیں */
         th, td { padding: 10px 5px; border: 1px solid #e5d8b8; text-align: center; vertical-align: middle; font-size: 23px; font-weight: bold; }
         th {
             background: var(--glossy-primary);
@@ -272,7 +271,6 @@
         .th-absent { background: var(--glossy-absent) !important; }
         .th-leave { background: var(--glossy-leave) !important; }
         
-        /* نام کے الفاظ کا سائز بڑا کیا گیا ہے */
         .student-name { text-align: right !important; padding-right: 10px; font-weight: bold; font-size: 27px; width: 42%; }
         
         .three-dots-btn {
@@ -280,13 +278,12 @@
         }
         .three-dots-btn:hover { color: var(--primary); }
 
-        /* حاضر/غیر حاضر/رخصت بٹن - نیچے والے ڈبوں جیسا گلاسی پتی اسٹائل، گاڑھے رنگ اور درمیان میں فٹ */
         .status-btn { 
             position: relative;
             overflow: hidden;
-            width: 112px;
-            min-height: 48px;
-            padding: 4px 6px;
+            width: 104px;
+            min-height: 42px;
+            padding: 2px 5px;
             cursor: pointer;
             font-weight: bold;
             border-radius: 18px 4px 18px 4px;
@@ -347,10 +344,8 @@
                 inset 0 -3px 7px rgba(0, 0, 0, 0.28) !important;
         }
         
-        /* گنتی والے نمبرز کو چھیڑا نہیں گیا (ان کا فونٹ ایریل ہی رہے گا) */
         .report-count { font-weight: 900; font-family: Arial, sans-serif !important; font-size: 24px; }
 
-        /* ===== پابند طلباء (مکمل حاضری / صرف ایک چھٹی) کا دلکش گلاسی ڈیزائن ===== */
         .reg-days-banner {
             position: relative;
             overflow: hidden;
@@ -455,18 +450,17 @@
             line-height: 1.25 !important;
         }
 
-        /* ===== روزانہ حاضری کا خلاصہ (حاضر، غیر حاضر، رخصت - گاڑھا گلاسی ترچھی پتی ڈیزائن) ===== */
         .daily-att-summary {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-            margin-top: 16px;
+            gap: 10px;
+            margin-top: 14px;
         }
         .att-sum-card {
             position: relative;
             overflow: hidden;
-            border-radius: 26px 6px 26px 6px;
-            padding: 13px 8px 11px 8px;
+            border-radius: 24px 6px 24px 6px;
+            padding: 9px 6px 8px 6px;
             text-align: center;
             display: flex;
             flex-direction: column;
@@ -536,7 +530,6 @@
             text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
         }
 
-        /* ===== تینوں ڈبوں کے نیچے مسجد کا نام اور دن و تاریخ (گاڑھا جامنی گلاسی گریڈینٹ) ===== */
         .daily-summary-masjid-box {
             position: relative;
             overflow: hidden;
@@ -585,7 +578,6 @@
             margin-top: 2px;
         }
 
-        /* ===== روزانہ غیر حاضر اور رخصت طلباء کی نمبر وار فہرست (2 یا زائد پر 2 قطاریں، ہر قطار میں صرف 5 نام) ===== */
         .daily-status-lists-wrap {
             margin-top: 12px;
             display: flex;
@@ -698,7 +690,6 @@
             line-height: 1.4 !important;
         }
 
-        /* ===== ماہانہ رجسٹر (پورے مہینے کی ایک ساتھ حاضری) ===== */
         .register-scroll-wrap {
             width: 100%;
             overflow-x: auto;
@@ -831,7 +822,7 @@
         }
 
         .former-student-card{
-            background:rgba(255,248,231,0.72); border:2px solid transparent; border-image:var(--gold-gradient) 1; border-radius:15px; padding:15px; margin-bottom:15px; box-shadow:var(--gold-glow); backdrop-filter:blur(8px); text-align: right;
+            background:rgba(253, 240, 206, 0.84); border:2px solid transparent; border-image:var(--gold-gradient) 1; border-radius:15px; padding:15px; margin-bottom:15px; box-shadow:var(--gold-glow); backdrop-filter:blur(8px); text-align: right;
         }
         .former-student-name{ color:var(--primary); font-size:26px; font-weight:bold; margin-bottom:10px; }
         .former-student-line{ font-size:20px; font-weight:bold; margin-bottom:6px; color:#111; }
@@ -846,7 +837,6 @@
         .lesson-label-row { display: flex; justify-content: space-between; align-items: center; margin-top: 2px; flex-wrap: wrap; gap: 6px; }
         .lesson-box-label { font-size: 18px; color: var(--primary); font-weight: bold; text-align: right; }
 
-        /* ===== فونٹ سوئچر بٹنز (صرف استاد موڈ میں) ===== */
         .teacher-font-control {
             display: none !important;
         }
@@ -880,7 +870,6 @@
             color: #ffffff !important;
         }
 
-        /* ===== وائس ان پٹ بٹن اور مکمل باکس فٹنگ ===== */
         .input-with-mic {
             display: flex;
             align-items: center;
@@ -931,7 +920,6 @@
             to { transform: scale(1.08); box-shadow: 0 0 16px #ff1744; }
         }
         
-        /* ڈائری/سبق لکھنے والے خانے کا سائز 22px، بولڈ اور مکمل فٹ */
         .diary-input { 
             width: 100%;
             min-height: 56px;
@@ -940,26 +928,26 @@
             border-radius: 8px;
             font-size: 22px;
             line-height: 2.1 !important;
-            background: var(--cream-bg);
+            background: #fff4d6;
             color: #000000 !important;
             font-weight: bold;
             box-sizing: border-box;
             overflow: visible;
         }
-        .diary-input:disabled { background: rgba(245, 236, 214, 0.7); color: #000000 !important; border: 1px solid #dfd2b5; cursor: not-allowed; }
+        .diary-input:disabled { background: rgba(245, 230, 194, 0.78); color: #000000 !important; border: 1px solid #dfd2b5; cursor: not-allowed; }
 
         #lessonSearch {
             min-height: 52px;
             padding: 8px 12px !important;
             line-height: 2.0 !important;
-            background: var(--cream-bg);
+            background: #fff4d6;
         }
 
         .fb-uploader-card {
             background: var(--cream-soft); padding: 15px; border-radius: 12px; border: 2px solid var(--primary); margin-bottom: 20px; text-align: right; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
         }
         .fb-uploader-card select, .fb-uploader-card input, .fb-uploader-card textarea {
-            width: 100%; padding: 10px; margin: 6px 0; border: 1px solid #d5c49c; border-radius: 8px; font-size: 18px; font-weight:bold; box-sizing: border-box; font-family: inherit; background: var(--cream-bg);
+            width: 100%; padding: 10px; margin: 6px 0; border: 1px solid #d5c49c; border-radius: 8px; font-size: 18px; font-weight:bold; box-sizing: border-box; font-family: inherit; background: #fff4d6;
         }
         .fb-feed-container { display: flex; flex-direction: column; gap: 16px; padding: 2px 0; }
         .fb-post-card {
@@ -985,15 +973,6 @@
             width: 100%; overflow: hidden; margin: 4px 0 0 0; position: relative; background: transparent;
             display: block;
         }
-        .fb-post-media .native-yt-card {
-            border-radius: 0 !important;
-            border-left: none !important;
-            border-right: none !important;
-            margin: 0 auto !important;
-            box-shadow: none !important;
-            width: 100% !important;
-            max-width: 100% !important;
-        }
         .fb-free-img {
             width: 100%;
             height: auto;
@@ -1003,7 +982,7 @@
             -webkit-user-drag: none;
         }
         
-        .timeline-text-post { background: #f8efd9; padding: 12px 14px; margin: 4px 14px 8px 14px; border-radius: 10px; font-size: 21px; font-weight: bold; line-height: 1.85; white-space: pre-wrap; text-align: right; color: #111; }
+        .timeline-text-post { background: #f8e5b8; padding: 12px 14px; margin: 4px 14px 8px 14px; border-radius: 10px; font-size: 21px; font-weight: bold; line-height: 1.85; white-space: pre-wrap; text-align: right; color: #111; }
         .fb-del-btn { background: var(--glossy-absent); color: white; border: none; padding: 4px 12px; border-radius: 6px; cursor: pointer; font-size: 15px; font-weight: bold; flex-shrink: 0; }
 
         /* ===== ہوبہو فیس بک اسٹائل لائیک اور کمنٹ سیکشن ===== */
@@ -1072,10 +1051,10 @@
             transition: background 0.15s ease, color 0.15s ease;
         }
         .fb-action-btn:hover {
-            background: #f3e8d0;
+            background: #f3e0b5;
         }
         .fb-action-btn:active {
-            background: #e9dcbe;
+            background: #e9d3a0;
         }
         .fb-action-btn.is-liked {
             color: #1877f2 !important;
@@ -1100,7 +1079,7 @@
             width: 32px;
             height: 32px;
             border-radius: 50%;
-            background: #eadec5;
+            background: #ead5a8;
             color: #1c1e21;
             font-weight: 700;
             font-size: 14px;
@@ -1116,7 +1095,7 @@
             max-width: calc(100% - 40px);
         }
         .fb-comment-bubble {
-            background: #f5ebd4;
+            background: #f5e2b5;
             border-radius: 18px;
             padding: 8px 12px;
             display: inline-block;
@@ -1170,7 +1149,7 @@
         }
         .fb-comment-name-input {
             width: 100%;
-            background: #f5ebd4;
+            background: #f5e2b5;
             border: 1px solid #d5c49c;
             border-radius: 16px;
             padding: 6px 12px;
@@ -1193,7 +1172,7 @@
             width: 32px;
             height: 32px;
             border-radius: 50%;
-            background: #eadec5;
+            background: #ead5a8;
             color: #65676b;
             display: flex;
             align-items: center;
@@ -1203,7 +1182,7 @@
         .fb-comment-pill {
             flex: 1;
             min-width: 0;
-            background: #f5ebd4;
+            background: #f5e2b5;
             border-radius: 20px;
             display: flex;
             align-items: center;
@@ -1253,8 +1232,8 @@
         }
         .teacher-only-btn { display: none; }
 
-        .management-panel { background: rgba(255, 248, 231, 0.92); border: 2px solid #b38728; padding: 15px; border-radius: 15px; margin-bottom: 15px; display: none; }
-        .mgmt-input { padding: 8px; border: 1px solid #d5c49c; border-radius: 5px; font-size: 18px; font-weight:bold; width: 60%; max-width: 250px; background: var(--cream-bg); }
+        .management-panel { background: rgba(253, 240, 206, 0.94); border: 2px solid #b38728; padding: 15px; border-radius: 15px; margin-bottom: 15px; display: none; }
+        .mgmt-input { padding: 8px; border: 1px solid #d5c49c; border-radius: 5px; font-size: 18px; font-weight:bold; width: 60%; max-width: 250px; background: #fff4d6; }
         .btn-mgmt {
             padding: 8px 15px; font-size: 18px; font-weight: bold; border: 1px solid rgba(255,255,255,0.3);
             border-radius: 8px; cursor: pointer; color: #fff8e7;
@@ -1267,16 +1246,28 @@
             padding: 5px 12px; border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: bold;
             box-shadow: 0 4px 10px rgba(120,6,10,0.35), inset 0 2px 3px rgba(255,255,255,0.35);
         }
-        .video-container { display: none; padding: 10px; background: rgba(255, 248, 231, 0.92); text-align: center; }
-        .yt-playlist-link-btn {
-            display: inline-block; background: var(--glossy-absent); color: #fff8e7 !important; text-decoration: none;
-            padding: 8px 15px; border-radius: 8px; font-size: 16px; font-weight: bold; margin-top: 10px;
-            box-shadow: 0 4px 10px rgba(120,6,10,0.35), inset 0 2px 3px rgba(255,255,255,0.35);
+        .video-container { display: none; padding: 10px; background: rgba(253, 240, 206, 0.94); text-align: center; }
+
+        .teacher-open-pl-btn {
+            display: none;
+            background: var(--glossy-present);
+            color: #fff8e7 !important;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 10px;
+            margin-right: 8px;
+            box-shadow: 0 4px 10px rgba(10,65,20,0.35), inset 0 2px 3px rgba(255,255,255,0.35);
+        }
+        .teacher-mode-active .teacher-open-pl-btn {
+            display: inline-block;
         }
 
-        .login-portal { margin-top: 40px; background: rgba(255, 248, 231, 0.94); border: 3px dashed var(--primary); padding: 15px; border-radius: 15px; text-align: center; }
+        .login-portal { margin-top: 40px; background: rgba(253, 240, 206, 0.94); border: 3px dashed var(--primary); padding: 15px; border-radius: 15px; text-align: center; }
         .login-portal h3 { margin-top: 0; color: var(--primary); font-size: 22px; font-weight:bold; }
-        .login-input { padding: 8px; margin: 5px; border: 1px solid var(--primary); border-radius: 5px; font-size: 18px; font-weight:bold; width: 80%; max-width: 200px; text-align: center; background: var(--cream-bg); }
+        .login-input { padding: 8px; margin: 5px; border: 1px solid var(--primary); border-radius: 5px; font-size: 18px; font-weight:bold; width: 80%; max-width: 200px; text-align: center; background: #fff4d6; }
         .login-submit {
             background: var(--glossy-primary); color: #fff8e7; border: 1px solid rgba(252,246,186,0.5);
             padding: 8px 20px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 18px;
@@ -1292,7 +1283,7 @@
 
         .class-time-box{ width:80%; max-width:500px; margin:12px auto; padding:12px; min-height:50px; background:var(--cream-soft); border:3px solid #b38728; border-radius:15px; text-align:center; font-size:24px; font-weight:bold; color:var(--primary); box-shadow: 0 0 10px rgba(218,165,32,0.4), inset 0 0 8px rgba(255,215,0,0.2); }
         .class-time-editor{ text-align:center; margin-bottom:12px; }
-        .class-time-editor input{ width:80%; max-width:500px; padding:8px; border:2px solid #b38728; border-radius:10px; font-size:20px; font-weight:bold; background: var(--cream-bg); }
+        .class-time-editor input{ width:80%; max-width:500px; padding:8px; border:2px solid #b38728; border-radius:10px; font-size:20px; font-weight:bold; background: #fff4d6; }
 
         /* ===== پروفیشنل سبق ہسٹری (مکمل سبق ریکارڈ) ===== */
         .history-btn{
@@ -1301,7 +1292,7 @@
             box-shadow: 0 4px 10px rgba(42,0,82,0.32), inset 0 2px 3px rgba(255,255,255,0.35);
         }
         .history-modal{ display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(15, 5, 30, 0.72); backdrop-filter:blur(5px); -webkit-backdrop-filter:blur(5px); z-index:9999; overflow:auto; padding:12px; box-sizing:border-box; }
-        .history-box{ width:96%; max-width:720px; margin:18px auto; background:linear-gradient(180deg, #fff8e7 0%, #f8eed9 100%); border-radius:20px; padding:0 0 18px 0; border:3px solid #b38728; box-shadow:0 20px 50px rgba(0,0,0,0.45), 0 0 25px rgba(218,165,32,0.35); overflow:hidden; }
+        .history-box{ width:96%; max-width:720px; margin:18px auto; background:linear-gradient(180deg, #fdf0ce 0%, #f5e2b5 100%); border-radius:20px; padding:0 0 18px 0; border:3px solid #b38728; box-shadow:0 20px 50px rgba(0,0,0,0.45), 0 0 25px rgba(212,175,55,0.35); overflow:hidden; }
         .history-header-banner {
             background: var(--glossy-primary);
             border-bottom: 3px solid #b38728;
@@ -1319,7 +1310,7 @@
             border-radius: 14px;
             padding: 14px;
             margin-bottom: 14px;
-            background: var(--cream-bg);
+            background: #fff4d6;
             box-shadow: 0 4px 14px rgba(63, 0, 113, 0.08);
             text-align: right;
         }
@@ -1335,7 +1326,7 @@
             border: 1px solid #b38728;
         }
         .history-lesson-block {
-            background: #f8f0dc;
+            background: #f8e8c0;
             border: 1px solid #e2d1ae;
             border-radius: 10px;
             padding: 8px 12px;
@@ -1345,7 +1336,7 @@
             color: #111;
         }
         .history-lesson-block.namaz-block {
-            background: #fdf4df;
+            background: #fdf0ce;
             border-color: #e8d3a5;
             margin-bottom: 0;
         }
@@ -1366,7 +1357,7 @@
 
         /* ===== پلے لسٹ آٹو میچ مینیجر ===== */
         .pl-mgr-row {
-            background: var(--cream-bg);
+            background: #fff4d6;
             border: 1px solid #d4af37;
             border-radius: 10px;
             padding: 8px 10px;
@@ -1396,7 +1387,236 @@
         .pl-badge-ok { background: #e8f5e9; color: #0f521a; border: 1px solid #1b5e20; padding: 1px 8px; border-radius: 20px; font-size: 14px; font-weight: bold; }
         .pl-badge-empty { background: #ffebee; color: #8e0000; border: 1px solid #b71c1c; padding: 1px 8px; border-radius: 20px; font-size: 14px; font-weight: bold; }
 
-        /* ===== مکمل صاف سادہ نیٹو ویڈیو پلیئر (بغیر زوم + صرف پلے بٹن کلک) ===== */
+        /* ===== بچوں کی ویڈیوز کا نیا گولڈن + جامنی فریم اور GIF لوگو ===== */
+        .student-video-frame,
+        .student-video-frame * {
+            -webkit-tap-highlight-color: transparent !important;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .student-video-frame {
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+            background: #fdf8ec;
+            border: 4px solid #d4af37;
+            border-radius: 14px;
+            box-shadow:
+                0 12px 26px rgba(0, 0, 0, 0.35),
+                0 0 16px rgba(212, 175, 55, 0.45);
+            overflow: hidden;
+            margin: 0 auto 10px auto;
+            box-sizing: border-box;
+        }
+
+        .student-video-stage {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #140826;
+            overflow: hidden;
+        }
+
+        .student-video-stage iframe,
+        .student-video-player-target {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100% !important;
+            height: 100% !important;
+            border: none;
+            pointer-events: none;
+        }
+
+        .student-video-thumb {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            object-fit: contain;
+            z-index: 2;
+            pointer-events: none;
+            background: #140826;
+            transition: opacity 0.3s ease;
+        }
+
+        .student-video-frame.is-playing .student-video-thumb,
+        .student-video-frame.has-started .student-video-thumb {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* اوپر بائیں کونے کا گولڈن + جامنی ترچھا/گول ڈیزائن */
+        .frame-corner-tl {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 118px;
+            height: 118px;
+            z-index: 4;
+            pointer-events: none;
+            background: radial-gradient(circle at 0% 0%, #3f0071 0%, #240046 58%, transparent 60%);
+        }
+        .frame-corner-tl::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-right: 5px solid #d4af37;
+            border-bottom: 5px solid #fcf6ba;
+            border-bottom-right-radius: 100%;
+            box-sizing: border-box;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.35);
+        }
+
+        /* نیچے دائیں کونے کا گولڈن + جامنی ترچھا/گول ڈیزائن */
+        .frame-corner-br {
+            position: absolute;
+            bottom: 38px;
+            right: 0;
+            width: 118px;
+            height: 118px;
+            z-index: 4;
+            pointer-events: none;
+            background: radial-gradient(circle at 100% 100%, #3f0071 0%, #240046 58%, transparent 60%);
+        }
+        .frame-corner-br::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            border-left: 5px solid #d4af37;
+            border-top: 5px solid #fcf6ba;
+            border-top-left-radius: 100%;
+            box-sizing: border-box;
+            box-shadow: -2px -2px 10px rgba(0, 0, 0, 0.35);
+        }
+
+        /* اوپر دائیں کونے میں GIF لوگو */
+        .student-video-gif-logo {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 54px;
+            height: 54px;
+            object-fit: contain;
+            z-index: 5;
+            pointer-events: none;
+            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55));
+        }
+
+        .student-video-click-layer {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            pointer-events: none;
+        }
+
+        .student-video-frame.is-playing .student-video-click-layer {
+            pointer-events: auto;
+        }
+
+        .student-video-center-btn {
+            pointer-events: auto;
+            cursor: pointer;
+            width: 62px; height: 62px;
+            border-radius: 50%;
+            background: rgba(63, 0, 113, 0.88);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            color: #fcf6ba;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #fcf6ba;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.45), 0 0 12px rgba(252, 246, 186, 0.35);
+            transition: transform 0.2s, opacity 0.25s;
+            font-family: Arial, sans-serif !important;
+            padding-left: 4px;
+            outline: none;
+        }
+
+        .student-video-center-btn:active {
+            transform: scale(0.92);
+        }
+
+        .student-video-frame.is-playing .student-video-center-btn {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .student-video-frame.is-playing.is-paused .student-video-center-btn {
+            opacity: 0.95;
+            pointer-events: auto;
+            width: 56px;
+            height: 56px;
+            font-size: 21px;
+            padding-left: 3px;
+        }
+
+        /* نیچے ٹائم پٹی (صرف ٹائم والی، جامنی رنگ میں، بغیر والیم بٹن) */
+        .student-video-bottom-bar {
+            width: 100%;
+            height: 38px;
+            box-sizing: border-box;
+            background: #fdf8ec;
+            border-top: 2px solid #d4af37;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 14px;
+            direction: ltr;
+        }
+
+        .student-video-progress {
+            flex: 1;
+            height: 8px;
+            background: #e2d8f0;
+            border-radius: 10px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .student-video-progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #3f0071, #6a1b9a);
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .student-video-progress-fill::after {
+            content: '';
+            position: absolute;
+            right: -6px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #3f0071;
+            border: 2px solid #ffffff;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+        }
+
+        .student-video-time {
+            color: #111111;
+            font-size: 14px;
+            font-weight: 800;
+            font-family: Arial, sans-serif !important;
+            white-space: nowrap;
+        }
+
+        /* ===== متفرق ٹائم لائن کے لیے پرانا صاف نیٹو ویڈیو پلیئر ===== */
         .native-yt-card,
         .native-yt-card * {
             -webkit-tap-highlight-color: transparent !important;
@@ -1595,7 +1815,7 @@
         }
 
         @media print {
-            .tabs, .footer-tools, .date-picker-container, .login-portal, .teacher-badge, .management-panel, .fb-uploader-card, .fb-del-btn, .parent-notice-bar, .three-dots-btn, .voice-mic-btn, .font-toggle-group, .teacher-font-control, .fb-actions-bar, .fb-comment-form, .fb-comment-del, .holiday-editor-box { display: none !important; }
+            .tabs, .footer-tools, .date-picker-container, .login-portal, .teacher-badge, .management-panel, .fb-uploader-card, .fb-del-btn, .parent-notice-bar, .three-dots-btn, .voice-mic-btn, .font-toggle-group, .teacher-font-control, .fb-actions-bar, .fb-comment-form, .fb-comment-del, .holiday-editor-box, .teacher-open-pl-btn { display: none !important; }
             * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
 
             html, body.printing-monthly-register {
@@ -1805,7 +2025,7 @@
     </div>
 
     <div id="dailyLesson" class="tab-content">
-        <div style="position:sticky;top:0;z-index:20; background:rgba(255,248,231,.94); padding:10px; backdrop-filter:blur(8px); border-radius:12px; margin-bottom:10px; box-sizing:border-box; overflow:hidden;">
+        <div style="position:sticky;top:0;z-index:20; background:rgba(253, 240, 206, .95); padding:10px; backdrop-filter:blur(8px); border-radius:12px; margin-bottom:10px; box-sizing:border-box; overflow:hidden;">
             <div class="input-with-mic">
                 <input id="lessonSearch" type="text" placeholder="طالب علم کا نام یا نمبر لکھیں..." onkeyup="searchLessonStudent(event)" style="font-size:20px; border:2px solid var(--primary); border-radius:12px; font-weight:bold;">
                 <button type="button" class="voice-mic-btn" id="searchVoiceBtn" title="آواز سے طالب علم تلاش کریں" onclick="startSearchVoice(this)">
@@ -1844,7 +2064,7 @@
     <div id="attReport" class="tab-content">
         <div style="text-align:center; padding:10px; font-weight:bold; font-size:26px; color:var(--primary);" class="monthTitle"></div>
         <table>
-            <thead><tr><th>نام</th><th class="th-present">حاضر</th><th class="th-absent">غیر حاضر</th><th class="th-leave">رخصت</th></tr></thead>
+            <thead><tr><th style="width:12%;">نمبر</th><th>نام</th><th class="th-present">حاضر</th><th class="th-absent">غیر حاضر</th><th class="th-leave">رخصت</th></tr></thead>
             <tbody id="attReportBody"></tbody>
         </table>
     </div>
@@ -1946,7 +2166,7 @@
 </div>
 
 <div id="studentMenuModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,.45); z-index:2000;">
-    <div style="background:#fff8e7; width:90%; max-width:320px; margin:110px auto; padding:15px; border-radius:15px; text-align:center; border:2px solid #b38728;">
+    <div style="background:#fdf0ce; width:90%; max-width:320px; margin:110px auto; padding:15px; border-radius:15px; text-align:center; border:2px solid #b38728;">
         <input type="hidden" id="menuStudentIndex">
         <button class="btn-mgmt" style="background:var(--glossy-present); width:100%; margin-bottom:10px;" onclick="menuMoveStudentUp()">⬆️ اوپر لے جائیں</button>
         <button class="btn-mgmt" style="background:var(--glossy-present); width:100%; margin-bottom:10px;" onclick="menuMoveStudentDown()">⬇️ نیچے لے جائیں</button>
@@ -1959,10 +2179,10 @@
 <div id="playlistManagerModal" class="history-modal" style="z-index:10000;">
     <div class="history-box" style="max-width:750px; padding:18px;">
         <div class="history-title" style="color:var(--primary); margin-bottom:10px;">🎬 پلے لسٹس آٹو میچ / مینیجر</div>
-        <div style="background:#fff3da; border:2px dashed #c75f00; border-radius:10px; padding:10px; font-size:17px; font-weight:bold; color:#a33200; margin-bottom:12px;">
+        <div style="background:#fce7ba; border:2px dashed #c75f00; border-radius:10px; padding:10px; font-size:17px; font-weight:bold; color:#a33200; margin-bottom:12px;">
             یوٹیوب سے کاپی کی گئی پلے لسٹس کی فہرست نیچے خانے میں پیسٹ کر کے <b>"⚡ خودکار میچ کریں"</b> دبائیں:
         </div>
-        <textarea id="bulkPlaylistPasteInput" rows="5" placeholder="کاپی کی گئی پلے لسٹس یہاں پیسٹ کریں..." style="width:100%; padding:10px; border:2px solid var(--primary); border-radius:10px; font-size:14px; direction:ltr; box-sizing:border-box; font-family:Arial, sans-serif !important; background:#fff8e7;"></textarea>
+        <textarea id="bulkPlaylistPasteInput" rows="5" placeholder="کاپی کی گئی پلے لسٹس یہاں پیسٹ کریں..." style="width:100%; padding:10px; border:2px solid var(--primary); border-radius:10px; font-size:14px; direction:ltr; box-sizing:border-box; font-family:Arial, sans-serif !important; background:#fff4d6;"></textarea>
         <div style="display:flex; gap:8px; margin:10px 0 15px 0; flex-wrap:wrap;">
             <button type="button" class="btn-mgmt" style="background:var(--glossy-leave); flex:1;" onclick="runAutoMatchPlaylists()">⚡ خودکار میچ کریں (Auto-Match)</button>
             <button type="button" class="btn-mgmt" style="background:var(--glossy-present); flex:1;" id="btnSaveAllPlaylists" onclick="saveAllManagedPlaylists()">💾 تمام پلے لسٹس محفوظ کریں</button>
@@ -1975,6 +2195,7 @@
 
 <script>
     const GOOGLE_MIC_SVG = `<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" style="display:block;"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z"/></svg>`;
+    const STUDENT_GIF_LOGO_SRC = "logo.gif";
 
     // ===== وائبریشن اور ہلکی ٹِک کی آواز (ہر موبائل میں ناظر اور استاد دونوں کے لیے) =====
     let sharedAudioCtx = null;
@@ -2159,7 +2380,7 @@
         }
     }
 
-    // ===== وائس ٹائپنگ (Speech-to-Text - کروم، موبائل اور HTML-to-APK ایپ مکمل سپورٹ) =====
+    // ===== وائس ٹائپنگ (Speech-to-Text - کروم، موبائل اور HTML-to-App مکمل سپورٹ) =====
     let activeSpeechRecognition = null;
     let activeMicButton = null;
     let activeVoiceCallback = null;
@@ -2218,9 +2439,9 @@
         if (!SpeechRecognition) {
             if (activeVoiceInputEl) {
                 activeVoiceInputEl.focus();
-                alert("اس ایپ ویو میں براہِ راست مائیک API دستیاب نہیں، اس لیے خانہ کھول دیا گیا ہے؛ اب کی بورڈ کے مائیک (🎤) سے بول کر لکھیں۔");
+                alert("خانہ کھول دیا گیا ہے؛ اب کی بورڈ کے مائیک (🎤) سے بول کر لکھیں۔");
             } else {
-                alert("آپ کے براؤزر یا ایپ میں آواز سے لکھنے (Voice Typing) کی سہولت فعال نہیں ہے۔ براہ کرم Google Chrome یا کی بورڈ مائیک استعمال کریں۔");
+                alert("وائس ٹائپنگ کے لیے کی بورڈ کا مائیک (🎤) استعمال کریں۔");
             }
             return;
         }
@@ -2232,14 +2453,13 @@
             const recognition = new SpeechRecognition();
             recognition.lang = useLang;
             recognition.continuous = false;
-            recognition.interimResults = true;
+            recognition.interimResults = false;
             recognition.maxAlternatives = 1;
 
             activeSpeechRecognition = recognition;
             activeMicButton = btnEl;
             if (btnEl) btnEl.classList.add('listening');
 
-            let latestTranscript = '';
             let resultApplied = false;
 
             const applyTranscript = (textToApply) => {
@@ -2251,19 +2471,14 @@
             };
 
             recognition.onresult = function(event) {
-                let finalPart = '';
-                let interimPart = '';
+                let transcript = '';
                 for (let i = event.resultIndex; i < event.results.length; i++) {
-                    const t = event.results[i][0] ? event.results[i][0].transcript : '';
-                    if (event.results[i].isFinal) {
-                        finalPart += t;
-                    } else {
-                        interimPart += t;
+                    if (event.results[i][0] && event.results[i][0].transcript) {
+                        transcript += event.results[i][0].transcript + ' ';
                     }
                 }
-                latestTranscript = (finalPart || interimPart).trim();
-                if (finalPart.trim()) {
-                    applyTranscript(finalPart);
+                if (transcript.trim()) {
+                    applyTranscript(transcript);
                 }
             };
 
@@ -2276,7 +2491,7 @@
                 }
                 if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
                     if (activeVoiceInputEl) activeVoiceInputEl.focus();
-                    alert("مائیکروفون کی اجازت نہیں ملی یا Google Voice Typing بند ہے۔ ایپ/Chrome سیٹنگز میں مائیکروفون آن کریں یا کی بورڈ کا مائیک استعمال کریں!");
+                    alert("ایپ سیٹنگز میں مائیکروفون (Microphone) کی اجازت آن کریں، یا کی بورڈ کا مائیک استعمال کریں!");
                 } else if (event.error === 'network') {
                     alert("وائس ٹائپنگ کے لیے انٹرنیٹ کنکشن ضروری ہے۔");
                 }
@@ -2284,9 +2499,6 @@
             };
 
             recognition.onend = function() {
-                if (latestTranscript && !resultApplied) {
-                    applyTranscript(latestTranscript);
-                }
                 if (activeMicButton === btnEl) {
                     btnEl.classList.remove('listening');
                     activeMicButton = null;
@@ -2298,6 +2510,7 @@
                 recognition.start();
             } catch (e) {
                 console.error("Speech start error:", e);
+                if (activeVoiceInputEl) activeVoiceInputEl.focus();
                 stopActiveSpeech();
             }
         };
@@ -2929,6 +3142,41 @@
         return `${m}:${s}`;
     }
 
+    function getPlaylistOpenHref(listId) {
+        const cleanId = (listId || '').trim();
+        if (!cleanId) return 'https://studio.youtube.com/';
+        const isAndroid = /Android/i.test(navigator.userAgent || '');
+        if (isAndroid) {
+            return `intent://www.youtube.com/playlist?list=${cleanId}#Intent;package=com.google.android.youtube;scheme=https;end`;
+        }
+        return `https://www.youtube.com/playlist?list=${cleanId}`;
+    }
+
+    // بچوں (موجودہ اور سابقہ) کے لیے نیا گولڈن + جامنی فریم اور GIF لوگو
+    function buildStudentVideoBox({ boxId, listId }) {
+        const thumbSrc = `data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7`;
+        return `
+        <div class="student-video-frame" id="${boxId}" data-listid="${listId}">
+            <div class="student-video-stage">
+                <div class="student-video-player-target" id="target_${boxId}"></div>
+                <img class="student-video-thumb" src="${thumbSrc}" alt="Video">
+                <div class="frame-corner-tl"></div>
+                <img class="student-video-gif-logo" src="${STUDENT_GIF_LOGO_SRC}" alt="Logo" onerror="this.style.display='none'">
+                <div class="frame-corner-br"></div>
+                <div class="student-video-click-layer" onclick="toggleCustomYT('${boxId}')">
+                    <div class="student-video-center-btn" onclick="event.stopPropagation(); toggleCustomYT('${boxId}')"><svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><polygon points="6,4 20,12 6,20"></polygon></svg></div>
+                </div>
+            </div>
+            <div class="student-video-bottom-bar" dir="ltr" onclick="event.stopPropagation()">
+                <div class="student-video-progress" onclick="seekCustomYT(event, '${boxId}')">
+                    <div class="student-video-progress-fill"></div>
+                </div>
+                <span class="student-video-time">00:00</span>
+            </div>
+        </div>`;
+    }
+
+    // متفرق ٹائم لائن کے لیے پرانا نیٹو ویڈیو پلیئر
     function buildCustomYTBox({ boxId, videoId = '', listId = '', isShort = false }) {
         const cardStyle = "max-width: 100%; width: 100%;";
         const stageStyle = isShort ? "aspect-ratio: 9/16;" : "aspect-ratio: 16/9;";
@@ -3222,6 +3470,20 @@
         if (document.hidden) pauseAllCustomYT();
     });
 
+    function applyRatioToBox(box, width, height, thumbnailUrl = '') {
+        if (!box) return;
+        if (thumbnailUrl) {
+            const thumbEl = box.querySelector('.native-yt-thumb, .student-video-thumb');
+            if (thumbEl) thumbEl.src = thumbnailUrl;
+        }
+        const stageEl = box.querySelector('.native-yt-stage, .student-video-stage');
+        if (width && height && stageEl) {
+            stageEl.style.aspectRatio = `${width} / ${height}`;
+            box.style.maxWidth = '100%';
+            box.style.width = '100%';
+        }
+    }
+
     function applyOriginalRatioBeforePlay(box, oembedTargetUrl) {
         if (!box || box.dataset.ratioApplied === '1') return;
         fetch(`https://www.youtube.com/oembed?url=${encodeURIComponent(oembedTargetUrl)}&format=json`)
@@ -3229,21 +3491,12 @@
             .then(data => {
                 if (!data) return;
                 box.dataset.ratioApplied = '1';
-                if (data.thumbnail_url) {
-                    const thumbEl = box.querySelector('.native-yt-thumb');
-                    if (thumbEl) thumbEl.src = data.thumbnail_url;
-                }
-                const stageEl = box.querySelector('.native-yt-stage');
-                if (data.width && data.height && stageEl) {
-                    stageEl.style.aspectRatio = `${data.width} / ${data.height}`;
-                    box.style.maxWidth = '100%';
-                    box.style.width = '100%';
-                }
+                applyRatioToBox(box, data.width, data.height, data.thumbnail_url || '');
             }).catch(() => {});
     }
 
     function setupNativeYouTubeCards(rootEl = document) {
-        rootEl.querySelectorAll('.native-yt-card').forEach(box => {
+        rootEl.querySelectorAll('.native-yt-card, .student-video-frame').forEach(box => {
             if (box.dataset.observed === '1') return;
             box.dataset.observed = '1';
             ytScrollObserver.observe(box);
@@ -3279,6 +3532,7 @@
 
         const videoId = box.dataset.videoid;
         const listId = box.dataset.listid;
+        const isStudentBox = box.classList.contains('student-video-frame');
 
         const playerVars = {
             autoplay: autoPlayNow ? 1 : 0,
@@ -3331,6 +3585,12 @@
                             }
                         } catch (err) {}
                     } else if (e.data === YT.PlayerState.PLAYING) {
+                        if (box.dataset.endedLock === '1') {
+                            try { e.target.pauseVideo(); e.target.stopVideo(); } catch (err) {}
+                            pauseCustomYT(boxId);
+                            return;
+                        }
+
                         let currentVid = '';
                         try {
                             const vData = e.target.getVideoData ? e.target.getVideoData() : null;
@@ -3342,7 +3602,8 @@
                                 box.dataset.lockedVid = currentVid;
                                 applyOriginalRatioBeforePlay(box, `https://www.youtube.com/watch?v=${currentVid}`);
                             } else if (box.dataset.lockedVid !== currentVid) {
-                                try { e.target.pauseVideo(); } catch (err) {}
+                                try { e.target.pauseVideo(); e.target.stopVideo(); } catch (err) {}
+                                box.dataset.endedLock = '1';
                                 box.dataset.lockedVid = '';
                                 pauseCustomYT(boxId);
                                 return;
@@ -3352,7 +3613,7 @@
                         pauseAllCustomYT(boxId);
                         activeYtBoxId = boxId;
 
-                        const centerBtn = box.querySelector('.native-yt-center-btn');
+                        const centerBtn = box.querySelector('.native-yt-center-btn, .student-video-center-btn');
                         if (centerBtn) centerBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>';
                         box.classList.add('has-started');
                         box.classList.remove('is-paused');
@@ -3360,23 +3621,24 @@
                         setTimeout(() => {
                             if (activeYtBoxId === boxId) box.classList.add('is-playing');
                         }, 220);
-                        startYtProgressTimer(boxId);
+                        startYtProgressTimer(boxId, isStudentBox);
                     } else if (e.data === YT.PlayerState.ENDED) {
+                        box.dataset.endedLock = '1';
                         box.dataset.lockedVid = '';
                         box.classList.remove('has-started');
                         box.classList.remove('is-paused');
                         try {
-                            e.target.seekTo(0, true);
                             e.target.pauseVideo();
+                            e.target.stopVideo();
                         } catch (err) {}
-                        const fillEl = box.querySelector('.native-yt-progress-fill');
+                        const fillEl = box.querySelector('.native-yt-progress-fill, .student-video-progress-fill');
                         if (fillEl) fillEl.style.width = '0%';
                         pauseCustomYT(boxId);
                     } else if (e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState.BUFFERING) {
                         if (e.data === YT.PlayerState.PAUSED) {
                             box.classList.add('has-started');
                             box.classList.add('is-paused');
-                            const centerBtn = box.querySelector('.native-yt-center-btn');
+                            const centerBtn = box.querySelector('.native-yt-center-btn, .student-video-center-btn');
                             if (centerBtn) centerBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><polygon points="6,4 20,12 6,20"></polygon></svg>';
                             if (activeYtBoxId === boxId) activeYtBoxId = null;
                             clearInterval(ytTimers[boxId]);
@@ -3399,13 +3661,15 @@
         const box = document.getElementById(boxId);
         if (!box) return;
 
+        box.dataset.endedLock = '0';
+
         if (ytPlayers[boxId] && typeof ytPlayers[boxId].getPlayerState === 'function') {
             const state = ytPlayers[boxId].getPlayerState();
             if (state === YT.PlayerState.PLAYING) {
                 try { ytPlayers[boxId].pauseVideo(); } catch (e) {}
                 return;
             }
-            if (state === YT.PlayerState.PAUSED) {
+            if (state === YT.PlayerState.PAUSED || state === YT.PlayerState.ENDED || state === YT.PlayerState.CUED) {
                 pauseAllCustomYT(boxId);
                 activeYtBoxId = boxId;
                 box.classList.remove('is-paused');
@@ -3439,7 +3703,7 @@
             box.classList.remove('is-playing');
             box.classList.remove('is-paused');
             box.classList.remove('has-started');
-            const centerBtn = box.querySelector('.native-yt-center-btn');
+            const centerBtn = box.querySelector('.native-yt-center-btn, .student-video-center-btn');
             if (centerBtn) centerBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><polygon points="6,4 20,12 6,20"></polygon></svg>';
         }
         if (ytPlayers[boxId] && typeof ytPlayers[boxId].pauseVideo === 'function') {
@@ -3489,7 +3753,7 @@
         if (dur > 0) player.seekTo(dur * ratio, true);
     }
 
-    function startYtProgressTimer(boxId) {
+    function startYtProgressTimer(boxId, isStudentBox = false) {
         clearInterval(ytTimers[boxId]);
         ytTimers[boxId] = setInterval(() => {
             const player = ytPlayers[boxId];
@@ -3497,9 +3761,11 @@
             if (!player || !box || typeof player.getCurrentTime !== 'function') return;
             const cur = player.getCurrentTime() || 0;
             const dur = player.getDuration() || 0;
-            const timeEl = box.querySelector('.native-yt-time');
-            const fillEl = box.querySelector('.native-yt-progress-fill');
-            if (timeEl) timeEl.innerText = `${formatTimeSec(cur)} / ${formatTimeSec(dur)}`;
+            const timeEl = box.querySelector('.native-yt-time, .student-video-time');
+            const fillEl = box.querySelector('.native-yt-progress-fill, .student-video-progress-fill');
+            if (timeEl) {
+                timeEl.innerText = isStudentBox ? formatTimeSec(cur) : `${formatTimeSec(cur)} / ${formatTimeSec(dur)}`;
+            }
             if (fillEl && dur > 0) fillEl.style.width = `${(cur / dur) * 100}%`;
         }, 500);
     }
@@ -3668,7 +3934,7 @@
         <button class="history-btn" onclick="showLessonHistory('${safeN}')">📖 مکمل سبق ریکارڈ</button>
     </div>
 </div>`;
-            b4.innerHTML += `<tr><td>${i+1}</td><td class="student-name">${n}</td><td><button class="video-btn" onclick="toggleVideo(${i})">ویڈیوز</button></td></tr><tr id="videoRow-${i}" class="video-container"><td colspan="3"><div id="videoArea-${i}"></div></td></tr>`;
+            b4.innerHTML += `<tr><td>${i+1}</td><td class="student-name">${n}</td><td><button class="video-btn" onclick="toggleVideo(${i})">ویڈیوز دیکھیں</button></td></tr><tr id="videoRow-${i}" class="video-container"><td colspan="3"><div id="videoArea-${i}"></div></td></tr>`;
         });
         updateHolidayDisplayUI(); updateDailyAttSummary(); renderTimeline(); renderFormerStudents(); loadReports(); renderMonthlyRegister();
     }
@@ -3695,12 +3961,15 @@
 
             row.style.display = "table-row";
             if (!listID) {
-                area.innerHTML = `<div style="padding:15px; color:#8e0000; font-weight:bold; font-size:20px;">⚠️ ابھی اس طالب علم کی کوئی پلے لسٹ شامل نہیں کی گئی۔</div>`;
+                area.innerHTML = `
+                    <div style="padding:15px; color:#8e0000; font-weight:bold; font-size:20px;">⚠️ ابھی اس طالب علم کی کوئی پلے لسٹ شامل نہیں کی گئی۔</div>
+                    <a href="${getPlaylistOpenHref('')}" target="_blank" class="teacher-open-pl-btn">📤 اس کی پلے لسٹ کھولیں</a>`;
                 return;
             }
             area.innerHTML = `
-                ${buildCustomYTBox({ boxId, listId: listID })}
-                <a href="https://www.youtube.com/playlist?list=${listID}" target="_blank" class="yt-playlist-link-btn">📺 ساری ویڈیوز یوٹیوب پر دیکھیں</a>`;
+                ${buildStudentVideoBox({ boxId, listId: listID })}
+                <a href="https://www.youtube.com/playlist?list=${listID}" target="_blank" class="yt-playlist-link-btn">📺 ساری ویڈیوز یوٹیوب پر دیکھیں</a>
+                <a href="${getPlaylistOpenHref(listID)}" target="_blank" class="teacher-open-pl-btn">📤 اس کی پلے لسٹ کھولیں</a>`;
             setupNativeYouTubeCards(area);
         }
     }
@@ -3848,7 +4117,6 @@
         const oneCountEl = document.getElementById('oneAbsenceCount');
         if (!daysEl || !zeroBody || !oneBody) return;
 
-        // اس مہینے میں جتنے دن حاضری لگی (یعنی کلاس ہوئی) ان تاریخوں کا شمار
         const classDays = [];
         for (let d in globalData) {
             if (d.startsWith(monthKey) && globalData[d]) {
@@ -3938,7 +4206,7 @@
                     if (r.lS === "سنایا") sn++; else if (r.lS === "یاد نہیں") yn++; else if (r.lS === "نہیں سنایا") ns++;
                 }
             }
-            bA.innerHTML += `<tr><td class="student-name">${n}</td><td class="report-count" style="color:var(--present-clr)">${p}</td><td class="report-count" style="color:var(--absent-clr)">${ab}</td><td class="report-count" style="color:var(--leave-clr)">${lv}</td></tr>`;
+            bA.innerHTML += `<tr><td>${idx + 1}</td><td class="student-name">${n}</td><td class="report-count" style="color:var(--present-clr)">${p}</td><td class="report-count" style="color:var(--absent-clr)">${ab}</td><td class="report-count" style="color:var(--leave-clr)">${lv}</td></tr>`;
             bL.innerHTML += `<tr><td>${idx + 1}</td><td class="student-name">${n}</td><td class="report-count" style="color:var(--present-clr)">${sn}</td><td class="report-count" style="color:var(--absent-clr)">${yn}</td><td class="report-count" style="color:var(--leave-clr)">${ns}</td></tr>`;
         });
 
@@ -3974,7 +4242,7 @@
                 </div>`;
             }
         });
-        if(html===""){ html=`<div style="text-align:center; font-size:21px; font-weight:bold; color:#555; padding:26px 12px; background:#fff8e7; border-radius:12px; border:1px dashed #b38728;">ابھی تک اس طالب علم کا کوئی سبق محفوظ نہیں ہے۔</div>`; }
+        if(html===""){ html=`<div style="text-align:center; font-size:21px; font-weight:bold; color:#555; padding:26px 12px; background:#fff4d6; border-radius:12px; border:1px dashed #b38728;">ابھی تک اس طالب علم کا کوئی سبق محفوظ نہیں ہے۔</div>`; }
         document.getElementById("lessonHistoryBody").innerHTML=html; document.getElementById("lessonHistoryModal").style.display="block";
     }
 
@@ -4015,12 +4283,15 @@
         pauseAllCustomYT();
         const playlist = (student.playlist || '').trim();
         if (!playlist) {
-            container.innerHTML = `<div style="padding:12px; color:#8e0000; font-weight:bold; font-size:19px;">⚠️ اس سابقہ طالب علم کی کوئی پلے لسٹ موجود نہیں ہے۔</div>`;
+            container.innerHTML = `
+                <div style="padding:12px; color:#8e0000; font-weight:bold; font-size:19px;">⚠️ اس سابقہ طالب علم کی کوئی پلے لسٹ موجود نہیں ہے۔</div>
+                <a href="${getPlaylistOpenHref('')}" target="_blank" class="teacher-open-pl-btn">📤 اس کی پلے لسٹ کھولیں</a>`;
             return;
         }
         container.innerHTML = `
-            ${buildCustomYTBox({ boxId, listId: playlist })}
-            <a href="intent://www.youtube.com/playlist?list=${playlist}#Intent;package=com.google.android.youtube;scheme=https;end" class="yt-playlist-link-btn">مکمل Playlist یوٹیوب پر دیکھیں</a>`;
+            ${buildStudentVideoBox({ boxId, listId: playlist })}
+            <a href="https://www.youtube.com/playlist?list=${playlist}" target="_blank" class="yt-playlist-link-btn">مکمل Playlist یوٹیوب پر دیکھیں</a>
+            <a href="${getPlaylistOpenHref(playlist)}" target="_blank" class="teacher-open-pl-btn">📤 اس کی پلے لسٹ کھولیں</a>`;
         setupNativeYouTubeCards(container);
     }
 
