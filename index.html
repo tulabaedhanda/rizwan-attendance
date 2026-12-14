@@ -40,7 +40,7 @@
             position: fixed;
             inset: 0;
             z-index: 999999;
-            background: rgba(253, 240, 206, 0.35);
+            background: rgba(255, 249, 224, 0.25);
             backdrop-filter: blur(3px);
             -webkit-backdrop-filter: blur(3px);
             display: flex;
@@ -99,8 +99,8 @@
             --present-clr: #0f521a;
             --absent-clr: #8e0000;
             --leave-clr: #b55400;
-            --cream-bg: #fdf0ce;
-            --cream-soft: rgba(253, 240, 206, 0.94);
+            --cream-bg: #fff9e0;
+            --cream-soft: rgba(255, 249, 224, 0.86);
             --glossy-primary: linear-gradient(145deg, rgba(94, 18, 158, 0.97) 0%, rgba(56, 0, 102, 0.98) 55%, rgba(28, 0, 58, 1) 100%);
             --glossy-present: linear-gradient(145deg, rgba(24, 122, 46, 0.96) 0%, rgba(12, 78, 26, 0.98) 55%, rgba(5, 48, 14, 1) 100%);
             --glossy-absent: linear-gradient(145deg, rgba(190, 18, 22, 0.96) 0%, rgba(135, 8, 12, 0.98) 55%, rgba(86, 2, 6, 1) 100%);
@@ -120,7 +120,7 @@
 
         .container { 
             max-width: 100%; margin: auto; 
-            background: rgba(253, 240, 206, 0.88); 
+            background: rgba(255, 249, 224, 0.80); 
             backdrop-filter: blur(12px) saturate(180%);
             -webkit-backdrop-filter: blur(12px) saturate(180%);
             padding: 15px; border-radius: 20px; 
@@ -133,7 +133,7 @@
         .banner-img { width: 100%; border-radius: 15px 15px 0 0; border-bottom: 4px solid #b38728; display: block; height: auto; }
         
         .urdu-date { 
-            background: var(--glossy-primary); color: #fff8e7; padding: 5px 22px; 
+            background: var(--glossy-primary); color: #fff9e0; padding: 5px 22px; 
             border-radius: 50px; display: inline-block; margin-top: -20px;
             position: relative; border: 2px solid #fcf6ba; font-size: 19px; font-weight: bold; z-index: 10;
             box-shadow: 0 6px 16px rgba(42, 0, 82, 0.45), 0 0 10px rgba(255,215,0,0.5), inset 0 2px 3px rgba(255,255,255,0.38);
@@ -148,12 +148,12 @@
         }
 
         .parent-notice-bar {
-            background-color: rgba(253, 234, 194, 0.94); color: #a33200; border: 2px dashed #c75f00;
+            background-color: rgba(255, 245, 214, 0.86); color: #a33200; border: 2px dashed #c75f00;
             padding: 8px; border-radius: 10px; text-align: center; font-weight: bold;
             font-size: 18px; margin-bottom: 12px;
         }
 
-        /* ===== چھٹی کی وجہ (صرف ناموں کے اوپر اسکرین جتنا بڑا گلاسی سرخ باکس + چمکدار بارڈر) ===== */
+        /* ===== چھٹی کی وجہ ===== */
         .att-table-wrapper {
             position: relative;
             border-radius: 10px;
@@ -198,12 +198,12 @@
             font-weight: bold;
             color: #6a0000;
             line-height: 1.65 !important;
-            text-shadow: 0 1px 0 rgba(253, 240, 206, 0.9), 0 0 14px rgba(253, 240, 206, 0.95);
+            text-shadow: 0 1px 0 rgba(255, 249, 224, 0.9), 0 0 14px rgba(255, 249, 224, 0.95);
             word-break: break-word;
         }
         .holiday-editor-box {
             display: none;
-            background: rgba(253, 240, 206, 0.92);
+            background: rgba(255, 249, 224, 0.86);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
             border: 2px solid rgba(142, 0, 0, 0.45);
@@ -249,7 +249,7 @@
         .tab-btn:hover { background: rgba(63, 0, 113, 0.18); color: #240046; }
         .tab-btn.active {
             background: var(--glossy-primary) !important;
-            color: #fff8e7 !important;
+            color: #fff9e0 !important;
             border-color: rgba(252, 246, 186, 0.65);
             box-shadow: 0 6px 14px rgba(42, 0, 82, 0.45), inset 0 2px 3px rgba(255, 255, 255, 0.38), inset 0 -3px 6px rgba(0, 0, 0, 0.28);
             text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
@@ -262,7 +262,7 @@
         th, td { padding: 10px 5px; border: 1px solid #e5d8b8; text-align: center; vertical-align: middle; font-size: 23px; font-weight: bold; }
         th {
             background: var(--glossy-primary);
-            color: #fff8e7;
+            color: #fff9e0;
             box-shadow: inset 0 2px 3px rgba(255,255,255,0.32), inset 0 -3px 6px rgba(0,0,0,0.28);
             text-shadow: 0 2px 4px rgba(0,0,0,0.5);
             -webkit-print-color-adjust: exact; print-color-adjust: exact;
@@ -272,6 +272,34 @@
         .th-leave { background: var(--glossy-leave) !important; }
         
         .student-name { text-align: right !important; padding-right: 10px; font-weight: bold; font-size: 27px; width: 42%; }
+
+        .drag-handle-btn {
+            display: none;
+            cursor: grab;
+            touch-action: none;
+            color: var(--primary);
+            background: rgba(212, 175, 55, 0.22);
+            border: 1px solid #b38728;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            padding: 1px 7px;
+            margin-left: 6px;
+            user-select: none;
+            line-height: 1.35 !important;
+        }
+        .drag-handle-btn:active {
+            cursor: grabbing;
+            background: #3f0071;
+            color: #fff9e0;
+        }
+        tr.dragging-row {
+            opacity: 0.55;
+            background: #fce7b2 !important;
+        }
+        tr.drag-over-row td {
+            border-top: 3px solid #3f0071 !important;
+        }
         
         .three-dots-btn {
             display: none; cursor: pointer; color: #b38728; font-weight: bold; font-size: 20px; padding: 0 8px; user-select: none; transition: color 0.2s;
@@ -350,7 +378,7 @@
             position: relative;
             overflow: hidden;
             background: var(--glossy-primary);
-            color: #fff8e7;
+            color: #fff9e0;
             border: 3px solid #d4af37;
             border-radius: 16px;
             padding: 14px 15px;
@@ -572,7 +600,7 @@
             z-index: 1;
             font-size: 21px;
             font-weight: bold;
-            color: #fff8e7;
+            color: #fff9e0;
             text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
             line-height: 1.5 !important;
             margin-top: 2px;
@@ -716,7 +744,7 @@
         }
         .monthly-reg-table th {
             background: var(--glossy-primary) !important;
-            color: #fff8e7 !important;
+            color: #fff9e0 !important;
         }
         .reg-sticky-no {
             position: sticky;
@@ -728,7 +756,7 @@
         }
         .monthly-reg-table thead .reg-sticky-no {
             background: var(--glossy-primary) !important;
-            color: #fff8e7 !important;
+            color: #fff9e0 !important;
             z-index: 5;
         }
         .reg-sticky-name {
@@ -746,12 +774,12 @@
         }
         .monthly-reg-table thead .reg-sticky-name {
             background: var(--glossy-primary) !important;
-            color: #fff8e7 !important;
+            color: #fff9e0 !important;
             z-index: 5;
         }
         .reg-day-num-cell {
             background: var(--glossy-primary) !important;
-            color: #fff8e7 !important;
+            color: #fff9e0 !important;
             font-family: Arial, sans-serif !important;
             font-size: 15px !important;
             font-weight: 900 !important;
@@ -760,7 +788,7 @@
         }
         .reg-day-name-cell {
             background: var(--glossy-primary) !important;
-            color: #fff8e7 !important;
+            color: #fff9e0 !important;
             font-size: 15px !important;
             font-weight: bold !important;
             padding: 9px 2px !important;
@@ -822,12 +850,12 @@
         }
 
         .former-student-card{
-            background:rgba(253, 240, 206, 0.84); border:2px solid transparent; border-image:var(--gold-gradient) 1; border-radius:15px; padding:15px; margin-bottom:15px; box-shadow:var(--gold-glow); backdrop-filter:blur(8px); text-align: right;
+            background:rgba(255,249,224,0.72); border:2px solid transparent; border-image:var(--gold-gradient) 1; border-radius:15px; padding:15px; margin-bottom:15px; box-shadow:var(--gold-glow); backdrop-filter:blur(8px); text-align: right;
         }
         .former-student-name{ color:var(--primary); font-size:26px; font-weight:bold; margin-bottom:10px; }
         .former-student-line{ font-size:20px; font-weight:bold; margin-bottom:6px; color:#111; }
         .restore-btn{
-            background: var(--glossy-present); color: #fff8e7; border: 1px solid rgba(150,230,168,0.6);
+            background: var(--glossy-present); color: #fff9e0; border: 1px solid rgba(150,230,168,0.6);
             border-radius:10px; padding:8px 18px; font-size:18px; font-weight:bold; cursor:pointer; margin-top:10px;
             box-shadow: 0 4px 10px rgba(10,65,20,0.35), inset 0 2px 3px rgba(255,255,255,0.38);
         }
@@ -1226,17 +1254,17 @@
         .footer-tools { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; }
         .btn-tool {
             padding: 12px; font-size: 19px; cursor: pointer; border: 1px solid rgba(255,255,255,0.35);
-            border-radius: 10px; color: #fff8e7; flex: 1; min-width: 120px; font-weight: bold;
+            border-radius: 10px; color: #fff9e0; flex: 1; min-width: 120px; font-weight: bold;
             box-shadow: 0 6px 14px rgba(0,0,0,0.28), inset 0 2px 3px rgba(255,255,255,0.38), inset 0 -3px 6px rgba(0,0,0,0.28);
             text-shadow: 0 1px 4px rgba(0,0,0,0.5);
         }
         .teacher-only-btn { display: none; }
 
-        .management-panel { background: rgba(255, 248, 231, 0.92); border: 2px solid #b38728; padding: 15px; border-radius: 15px; margin-bottom: 15px; display: none; }
+        .management-panel { background: rgba(255, 249, 224, 0.88); border: 2px solid #b38728; padding: 15px; border-radius: 15px; margin-bottom: 15px; display: none; }
         .mgmt-input { padding: 8px; border: 1px solid #d5c49c; border-radius: 5px; font-size: 18px; font-weight:bold; width: 60%; max-width: 250px; background: var(--cream-bg); }
         .btn-mgmt {
             padding: 8px 15px; font-size: 18px; font-weight: bold; border: 1px solid rgba(255,255,255,0.3);
-            border-radius: 8px; cursor: pointer; color: #fff8e7;
+            border-radius: 8px; cursor: pointer; color: #fff9e0;
             box-shadow: 0 4px 10px rgba(0,0,0,0.22), inset 0 2px 3px rgba(255,255,255,0.36), inset 0 -3px 6px rgba(0,0,0,0.25);
             text-shadow: 0 1px 3px rgba(0,0,0,0.5);
         }
@@ -1245,7 +1273,7 @@
             position: relative;
             overflow: hidden;
             background: var(--glossy-absent);
-            color: #fff8e7;
+            color: #fff9e0;
             border: 2px solid rgba(255, 175, 182, 0.8);
             padding: 4px 14px;
             border-radius: 18px 4px 18px 4px;
@@ -1256,14 +1284,14 @@
             box-shadow: 0 5px 12px rgba(120,6,10,0.38), inset 0 2px 3px rgba(255,255,255,0.38), inset 0 -3px 6px rgba(0,0,0,0.25);
             text-shadow: 0 2px 4px rgba(0,0,0,0.5);
         }
-        .video-container { display: none; padding: 10px; background: rgba(255, 248, 231, 0.92); text-align: center; }
+        .video-container { display: none; padding: 10px; background: rgba(255, 249, 224, 0.88); text-align: center; }
 
         .yt-playlist-link-btn {
             position: relative;
             overflow: hidden;
             display: inline-block;
             background: var(--glossy-absent);
-            color: #fff8e7 !important;
+            color: #fff9e0 !important;
             text-decoration: none;
             padding: 6px 18px;
             border-radius: 18px 4px 18px 4px;
@@ -1276,36 +1304,16 @@
             text-shadow: 0 2px 4px rgba(0,0,0,0.5);
         }
 
-        .teacher-open-pl-btn {
-            display: none;
-            background: var(--glossy-present);
-            color: #fff8e7 !important;
-            text-decoration: none;
-            padding: 6px 16px;
-            border-radius: 18px 4px 18px 4px;
-            border: 2px solid rgba(150, 230, 168, 0.8);
-            font-size: 18px;
-            font-weight: bold;
-            line-height: 1.35 !important;
-            margin-top: 10px;
-            margin-right: 8px;
-            box-shadow: 0 5px 12px rgba(10,65,20,0.38), inset 0 2px 3px rgba(255,255,255,0.38);
-            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
-        }
-        .teacher-mode-active .teacher-open-pl-btn {
-            display: inline-block;
-        }
-
-        .login-portal { margin-top: 40px; background: rgba(255, 248, 231, 0.94); border: 3px dashed var(--primary); padding: 15px; border-radius: 15px; text-align: center; }
+        .login-portal { margin-top: 40px; background: rgba(255, 249, 224, 0.90); border: 3px dashed var(--primary); padding: 15px; border-radius: 15px; text-align: center; }
         .login-portal h3 { margin-top: 0; color: var(--primary); font-size: 22px; font-weight:bold; }
         .login-input { padding: 8px; margin: 5px; border: 1px solid var(--primary); border-radius: 5px; font-size: 18px; font-weight:bold; width: 80%; max-width: 200px; text-align: center; background: var(--cream-bg); }
         .login-submit {
-            background: var(--glossy-primary); color: #fff8e7; border: 1px solid rgba(252,246,186,0.5);
+            background: var(--glossy-primary); color: #fff9e0; border: 1px solid rgba(252,246,186,0.5);
             padding: 8px 20px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 18px;
             box-shadow: 0 4px 10px rgba(42,0,82,0.35), inset 0 2px 3px rgba(255,255,255,0.35);
         }
         .logout-btn-style {
-            display:none; background: var(--glossy-absent); color: #fff8e7; border: 1px solid rgba(255,175,182,0.5);
+            display:none; background: var(--glossy-absent); color: #fff9e0; border: 1px solid rgba(255,175,182,0.5);
             padding: 8px 20px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 18px;
             box-shadow: 0 4px 10px rgba(120,6,10,0.35), inset 0 2px 3px rgba(255,255,255,0.35);
         }
@@ -1318,17 +1326,17 @@
 
         .history-btn{
             margin-top:8px; width:100%; padding:8px; border:1px solid rgba(252,246,186,0.45); border-radius:8px;
-            background:var(--glossy-primary); color:#fff8e7; font-size:19px; font-weight:bold; cursor:pointer;
+            background:var(--glossy-primary); color:#fff9e0; font-size:19px; font-weight:bold; cursor:pointer;
             box-shadow: 0 4px 10px rgba(42,0,82,0.32), inset 0 2px 3px rgba(255,255,255,0.35);
         }
         .history-modal{ display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(15, 5, 30, 0.72); backdrop-filter:blur(5px); -webkit-backdrop-filter:blur(5px); z-index:9999; overflow:auto; padding:12px; box-sizing:border-box; }
-        .history-box{ width:96%; max-width:720px; margin:18px auto; background:linear-gradient(180deg, #fff8e7 0%, #f8eed9 100%); border-radius:20px; padding:0 0 18px 0; border:3px solid #b38728; box-shadow:0 20px 50px rgba(0,0,0,0.45), 0 0 25px rgba(218,165,32,0.35); overflow:hidden; }
+        .history-box{ width:96%; max-width:720px; margin:18px auto; background:linear-gradient(180deg, #fff9e0 0%, #f8eed9 100%); border-radius:20px; padding:0 0 18px 0; border:3px solid #b38728; box-shadow:0 20px 50px rgba(0,0,0,0.45), 0 0 25px rgba(218,165,32,0.35); overflow:hidden; }
         .history-header-banner {
             background: var(--glossy-primary);
             border-bottom: 3px solid #b38728;
             padding: 16px 18px 14px 18px;
             text-align: center;
-            color: #fff8e7;
+            color: #fff9e0;
             margin-bottom: 16px;
         }
         .history-title{ text-align:center; color:#fcf6ba; font-size:28px; font-weight:bold; margin:0; text-shadow:0 2px 6px rgba(0,0,0,0.4); }
@@ -1475,7 +1483,6 @@
             pointer-events: none;
         }
 
-        /* اوپر دائیں کونے میں GIF لوگو */
         .student-video-gif-logo {
             position: absolute;
             top: 10px;
@@ -1542,7 +1549,6 @@
             padding-left: 3px;
         }
 
-        /* نیچے ٹائم پٹی (صرف ٹائم والی، جامنی رنگ میں، بغیر والیم بٹن) */
         .student-video-bottom-bar {
             width: 100%;
             height: 38px;
@@ -1794,7 +1800,7 @@
         }
 
         @media print {
-            .tabs, .footer-tools, .date-picker-container, .login-portal, .teacher-badge, .management-panel, .fb-uploader-card, .fb-del-btn, .parent-notice-bar, .three-dots-btn, .voice-mic-btn, .font-toggle-group, .teacher-font-control, .fb-actions-bar, .fb-comment-form, .fb-comment-del, .holiday-editor-box, .teacher-open-pl-btn { display: none !important; }
+            .tabs, .footer-tools, .date-picker-container, .login-portal, .teacher-badge, .management-panel, .fb-uploader-card, .fb-del-btn, .parent-notice-bar, .three-dots-btn, .drag-handle-btn, .voice-mic-btn, .font-toggle-group, .teacher-font-control, .fb-actions-bar, .fb-comment-form, .fb-comment-del, .holiday-editor-box { display: none !important; }
             * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
 
             html, body.printing-monthly-register {
@@ -2004,7 +2010,7 @@
     </div>
 
     <div id="dailyLesson" class="tab-content">
-        <div style="position:sticky;top:0;z-index:20; background:rgba(255,248,231,.94); padding:10px; backdrop-filter:blur(8px); border-radius:12px; margin-bottom:10px; box-sizing:border-box; overflow:hidden;">
+        <div style="position:sticky;top:0;z-index:20; background:rgba(255,249,224,.94); padding:10px; backdrop-filter:blur(8px); border-radius:12px; margin-bottom:10px; box-sizing:border-box; overflow:hidden;">
             <div class="input-with-mic">
                 <input id="lessonSearch" type="text" placeholder="طالب علم کا نام یا نمبر لکھیں..." onkeyup="searchLessonStudent(event)" style="font-size:20px; border:2px solid var(--primary); border-radius:12px; font-weight:bold;">
                 <button type="button" class="voice-mic-btn" id="searchVoiceBtn" title="آواز سے طالب علم تلاش کریں" onclick="startSearchVoice(this)">
@@ -2145,10 +2151,9 @@
 </div>
 
 <div id="studentMenuModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,.45); z-index:2000;">
-    <div style="background:#fdf0ce; width:90%; max-width:320px; margin:110px auto; padding:15px; border-radius:15px; text-align:center; border:2px solid #b38728;">
+    <div style="background:#fff9e0; width:90%; max-width:320px; margin:110px auto; padding:15px; border-radius:15px; text-align:center; border:2px solid #b38728;">
         <input type="hidden" id="menuStudentIndex">
-        <button class="btn-mgmt" style="background:var(--glossy-present); width:100%; margin-bottom:10px;" onclick="menuMoveStudentUp()">⬆️ اوپر لے جائیں</button>
-        <button class="btn-mgmt" style="background:var(--glossy-present); width:100%; margin-bottom:10px;" onclick="menuMoveStudentDown()">⬇️ نیچے لے جائیں</button>
+        <button class="btn-mgmt" style="background:var(--glossy-present); width:100%; margin-bottom:10px;" onclick="menuMoveToNumber()">🔢 مخصوص نمبر پر موو کریں</button>
         <button class="btn-mgmt" style="background:var(--glossy-primary); width:100%; margin-bottom:10px;" onclick="menuEditStudent()">✏️ ترمیم کریں</button>
         <button class="btn-mgmt" style="background:var(--glossy-leave); width:100%; margin-bottom:10px;" onclick="menuMoveFormer()">📦 سابقہ میں منتقل کریں</button>
         <button class="btn-mgmt" style="background:var(--glossy-absent); width:100%;" onclick="closeStudentMenu()">بند کریں</button>
@@ -2158,10 +2163,10 @@
 <div id="playlistManagerModal" class="history-modal" style="z-index:10000;">
     <div class="history-box" style="max-width:750px; padding:18px;">
         <div class="history-title" style="color:var(--primary); margin-bottom:10px;">🎬 پلے لسٹس آٹو میچ / مینیجر</div>
-        <div style="background:#fce7ba; border:2px dashed #c75f00; border-radius:10px; padding:10px; font-size:17px; font-weight:bold; color:#a33200; margin-bottom:12px;">
+        <div style="background:#fff5d6; border:2px dashed #c75f00; border-radius:10px; padding:10px; font-size:17px; font-weight:bold; color:#a33200; margin-bottom:12px;">
             یوٹیوب سے کاپی کی گئی پلے لسٹس کی فہرست نیچے خانے میں پیسٹ کر کے <b>"⚡ خودکار میچ کریں"</b> دبائیں:
         </div>
-        <textarea id="bulkPlaylistPasteInput" rows="5" placeholder="کاپی کی گئی پلے لسٹس یہاں پیسٹ کریں..." style="width:100%; padding:10px; border:2px solid var(--primary); border-radius:10px; font-size:14px; direction:ltr; box-sizing:border-box; font-family:Arial, sans-serif !important; background:#fff4d6;"></textarea>
+        <textarea id="bulkPlaylistPasteInput" rows="5" placeholder="کاپی کی گئی پلے لسٹس یہاں پیسٹ کریں..." style="width:100%; padding:10px; border:2px solid var(--primary); border-radius:10px; font-size:14px; direction:ltr; box-sizing:border-box; font-family:Arial, sans-serif !important; background:#fff9e0;"></textarea>
         <div style="display:flex; gap:8px; margin:10px 0 15px 0; flex-wrap:wrap;">
             <button type="button" class="btn-mgmt" style="background:var(--glossy-leave); flex:1;" onclick="runAutoMatchPlaylists()">⚡ خودکار میچ کریں (Auto-Match)</button>
             <button type="button" class="btn-mgmt" style="background:var(--glossy-present); flex:1;" id="btnSaveAllPlaylists" onclick="saveAllManagedPlaylists()">💾 تمام پلے لسٹس محفوظ کریں</button>
@@ -2413,9 +2418,9 @@
         if (!SpeechRecognition) {
             if (activeVoiceInputEl) {
                 activeVoiceInputEl.focus();
-                alert("اس ایپ ویو میں براہِ راست مائیک API دستیاب نہیں، اس لیے خانہ کھول دیا گیا ہے؛ اب کی بورڈ کے مائیک (🎤) سے بول کر لکھیں۔");
+                alert("خانہ کھول دیا گیا ہے؛ اب کی بورڈ کے مائیک (🎤) سے بول کر لکھیں۔");
             } else {
-                alert("آپ کے براؤزر یا ایپ میں آواز سے لکھنے (Voice Typing) کی سہولت فعال نہیں ہے۔ براہ کرم Google Chrome یا کی بورڈ مائیک استعمال کریں۔");
+                alert("وائس ٹائپنگ کے لیے کی بورڈ کا مائیک (🎤) استعمال کریں۔");
             }
             return;
         }
@@ -2427,14 +2432,13 @@
             const recognition = new SpeechRecognition();
             recognition.lang = useLang;
             recognition.continuous = false;
-            recognition.interimResults = true;
+            recognition.interimResults = false;
             recognition.maxAlternatives = 1;
 
             activeSpeechRecognition = recognition;
             activeMicButton = btnEl;
             if (btnEl) btnEl.classList.add('listening');
 
-            let latestTranscript = '';
             let resultApplied = false;
 
             const applyTranscript = (textToApply) => {
@@ -2446,19 +2450,14 @@
             };
 
             recognition.onresult = function(event) {
-                let finalPart = '';
-                let interimPart = '';
+                let transcript = '';
                 for (let i = event.resultIndex; i < event.results.length; i++) {
-                    const t = event.results[i][0] ? event.results[i][0].transcript : '';
-                    if (event.results[i].isFinal) {
-                        finalPart += t;
-                    } else {
-                        interimPart += t;
+                    if (event.results[i][0] && event.results[i][0].transcript) {
+                        transcript += event.results[i][0].transcript + ' ';
                     }
                 }
-                latestTranscript = (finalPart || interimPart).trim();
-                if (finalPart.trim()) {
-                    applyTranscript(finalPart);
+                if (transcript.trim()) {
+                    applyTranscript(transcript);
                 }
             };
 
@@ -2471,7 +2470,7 @@
                 }
                 if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
                     if (activeVoiceInputEl) activeVoiceInputEl.focus();
-                    alert("مائیکروفون کی اجازت نہیں ملی یا Google Voice Typing بند ہے۔ ایپ/Chrome سیٹنگز میں مائیکروفون آن کریں یا کی بورڈ کا مائیک استعمال کریں!");
+                    alert("ایپ سیٹنگز میں مائیکروفون (Microphone) کی اجازت آن کریں، یا کی بورڈ کا مائیک استعمال کریں!");
                 } else if (event.error === 'network') {
                     alert("وائس ٹائپنگ کے لیے انٹرنیٹ کنکشن ضروری ہے۔");
                 }
@@ -2479,9 +2478,6 @@
             };
 
             recognition.onend = function() {
-                if (latestTranscript && !resultApplied) {
-                    applyTranscript(latestTranscript);
-                }
                 if (activeMicButton === btnEl) {
                     btnEl.classList.remove('listening');
                     activeMicButton = null;
@@ -2493,6 +2489,7 @@
                 recognition.start();
             } catch (e) {
                 console.error("Speech start error:", e);
+                if (activeVoiceInputEl) activeVoiceInputEl.focus();
                 stopActiveSpeech();
             }
         };
@@ -2898,20 +2895,7 @@
         document.getElementById('unsavedNotice').style.display = 'block';
     }
 
-    async function moveStudentOrder(index, direction) {
-        if (!isTeacherMode) return;
-        const idx = Number(index);
-        const targetIdx = idx + direction;
-        if (targetIdx < 0 || targetIdx >= names.length) return;
-
-        const tempName = names[idx];
-        names[idx] = names[targetIdx];
-        names[targetIdx] = tempName;
-
-        const tempVideo = videoLists[idx] || '';
-        videoLists[idx] = videoLists[targetIdx] || '';
-        videoLists[targetIdx] = tempVideo;
-
+    async function persistStudentOrder() {
         populateStudentSelect();
         updateAll();
         try {
@@ -2919,6 +2903,95 @@
         } catch (e) {
             console.error("Order save error:", e);
         }
+    }
+
+    async function moveStudentToPosition(fromIndex, targetNumberInput) {
+        if (!isTeacherMode) return;
+        const idx = Number(fromIndex);
+        if (isNaN(idx) || idx < 0 || idx >= names.length) return;
+        const parsedNum = parseInt(targetNumberInput, 10);
+        if (isNaN(parsedNum) || parsedNum < 1 || parsedNum > names.length) {
+            return alert(`براہ کرم 1 سے ${names.length} کے درمیان درست نمبر لکھیں۔`);
+        }
+        const targetIdx = parsedNum - 1;
+        if (targetIdx === idx) return;
+
+        const [movedName] = names.splice(idx, 1);
+        const [movedVideo] = videoLists.splice(idx, 1);
+        names.splice(targetIdx, 0, movedName);
+        videoLists.splice(targetIdx, 0, movedVideo || '');
+
+        await persistStudentOrder();
+    }
+
+    async function reorderStudentByDrag(fromIndex, toIndex) {
+        if (!isTeacherMode) return;
+        const fromIdx = Number(fromIndex);
+        let toIdx = Number(toIndex);
+        if (isNaN(fromIdx) || isNaN(toIdx) || fromIdx < 0 || fromIdx >= names.length) return;
+        if (toIdx < 0) toIdx = 0;
+        if (toIdx >= names.length) toIdx = names.length - 1;
+        if (fromIdx === toIdx) return;
+
+        const [movedName] = names.splice(fromIdx, 1);
+        const [movedVideo] = videoLists.splice(fromIdx, 1);
+        names.splice(toIdx, 0, movedName);
+        videoLists.splice(toIdx, 0, movedVideo || '');
+
+        await persistStudentOrder();
+    }
+
+    let touchDragFromIdx = null;
+    let touchDragCurrentTargetIdx = null;
+
+    function attachAttendanceRowDragEvents() {
+        if (!isTeacherMode) return;
+        const tbody = document.getElementById('attTableBody');
+        if (!tbody) return;
+
+        tbody.querySelectorAll('tr').forEach((row) => {
+            const idx = Number(row.dataset.studentIndex);
+            const handle = row.querySelector('.drag-handle-btn');
+            if (!handle || isNaN(idx)) return;
+
+            handle.addEventListener('touchstart', (e) => {
+                touchDragFromIdx = idx;
+                touchDragCurrentTargetIdx = idx;
+                row.classList.add('dragging-row');
+                triggerTapFeedback('tab');
+            }, { passive: true });
+
+            handle.addEventListener('touchmove', (e) => {
+                if (touchDragFromIdx === null || !e.touches || e.touches.length === 0) return;
+                e.preventDefault();
+                const touch = e.touches[0];
+                const targetEl = document.elementFromPoint(touch.clientX, touch.clientY);
+                const targetRow = targetEl ? targetEl.closest('tr') : null;
+                tbody.querySelectorAll('tr').forEach(r => r.classList.remove('drag-over-row'));
+                if (targetRow && targetRow.parentElement === tbody) {
+                    const tIdx = Number(targetRow.dataset.studentIndex);
+                    if (!isNaN(tIdx)) {
+                        touchDragCurrentTargetIdx = tIdx;
+                        targetRow.classList.add('drag-over-row');
+                    }
+                }
+            }, { passive: false });
+
+            const finishTouchDrag = () => {
+                if (touchDragFromIdx === null) return;
+                const fromI = touchDragFromIdx;
+                const toI = touchDragCurrentTargetIdx;
+                touchDragFromIdx = null;
+                touchDragCurrentTargetIdx = null;
+                tbody.querySelectorAll('tr').forEach(r => r.classList.remove('dragging-row', 'drag-over-row'));
+                if (toI !== null && fromI !== toI) {
+                    reorderStudentByDrag(fromI, toI);
+                }
+            };
+
+            handle.addEventListener('touchend', finishTouchDrag);
+            handle.addEventListener('touchcancel', finishTouchDrag);
+        });
     }
 
     async function addStudent() {
@@ -3123,7 +3196,7 @@
         return `${m}:${s}`;
     }
 
-    function getPlaylistOpenHref(listId) {
+    function getAllVideosYouTubeHref(listId) {
         const cleanId = (listId || '').trim();
         if (!cleanId) return 'https://studio.youtube.com/';
         const isAndroid = /Android/i.test(navigator.userAgent || '');
@@ -3876,7 +3949,7 @@
             const quranFontClass = quranFont === 'arabic' ? 'arabic-lesson-font' : '';
             const prayerFontClass = prayerFont === 'arabic' ? 'arabic-lesson-font' : '';
 
-            b1.innerHTML += `<tr><td>${i+1}</td><td class="student-name">${n} <span class="three-dots-btn" style="display:${isTeacherMode?'inline-block':'none'}" onclick="openStudentMenu(${i})">⁝</span></td><td><div class="${s.aC}" onclick="tglA(this,'${safeN}')">${s.aS}</div></td></tr>`;
+            b1.innerHTML += `<tr data-student-index="${i}"><td>${i+1}</td><td class="student-name"><span class="drag-handle-btn" style="display:${isTeacherMode?'inline-block':'none'}" title="دبا کر اوپر نیچے کھینچیں">☰</span>${n} <span class="three-dots-btn" style="display:${isTeacherMode?'inline-block':'none'}" onclick="openStudentMenu(${i})">⁝</span></td><td><div class="${s.aC}" onclick="tglA(this,'${safeN}')">${s.aS}</div></td></tr>`;
             lessCardsContainer.innerHTML += `
 <div class="student-lesson-card">
     <div class="lesson-row-container">
@@ -3913,6 +3986,7 @@
 </div>`;
             b4.innerHTML += `<tr><td>${i+1}</td><td class="student-name">${n}</td><td><button class="video-btn" onclick="toggleVideo(${i})">ویڈیوز دیکھیں</button></td></tr><tr id="videoRow-${i}" class="video-container"><td colspan="3"><div id="videoArea-${i}"></div></td></tr>`;
         });
+        attachAttendanceRowDragEvents();
         updateHolidayDisplayUI(); updateDailyAttSummary(); renderTimeline(); renderFormerStudents(); loadReports(); renderMonthlyRegister();
     }
 
@@ -3938,15 +4012,12 @@
 
             row.style.display = "table-row";
             if (!listID) {
-                area.innerHTML = `
-                    <div style="padding:15px; color:#8e0000; font-weight:bold; font-size:20px;">⚠️ ابھی اس طالب علم کی کوئی پلے لسٹ شامل نہیں کی گئی۔</div>
-                    <a href="${getPlaylistOpenHref('')}" target="_blank" class="teacher-open-pl-btn">📤 اس کی پلے لسٹ کھولیں</a>`;
+                area.innerHTML = `<div style="padding:15px; color:#8e0000; font-weight:bold; font-size:20px;">⚠️ ابھی اس طالب علم کی کوئی پلے لسٹ شامل نہیں کی گئی۔</div>`;
                 return;
             }
             area.innerHTML = `
                 ${buildStudentVideoBox({ boxId, listId: listID })}
-                <a href="https://www.youtube.com/playlist?list=${listID}" target="_blank" class="yt-playlist-link-btn">📺 ساری ویڈیوز یوٹیوب پر دیکھیں</a>
-                <a href="${getPlaylistOpenHref(listID)}" target="_blank" class="teacher-open-pl-btn">📤 اس کی پلے لسٹ کھولیں</a>`;
+                <a href="${getAllVideosYouTubeHref(listID)}" target="_blank" class="yt-playlist-link-btn">ساری ویڈیوز یوٹیوب پہ دیکھیں</a>`;
             setupNativeYouTubeCards(area);
         }
     }
@@ -4259,14 +4330,10 @@
         pauseAllCustomYT();
         const playlist = (student.playlist || '').trim();
         if (!playlist) {
-            container.innerHTML = `
-                <div style="padding:12px; color:#8e0000; font-weight:bold; font-size:19px;">⚠️ اس سابقہ طالب علم کی کوئی پلے لسٹ موجود نہیں ہے۔</div>
-                <a href="${getPlaylistOpenHref('')}" target="_blank" class="teacher-open-pl-btn">📤 اس کی پلے لسٹ کھولیں</a>`;
+            container.innerHTML = `<div style="padding:12px; color:#8e0000; font-weight:bold; font-size:19px;">⚠️ اس سابقہ طالب علم کی کوئی پلے لسٹ موجود نہیں ہے۔</div>`;
             return;
         }
-        container.innerHTML = `
-            ${buildStudentVideoBox({ boxId, listId: playlist })}
-            <a href="${getPlaylistOpenHref(playlist)}" target="_blank" class="teacher-open-pl-btn">📤 اس کی پلے لسٹ کھولیں</a>`;
+        container.innerHTML = `${buildStudentVideoBox({ boxId, listId: playlist })}`;
         setupNativeYouTubeCards(container);
     }
 
@@ -4366,7 +4433,7 @@
             return opts;
         };
 
-        let html = `<div style="background:var(--glossy-primary); color:#fff8e7; padding:6px 12px; border-radius:8px; font-weight:bold; font-size:19px; margin-bottom:8px;">📋 موجودہ طلباء (${names.length})</div>`;
+        let html = `<div style="background:var(--glossy-primary); color:#fff9e0; padding:6px 12px; border-radius:8px; font-weight:bold; font-size:19px; margin-bottom:8px;">📋 موجودہ طلباء (${names.length})</div>`;
         names.forEach((n, i) => {
             const curId = draftCurrentPlaylists[i] || '';
             const badge = curId ? `<span class="pl-badge-ok">لگی ہوئی ہے</span>` : `<span class="pl-badge-empty">خالی</span>`;
@@ -4383,7 +4450,7 @@
         });
 
         if (formerStudents.length > 0) {
-            html += `<div style="background:var(--glossy-leave); color:#fff8e7; padding:6px 12px; border-radius:8px; font-weight:bold; font-size:19px; margin:14px 0 8px 0;">📦 سابقہ طلباء (${formerStudents.length})</div>`;
+            html += `<div style="background:var(--glossy-leave); color:#fff9e0; padding:6px 12px; border-radius:8px; font-weight:bold; font-size:19px; margin:14px 0 8px 0;">📦 سابقہ طلباء (${formerStudents.length})</div>`;
             formerStudents.forEach((st, j) => {
                 const curId = draftFormerPlaylists[j] || '';
                 const badge = curId ? `<span class="pl-badge-ok">لگی ہوئی ہے</span>` : `<span class="pl-badge-empty">خالی</span>`;
@@ -4509,13 +4576,19 @@
     async function deleteFormerStudent(index){
         if(!isTeacherMode) return; const student = formerStudents[index];
         if(!confirm(`کیا "${student.name}" کو سابقہ ریکارڈ سے مستقل حذف کرنا ہے؟`)){ return; }
-        formerStudents.splice(index, 1); await syncSettingsToSupabase(); renderFormerStudents(); alert('سابقہ ریکارڈ سے مستقل حذف کر دیا گیا');
+        formerStudents.splice(index, 1); await syncSettingsToSupabase(); renderFormerStudents(); alert("سابقہ ریکارڈ سے مستقل حذف کر دیا گیا");
     }
 
     function openStudentMenu(index){ document.getElementById('menuStudentIndex').value = index; document.getElementById('studentMenuModal').style.display = 'block'; }
     function closeStudentMenu(){ document.getElementById('studentMenuModal').style.display = 'none'; }
-    function menuMoveStudentUp(){ const index = document.getElementById('menuStudentIndex').value; closeStudentMenu(); moveStudentOrder(index, -1); }
-    function menuMoveStudentDown(){ const index = document.getElementById('menuStudentIndex').value; closeStudentMenu(); moveStudentOrder(index, 1); }
+    function menuMoveToNumber(){
+        const index = Number(document.getElementById('menuStudentIndex').value);
+        closeStudentMenu();
+        if (!isTeacherMode || isNaN(index) || !names[index]) return;
+        const targetNum = prompt(`"${names[index]}" (موجودہ نمبر: ${index + 1}) کو کتنے نمبر پر موو کرنا ہے؟ (1 سے ${names.length})`, String(index + 1));
+        if (targetNum === null) return;
+        moveStudentToPosition(index, targetNum);
+    }
     function menuEditStudent(){ const index = document.getElementById('menuStudentIndex').value; closeStudentMenu(); editStudentInfo(index); }
     function menuMoveFormer(){ const index = document.getElementById('menuStudentIndex').value; closeStudentMenu(); moveToFormerStudent(index); }
 
