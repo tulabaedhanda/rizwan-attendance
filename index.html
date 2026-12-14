@@ -272,34 +272,6 @@
         .th-leave { background: var(--glossy-leave) !important; }
         
         .student-name { text-align: right !important; padding-right: 10px; font-weight: bold; font-size: 27px; width: 42%; }
-
-        .drag-handle-btn {
-            display: none;
-            cursor: grab;
-            touch-action: none;
-            color: var(--primary);
-            background: rgba(212, 175, 55, 0.22);
-            border: 1px solid #b38728;
-            border-radius: 6px;
-            font-size: 16px;
-            font-weight: bold;
-            padding: 1px 7px;
-            margin-left: 6px;
-            user-select: none;
-            line-height: 1.35 !important;
-        }
-        .drag-handle-btn:active {
-            cursor: grabbing;
-            background: #3f0071;
-            color: #fff9e0;
-        }
-        tr.dragging-row {
-            opacity: 0.55;
-            background: #fce7b2 !important;
-        }
-        tr.drag-over-row td {
-            border-top: 3px solid #3f0071 !important;
-        }
         
         .three-dots-btn {
             display: none; cursor: pointer; color: #b38728; font-weight: bold; font-size: 20px; padding: 0 8px; user-select: none; transition: color 0.2s;
@@ -1800,7 +1772,7 @@
         }
 
         @media print {
-            .tabs, .footer-tools, .date-picker-container, .login-portal, .teacher-badge, .management-panel, .fb-uploader-card, .fb-del-btn, .parent-notice-bar, .three-dots-btn, .drag-handle-btn, .voice-mic-btn, .font-toggle-group, .teacher-font-control, .fb-actions-bar, .fb-comment-form, .fb-comment-del, .holiday-editor-box { display: none !important; }
+            .tabs, .footer-tools, .date-picker-container, .login-portal, .teacher-badge, .management-panel, .fb-uploader-card, .fb-del-btn, .parent-notice-bar, .three-dots-btn, .voice-mic-btn, .font-toggle-group, .teacher-font-control, .fb-actions-bar, .fb-comment-form, .fb-comment-del, .holiday-editor-box { display: none !important; }
             * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
 
             html, body.printing-monthly-register {
@@ -2924,76 +2896,6 @@
         await persistStudentOrder();
     }
 
-    async function reorderStudentByDrag(fromIndex, toIndex) {
-        if (!isTeacherMode) return;
-        const fromIdx = Number(fromIndex);
-        let toIdx = Number(toIndex);
-        if (isNaN(fromIdx) || isNaN(toIdx) || fromIdx < 0 || fromIdx >= names.length) return;
-        if (toIdx < 0) toIdx = 0;
-        if (toIdx >= names.length) toIdx = names.length - 1;
-        if (fromIdx === toIdx) return;
-
-        const [movedName] = names.splice(fromIdx, 1);
-        const [movedVideo] = videoLists.splice(fromIdx, 1);
-        names.splice(toIdx, 0, movedName);
-        videoLists.splice(toIdx, 0, movedVideo || '');
-
-        await persistStudentOrder();
-    }
-
-    let touchDragFromIdx = null;
-    let touchDragCurrentTargetIdx = null;
-
-    function attachAttendanceRowDragEvents() {
-        if (!isTeacherMode) return;
-        const tbody = document.getElementById('attTableBody');
-        if (!tbody) return;
-
-        tbody.querySelectorAll('tr').forEach((row) => {
-            const idx = Number(row.dataset.studentIndex);
-            const handle = row.querySelector('.drag-handle-btn');
-            if (!handle || isNaN(idx)) return;
-
-            handle.addEventListener('touchstart', (e) => {
-                touchDragFromIdx = idx;
-                touchDragCurrentTargetIdx = idx;
-                row.classList.add('dragging-row');
-                triggerTapFeedback('tab');
-            }, { passive: true });
-
-            handle.addEventListener('touchmove', (e) => {
-                if (touchDragFromIdx === null || !e.touches || e.touches.length === 0) return;
-                e.preventDefault();
-                const touch = e.touches[0];
-                const targetEl = document.elementFromPoint(touch.clientX, touch.clientY);
-                const targetRow = targetEl ? targetEl.closest('tr') : null;
-                tbody.querySelectorAll('tr').forEach(r => r.classList.remove('drag-over-row'));
-                if (targetRow && targetRow.parentElement === tbody) {
-                    const tIdx = Number(targetRow.dataset.studentIndex);
-                    if (!isNaN(tIdx)) {
-                        touchDragCurrentTargetIdx = tIdx;
-                        targetRow.classList.add('drag-over-row');
-                    }
-                }
-            }, { passive: false });
-
-            const finishTouchDrag = () => {
-                if (touchDragFromIdx === null) return;
-                const fromI = touchDragFromIdx;
-                const toI = touchDragCurrentTargetIdx;
-                touchDragFromIdx = null;
-                touchDragCurrentTargetIdx = null;
-                tbody.querySelectorAll('tr').forEach(r => r.classList.remove('dragging-row', 'drag-over-row'));
-                if (toI !== null && fromI !== toI) {
-                    reorderStudentByDrag(fromI, toI);
-                }
-            };
-
-            handle.addEventListener('touchend', finishTouchDrag);
-            handle.addEventListener('touchcancel', finishTouchDrag);
-        });
-    }
-
     async function addStudent() {
         const name = document.getElementById('newStudentName').value.trim();
         let ytInput = document.getElementById('newStudentYT').value.trim();
@@ -3949,7 +3851,7 @@
             const quranFontClass = quranFont === 'arabic' ? 'arabic-lesson-font' : '';
             const prayerFontClass = prayerFont === 'arabic' ? 'arabic-lesson-font' : '';
 
-            b1.innerHTML += `<tr data-student-index="${i}"><td>${i+1}</td><td class="student-name"><span class="drag-handle-btn" style="display:${isTeacherMode?'inline-block':'none'}" title="دبا کر اوپر نیچے کھینچیں">☰</span>${n} <span class="three-dots-btn" style="display:${isTeacherMode?'inline-block':'none'}" onclick="openStudentMenu(${i})">⁝</span></td><td><div class="${s.aC}" onclick="tglA(this,'${safeN}')">${s.aS}</div></td></tr>`;
+            b1.innerHTML += `<tr><td>${i+1}</td><td class="student-name">${n} <span class="three-dots-btn" style="display:${isTeacherMode?'inline-block':'none'}" onclick="openStudentMenu(${i})">⁝</span></td><td><div class="${s.aC}" onclick="tglA(this,'${safeN}')">${s.aS}</div></td></tr>`;
             lessCardsContainer.innerHTML += `
 <div class="student-lesson-card">
     <div class="lesson-row-container">
@@ -3986,7 +3888,6 @@
 </div>`;
             b4.innerHTML += `<tr><td>${i+1}</td><td class="student-name">${n}</td><td><button class="video-btn" onclick="toggleVideo(${i})">ویڈیوز دیکھیں</button></td></tr><tr id="videoRow-${i}" class="video-container"><td colspan="3"><div id="videoArea-${i}"></div></td></tr>`;
         });
-        attachAttendanceRowDragEvents();
         updateHolidayDisplayUI(); updateDailyAttSummary(); renderTimeline(); renderFormerStudents(); loadReports(); renderMonthlyRegister();
     }
 
