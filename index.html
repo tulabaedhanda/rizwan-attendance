@@ -228,6 +228,31 @@
             background: var(--cream-bg);
             color: #111;
         }
+        .holiday-dates-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+        .holiday-date-field {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 17px;
+            font-weight: bold;
+            color: #8e0000;
+        }
+        .holiday-date-field input[type="date"] {
+            padding: 4px 10px;
+            border: 1.5px solid #8e0000;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            background: var(--cream-bg);
+            color: #111;
+            cursor: pointer;
+        }
 
         #unsavedNotice {
             display: none;
@@ -815,6 +840,23 @@
             margin: 0 auto;
             white-space: nowrap;
             line-height: 1.2 !important;
+        }
+        .reg-holiday-multi-cell {
+            padding: 8px 6px !important;
+        }
+        .reg-holiday-horizontal-text {
+            writing-mode: horizontal-tb !important;
+            transform: none !important;
+            color: #5c0000 !important;
+            text-shadow: none !important;
+            font-weight: bold !important;
+            font-size: 20px !important;
+            display: block;
+            margin: 0 auto;
+            white-space: normal !important;
+            word-break: break-word;
+            text-align: center;
+            line-height: 1.5 !important;
         }
 
         .student-lesson-card {
@@ -1771,90 +1813,171 @@
             letter-spacing: 0.3px;
         }
 
+        /* ===== ماہانہ رجسٹر کو ایک ہی صفحے پر فٹ کرنے کی پرنٹ اسٹائلنگ ===== */
+        body.printing-monthly-register {
+            background: #fff !important;
+            background-image: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            height: auto !important;
+        }
+        body.printing-monthly-register #fontLoadingOverlay,
+        body.printing-monthly-register .header-section,
+        body.printing-monthly-register .date-picker-container,
+        body.printing-monthly-register .class-time-box,
+        body.printing-monthly-register .class-time-editor,
+        body.printing-monthly-register .teacher-badge,
+        body.printing-monthly-register .management-panel,
+        body.printing-monthly-register .tabs,
+        body.printing-monthly-register .footer-tools,
+        body.printing-monthly-register .login-portal,
+        body.printing-monthly-register .history-modal,
+        body.printing-monthly-register #studentMenuModal {
+            display: none !important;
+        }
+        body.printing-monthly-register .container {
+            border: none !important;
+            border-image: none !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            background: #fff !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            width: 100% !important;
+            max-width: none !important;
+            overflow: visible !important;
+        }
+        body.printing-monthly-register .monthly-reg-print-outer {
+            position: relative !important;
+            overflow: hidden !important;
+            margin: 0 auto !important;
+            padding: 0 !important;
+            page-break-inside: avoid !important;
+            break-inside: avoid !important;
+        }
+        body.printing-monthly-register .monthly-reg-print-inner {
+            position: absolute !important;
+            top: 0 !important;
+            right: 0 !important;
+            box-sizing: border-box !important;
+            background: #fff !important;
+        }
+        body.printing-monthly-register .monthly-reg-print-title {
+            padding: 2px 0 4px 0 !important;
+            font-size: 20px !important;
+            line-height: 1.2 !important;
+            margin: 0 !important;
+        }
+        body.printing-monthly-register .register-scroll-wrap {
+            overflow: visible !important;
+            border: 1.5px solid #000 !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            background: #fff !important;
+        }
+        body.printing-monthly-register .monthly-reg-table {
+            width: 100% !important;
+            min-width: 100% !important;
+            table-layout: fixed !important;
+            background: #fff !important;
+            border-radius: 0 !important;
+            overflow: visible !important;
+            page-break-inside: avoid !important;
+            break-inside: avoid !important;
+        }
+        body.printing-monthly-register .monthly-reg-table th,
+        body.printing-monthly-register .monthly-reg-table td {
+            padding: 1px 1px !important;
+            font-size: 11px !important;
+            line-height: 1.15 !important;
+            border: 1px solid #444 !important;
+            height: auto !important;
+        }
+        body.printing-monthly-register .reg-sticky-no {
+            position: static !important;
+            width: 2.6% !important;
+            min-width: 22px !important;
+            font-size: 11px !important;
+            background: #fff !important;
+        }
+        body.printing-monthly-register .reg-sticky-name {
+            position: static !important;
+            width: 11.5% !important;
+            min-width: 96px !important;
+            font-size: 13px !important;
+            padding: 1px 4px !important;
+            overflow: hidden !important;
+            text-overflow: ellipsis !important;
+            white-space: nowrap !important;
+            background: #fff !important;
+        }
+        body.printing-monthly-register .reg-day-num-cell {
+            min-width: 0 !important;
+            font-size: 11px !important;
+            padding: 2px 0 !important;
+        }
+        body.printing-monthly-register .reg-day-name-cell {
+            min-width: 0 !important;
+            font-size: 10px !important;
+            padding: 2px 0 !important;
+        }
+        body.printing-monthly-register .reg-mark-p,
+        body.printing-monthly-register .reg-mark-a,
+        body.printing-monthly-register .reg-mark-l {
+            font-size: 11px !important;
+            line-height: 1.1 !important;
+        }
+        body.printing-monthly-register .reg-holiday-col-cell {
+            padding: 2px 1px !important;
+            vertical-align: middle !important;
+            height: auto !important;
+            min-width: 0 !important;
+        }
+        body.printing-monthly-register .reg-holiday-repeat-wrap {
+            display: block !important;
+            height: auto !important;
+            min-height: 0 !important;
+            gap: 0 !important;
+        }
+        body.printing-monthly-register .reg-holiday-repeat-wrap > span:not(:first-child) {
+            display: none !important;
+        }
+        body.printing-monthly-register .reg-holiday-vertical-text {
+            font-size: 13px !important;
+            line-height: 1.15 !important;
+        }
+        body.printing-monthly-register .reg-holiday-horizontal-text {
+            font-size: 16px !important;
+            line-height: 1.35 !important;
+            padding: 2px 3px !important;
+        }
+
         @media print {
-            .tabs, .footer-tools, .date-picker-container, .login-portal, .teacher-badge, .management-panel, .fb-uploader-card, .fb-del-btn, .parent-notice-bar, .three-dots-btn, .voice-mic-btn, .font-toggle-group, .teacher-font-control, .fb-actions-bar, .fb-comment-form, .fb-comment-del, .holiday-editor-box { display: none !important; }
+            .tabs, .footer-tools, .date-picker-container, .login-portal, .teacher-badge, .management-panel, .fb-uploader-card, .fb-del-btn, .parent-notice-bar, .three-dots-btn, .voice-mic-btn, .font-toggle-group, .teacher-font-control, .fb-actions-bar, .fb-comment-form, .fb-comment-del, .holiday-editor-box, #fontLoadingOverlay, .history-modal, #studentMenuModal { display: none !important; }
             * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
 
-            html, body.printing-monthly-register {
+            html, body {
                 background: #fff !important;
+                background-image: none !important;
                 padding: 0 !important;
                 margin: 0 !important;
                 height: auto !important;
+                min-height: 0 !important;
             }
-            body.printing-monthly-register .header-section,
-            body.printing-monthly-register .class-time-box {
-                display: none !important;
-            }
-            body.printing-monthly-register .container {
-                border: none !important;
+            .container {
+                backdrop-filter: none !important;
+                -webkit-backdrop-filter: none !important;
                 border-image: none !important;
                 box-shadow: none !important;
                 background: #fff !important;
-                padding: 0 !important;
-                margin: 0 !important;
-                width: 100% !important;
-            }
-            body.printing-monthly-register .register-scroll-wrap {
+                border-radius: 0 !important;
                 overflow: visible !important;
-                border: 1px solid #000 !important;
-                box-shadow: none !important;
-                background: #fff !important;
             }
-            body.printing-monthly-register .monthly-reg-table {
-                width: 100% !important;
-                min-width: 100% !important;
-                table-layout: fixed !important;
-                background: #fff !important;
-                page-break-inside: auto !important;
-            }
-            body.printing-monthly-register .monthly-reg-table thead {
-                display: table-header-group !important;
-            }
-            body.printing-monthly-register .monthly-reg-table tr {
-                page-break-inside: avoid !important;
-                break-inside: avoid !important;
-                page-break-after: auto !important;
-            }
-            body.printing-monthly-register .monthly-reg-table th,
-            body.printing-monthly-register .monthly-reg-table td {
-                padding: 1px 1px !important;
-                font-size: 9px !important;
-                line-height: 1.08 !important;
-                border: 1px solid #444 !important;
-                height: auto !important;
-            }
-            body.printing-monthly-register .reg-sticky-no {
-                position: static !important;
-                width: 18px !important;
-                min-width: 18px !important;
-                font-size: 9px !important;
-                background: #fff !important;
-            }
-            body.printing-monthly-register .reg-sticky-name {
-                position: static !important;
-                width: 82px !important;
-                min-width: 82px !important;
-                font-size: 10px !important;
-                padding: 1px 3px !important;
-                overflow: hidden !important;
-                text-overflow: ellipsis !important;
-                background: #fff !important;
-            }
-            body.printing-monthly-register .reg-day-num-cell,
-            body.printing-monthly-register .reg-day-name-cell {
-                min-width: 0 !important;
-                font-size: 8px !important;
-                padding: 2px 0 !important;
-            }
-            body.printing-monthly-register .reg-holiday-col-cell {
-                padding: 2px 1px !important;
-                height: auto !important;
-            }
-            body.printing-monthly-register .reg-holiday-repeat-wrap {
-                gap: 8px !important;
-            }
-            body.printing-monthly-register .reg-holiday-vertical-text {
-                font-size: 9px !important;
+            table {
+                overflow: visible !important;
+                border-radius: 0 !important;
             }
         }
     </style>
@@ -1919,7 +2042,18 @@
         <div class="parent-notice-bar">📢 ریکارڈ دیکھنے کیلئے اوپر دی گئی تاریخ منتخب کریں</div>
 
         <div id="holidayEditorBox" class="holiday-editor-box">
-            <div style="font-size:18px; font-weight:bold; color:#8e0000; margin-bottom:4px;">📅 اس تاریخ کی چھٹی کی وجہ لکھیں (اگر چھٹی ہو):</div>
+            <div style="font-size:18px; font-weight:bold; color:#8e0000; margin-bottom:6px;">📅 چھٹی کی تاریخیں منتخب کریں اور وجہ لکھیں (ایک دن یا زیادہ دنوں کی چھٹی):</div>
+            <div class="holiday-dates-row">
+                <label class="holiday-date-field">
+                    <span>از تاریخ:</span>
+                    <input type="date" id="holidayStartDate" onchange="updateHolidayRangeBadge()">
+                </label>
+                <label class="holiday-date-field">
+                    <span>تا تاریخ:</span>
+                    <input type="date" id="holidayEndDate" onchange="updateHolidayRangeBadge()">
+                </label>
+                <span id="holidayDaysBadge" style="font-size:16px; font-weight:bold; color:#5c0000; background:#ffcdd2; border:1px solid #8e0000; border-radius:8px; padding:2px 10px;">1 دن</span>
+            </div>
             <div class="holiday-editor-row">
                 <input type="text" id="holidayReasonInput" placeholder="مثلاً: محفل کی وجہ سے چھٹی">
                 <button type="button" class="btn-mgmt" style="background:var(--glossy-absent);" onclick="saveHolidayReason()">محفوظ کریں</button>
@@ -2027,11 +2161,15 @@
     </div>
 
     <div id="monthlyRegisterTab" class="tab-content">
-        <div style="text-align:center; padding:8px; font-weight:bold; font-size:26px; color:var(--primary);">
-            رجسٹر حاضری - <span class="monthTitle"></span>
-        </div>
-        <div class="register-scroll-wrap">
-            <table class="monthly-reg-table" id="monthlyRegisterTable"></table>
+        <div class="monthly-reg-print-outer" id="monthlyRegPrintOuter">
+            <div class="monthly-reg-print-inner" id="monthlyRegPrintInner">
+                <div class="monthly-reg-print-title" style="text-align:center; padding:8px; font-weight:bold; font-size:26px; color:var(--primary);">
+                    رجسٹر حاضری - <span class="monthTitle"></span>
+                </div>
+                <div class="register-scroll-wrap">
+                    <table class="monthly-reg-table" id="monthlyRegisterTable"></table>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -2709,12 +2847,60 @@
         }));
     }
 
+    function formatDateYMD(y, m, d) {
+        return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    }
+
+    function parseYMDToLocal(dateStr) {
+        if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return null;
+        const [y, m, d] = dateStr.split('-').map(Number);
+        return new Date(y, m - 1, d);
+    }
+
+    function addDaysYMD(dateStr, delta) {
+        const dt = parseYMDToLocal(dateStr);
+        if (!dt) return dateStr;
+        dt.setDate(dt.getDate() + delta);
+        return formatDateYMD(dt.getFullYear(), dt.getMonth() + 1, dt.getDate());
+    }
+
+    function getDateRangeList(startStr, endStr) {
+        if (!startStr && !endStr) return [];
+        let s = startStr || endStr;
+        let e = endStr || startStr;
+        if (s > e) { const tmp = s; s = e; e = tmp; }
+        const result = [];
+        let cur = s;
+        let guard = 0;
+        while (cur <= e && guard < 120) {
+            result.push(cur);
+            cur = addDaysYMD(cur, 1);
+            guard++;
+        }
+        return result;
+    }
+
+    function updateHolidayRangeBadge() {
+        const startEl = document.getElementById('holidayStartDate');
+        const endEl = document.getElementById('holidayEndDate');
+        const badgeEl = document.getElementById('holidayDaysBadge');
+        if (!startEl || !endEl || !badgeEl) return;
+        const mainDate = document.getElementById('mainDate').value;
+        const s = startEl.value || mainDate;
+        const e = endEl.value || s;
+        const list = getDateRangeList(s, e);
+        const count = Math.max(1, list.length);
+        badgeEl.innerText = `${count} دن`;
+    }
+
     function updateHolidayDisplayUI() {
         const date = document.getElementById('mainDate').value;
         const banner = document.getElementById('dailyHolidayBanner');
         const textEl = document.getElementById('dailyHolidayText');
         const editorBox = document.getElementById('holidayEditorBox');
         const inputEl = document.getElementById('holidayReasonInput');
+        const startEl = document.getElementById('holidayStartDate');
+        const endEl = document.getElementById('holidayEndDate');
         const wrapper = document.getElementById('attTableWrapper');
         if (!date || !banner || !textEl) return;
 
@@ -2739,22 +2925,55 @@
         if (inputEl && document.activeElement !== inputEl) {
             inputEl.value = reason;
         }
+        if (startEl && endEl && document.activeElement !== startEl && document.activeElement !== endEl) {
+            if (reason) {
+                let sDate = date;
+                let eDate = date;
+                let guard = 0;
+                while (guard < 120) {
+                    const prev = addDaysYMD(sDate, -1);
+                    if (holidayReasons[prev] && holidayReasons[prev].trim() === reason) {
+                        sDate = prev;
+                        guard++;
+                    } else break;
+                }
+                guard = 0;
+                while (guard < 120) {
+                    const next = addDaysYMD(eDate, 1);
+                    if (holidayReasons[next] && holidayReasons[next].trim() === reason) {
+                        eDate = next;
+                        guard++;
+                    } else break;
+                }
+                startEl.value = sDate;
+                endEl.value = eDate;
+            } else {
+                startEl.value = date;
+                endEl.value = date;
+            }
+            updateHolidayRangeBadge();
+        }
     }
 
     async function saveHolidayReason() {
         if (!isTeacherMode) return;
-        const date = document.getElementById('mainDate').value;
-        if (!date) return;
+        const mainDate = document.getElementById('mainDate').value;
+        const startEl = document.getElementById('holidayStartDate');
+        const endEl = document.getElementById('holidayEndDate');
+        const startVal = ((startEl && startEl.value) || mainDate || '').trim();
+        const endVal = ((endEl && endEl.value) || startVal || '').trim();
+        const dates = getDateRangeList(startVal, endVal);
+        if (dates.length === 0) return;
         const val = (document.getElementById('holidayReasonInput').value || '').trim();
         if (!val) {
             return clearHolidayReason();
         }
-        holidayReasons[date] = val;
+        dates.forEach(d => { holidayReasons[d] = val; });
         updateHolidayDisplayUI();
         renderMonthlyRegister();
         try {
             await syncSettingsToSupabase();
-            alert("چھٹی کی وجہ محفوظ ہو گئی! ✅");
+            alert(dates.length > 1 ? `${dates.length} دنوں کی چھٹی کی وجہ محفوظ ہو گئی! ✅` : "چھٹی کی وجہ محفوظ ہو گئی! ✅");
         } catch (e) {
             alert("چھٹی محفوظ کرنے میں مسئلہ آیا، انٹرنیٹ چیک کریں۔");
         }
@@ -2762,16 +2981,21 @@
 
     async function clearHolidayReason() {
         if (!isTeacherMode) return;
-        const date = document.getElementById('mainDate').value;
-        if (!date) return;
-        delete holidayReasons[date];
+        const mainDate = document.getElementById('mainDate').value;
+        const startEl = document.getElementById('holidayStartDate');
+        const endEl = document.getElementById('holidayEndDate');
+        const startVal = ((startEl && startEl.value) || mainDate || '').trim();
+        const endVal = ((endEl && endEl.value) || startVal || '').trim();
+        const dates = getDateRangeList(startVal, endVal);
+        if (dates.length === 0) return;
+        dates.forEach(d => { delete holidayReasons[d]; });
         const inp = document.getElementById('holidayReasonInput');
         if (inp) inp.value = '';
         updateHolidayDisplayUI();
         renderMonthlyRegister();
         try {
             await syncSettingsToSupabase();
-            alert("اس تاریخ کی چھٹی ختم کر دی گئی! ✅");
+            alert(dates.length > 1 ? `${dates.length} دنوں کی چھٹی ختم کر دی گئی! ✅` : "اس تاریخ کی چھٹی ختم کر دی گئی! ✅");
         } catch (e) {}
     }
 
@@ -2925,23 +3149,111 @@
         if(id === 'monthlyRegisterTab') renderMonthlyRegister();
     }
 
-    function handleSmartPrint() {
+    let isMonthlyPrintPrepared = false;
+
+    function measureMmToPx(mm) {
+        const probe = document.createElement('div');
+        probe.style.cssText = `position:fixed; left:-9999px; top:-9999px; width:${mm}mm; height:1px; visibility:hidden; pointer-events:none;`;
+        document.body.appendChild(probe);
+        const px = probe.getBoundingClientRect().width || (mm * 3.779527559);
+        probe.remove();
+        return px;
+    }
+
+    function prepareMonthlyRegisterPrint() {
         const regTab = document.getElementById('monthlyRegisterTab');
-        const isRegActive = regTab && regTab.classList.contains('active');
-        let styleTag = null;
-        if (isRegActive) {
-            document.body.classList.add('printing-monthly-register');
-            styleTag = document.createElement('style');
-            styleTag.id = 'tempLandscapePrintStyle';
-            styleTag.innerHTML = '@page { size: A4 landscape; margin: 3mm; }';
-            document.head.appendChild(styleTag);
+        if (!regTab || !regTab.classList.contains('active')) return false;
+        if (isMonthlyPrintPrepared) return true;
+
+        renderMonthlyRegister();
+        isMonthlyPrintPrepared = true;
+
+        const oldTag = document.getElementById('tempLandscapePrintStyle');
+        if (oldTag) oldTag.remove();
+        const styleTag = document.createElement('style');
+        styleTag.id = 'tempLandscapePrintStyle';
+        styleTag.innerHTML = '@page { size: A4 landscape; margin: 4mm; }';
+        document.head.appendChild(styleTag);
+
+        document.body.classList.add('printing-monthly-register');
+
+        const outer = document.getElementById('monthlyRegPrintOuter');
+        const inner = document.getElementById('monthlyRegPrintInner');
+        if (outer && inner) {
+            const pageWmm = 285;
+            const pageHmm = 194;
+            const pageHpx = measureMmToPx(pageHmm);
+
+            outer.style.width = `${pageWmm}mm`;
+            outer.style.height = 'auto';
+            inner.style.transform = 'none';
+            inner.style.width = `${pageWmm}mm`;
+
+            let h1 = inner.scrollHeight || inner.getBoundingClientRect().height;
+            let scale = h1 > pageHpx ? (pageHpx / h1) : 1;
+
+            if (scale < 1) {
+                const widerWmm = pageWmm / scale;
+                inner.style.width = `${widerWmm}mm`;
+                const h2 = inner.scrollHeight || inner.getBoundingClientRect().height;
+                scale = Math.min(1, pageHpx / h2);
+                const finalWmm = pageWmm / scale;
+                inner.style.width = `${finalWmm}mm`;
+                const h3 = inner.scrollHeight || inner.getBoundingClientRect().height;
+                if (h3 * scale > pageHpx) {
+                    scale = pageHpx / h3;
+                }
+                inner.style.transform = `scale(${scale})`;
+                inner.style.transformOrigin = 'top right';
+                outer.style.height = `${Math.min(pageHpx, Math.ceil(h3 * scale) + 2)}px`;
+            } else {
+                inner.style.width = `${pageWmm}mm`;
+                inner.style.transform = 'none';
+                outer.style.height = `${Math.ceil(h1) + 2}px`;
+            }
+        }
+        return true;
+    }
+
+    function cleanupMonthlyRegisterPrint() {
+        if (!isMonthlyPrintPrepared) return;
+        isMonthlyPrintPrepared = false;
+        document.body.classList.remove('printing-monthly-register');
+        const outer = document.getElementById('monthlyRegPrintOuter');
+        const inner = document.getElementById('monthlyRegPrintInner');
+        if (outer) {
+            outer.style.width = '';
+            outer.style.height = '';
+        }
+        if (inner) {
+            inner.style.width = '';
+            inner.style.transform = '';
+            inner.style.transformOrigin = '';
+        }
+        const oldTag = document.getElementById('tempLandscapePrintStyle');
+        if (oldTag) oldTag.remove();
+    }
+
+    window.addEventListener('beforeprint', function() {
+        prepareMonthlyRegisterPrint();
+    });
+
+    window.addEventListener('afterprint', function() {
+        cleanupMonthlyRegisterPrint();
+    });
+
+    function handleSmartPrint() {
+        const prepared = prepareMonthlyRegisterPrint();
+        if (prepared) {
+            const onReturn = () => {
+                if (!document.hidden && isMonthlyPrintPrepared) {
+                    setTimeout(cleanupMonthlyRegisterPrint, 300);
+                    document.removeEventListener('visibilitychange', onReturn);
+                }
+            };
+            document.addEventListener('visibilitychange', onReturn);
         }
         window.print();
-        setTimeout(() => {
-            document.body.classList.remove('printing-monthly-register');
-            const oldTag = document.getElementById('tempLandscapePrintStyle');
-            if (oldTag) oldTag.remove();
-        }, 500);
     }
 
     async function addTimelinePost() {
@@ -4022,6 +4334,30 @@
             </tr>
         </thead>`;
 
+        const daySegments = [];
+        for (let idx = 0; idx < dayMeta.length; ) {
+            const cur = dayMeta[idx];
+            if (cur.holidayText) {
+                let endIdx = idx;
+                while (endIdx + 1 < dayMeta.length && dayMeta[endIdx + 1].holidayText === cur.holidayText) {
+                    endIdx++;
+                }
+                daySegments.push({
+                    type: 'holiday',
+                    holidayText: cur.holidayText,
+                    span: endIdx - idx + 1
+                });
+                idx = endIdx + 1;
+            } else {
+                daySegments.push({
+                    type: 'day',
+                    meta: cur,
+                    span: 1
+                });
+                idx++;
+            }
+        }
+
         const totalRows = Math.max(1, names.length);
         let tbodyHtml = '<tbody>';
         names.forEach((studentName, rIdx) => {
@@ -4029,16 +4365,23 @@
                 <td class="reg-sticky-no">${rIdx + 1}</td>
                 <td class="reg-sticky-name">${studentName}</td>`;
 
-            dayMeta.forEach(m => {
-                if (m.holidayText) {
+            daySegments.forEach(seg => {
+                if (seg.type === 'holiday') {
                     if (rIdx === 0) {
-                        const rowsPerRepeat = Math.max(14, Math.min(28, Math.ceil((m.holidayText.length * 11 + 120) / 36)));
-                        const repeatCount = Math.max(1, Math.round(totalRows / rowsPerRepeat));
-                        const safeHoliday = escapeHtmlSafe(m.holidayText);
-                        const repeatedSpans = Array.from({ length: repeatCount }, () => `<span class="reg-holiday-vertical-text">${safeHoliday}</span>`).join('');
-                        tbodyHtml += `<td rowspan="${totalRows}" class="reg-holiday-col-cell"><div class="reg-holiday-repeat-wrap">${repeatedSpans}</div></td>`;
+                        const safeHoliday = escapeHtmlSafe(seg.holidayText);
+                        if (seg.span === 1) {
+                            const rowsPerRepeat = Math.max(14, Math.min(28, Math.ceil((seg.holidayText.length * 11 + 120) / 36)));
+                            const repeatCount = Math.max(1, Math.round(totalRows / rowsPerRepeat));
+                            const repeatedSpans = Array.from({ length: repeatCount }, () => `<span class="reg-holiday-vertical-text">${safeHoliday}</span>`).join('');
+                            tbodyHtml += `<td rowspan="${totalRows}" class="reg-holiday-col-cell"><div class="reg-holiday-repeat-wrap">${repeatedSpans}</div></td>`;
+                        } else {
+                            const repeatCount = Math.max(1, Math.min(4, Math.round(totalRows / 20)));
+                            const repeatedSpans = Array.from({ length: repeatCount }, () => `<span class="reg-holiday-horizontal-text">${safeHoliday}</span>`).join('');
+                            tbodyHtml += `<td rowspan="${totalRows}" colspan="${seg.span}" class="reg-holiday-col-cell reg-holiday-multi-cell"><div class="reg-holiday-repeat-wrap">${repeatedSpans}</div></td>`;
+                        }
                     }
                 } else {
+                    const m = seg.meta;
                     const rec = (globalData[m.dateStr] && globalData[m.dateStr][studentName]) ? globalData[m.dateStr][studentName] : null;
                     let markHtml = '';
                     if (rec) {
